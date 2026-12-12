@@ -32,6 +32,7 @@ const STATIC_ROUTES = [
   '/contacto',
   '/blog',
   '/privacidad',
+  '/terminos',
 ]
 
 /** Escapa texto que va dentro de un atributo HTML. */
@@ -215,6 +216,7 @@ async function run() {
     '## Optional',
     '',
     pagina('Aviso de Privacidad', '/privacidad'),
+    pagina('Términos y Condiciones', '/terminos'),
     ...contacto.REDES.map(r => `- [${r.nombre}](${r.url}): perfil de ${r.de === 'negocio' ? 'Cognitia' : 'Irving de los Santos Reyes'}`),
     '',
   ].join('\n')

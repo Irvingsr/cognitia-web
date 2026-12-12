@@ -1,13 +1,12 @@
-import { EMAIL } from '../data/contacto'
+import { EMAIL, NOMBRE_LEGAL, DOMICILIO_FISCAL } from '../data/contacto'
 
 // Aviso de Privacidad Integral (Ley Federal de Protección de Datos Personales en
 // Posesión de los Particulares, DOF 20-mar-2025). Si cambia qué datos recoge el sitio
 // (formularios, chat) o a qué servicios se envían (api/*.js), actualizar este texto y
-// la fecha de ACTUALIZADO.
-const RESPONSABLE = 'Irving de los Santos Reyes'
-const DOMICILIO =
-  'Cerrada de Andalucía, Colonia La Toscana, C.P. 77725, Playa del Carmen, municipio de Solidaridad, Quintana Roo, México'
-const ACTUALIZADO = '29 de septiembre de 2026'
+// la fecha de ACTUALIZADO. Nombre y domicilio: src/data/contacto.js (datos legales).
+const RESPONSABLE = NOMBRE_LEGAL
+const DOMICILIO = DOMICILIO_FISCAL
+const ACTUALIZADO = '12 de diciembre de 2026'
 
 export default function Privacidad() {
   const mail = <a href={`mailto:${EMAIL}`}>{EMAIL}</a>

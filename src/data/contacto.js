@@ -23,6 +23,16 @@ export const EMAIL = 'irvingsr@cognitiamx.com'
 export const UBICACION = 'Playa del Carmen, Q. Roo'
 
 /**
+ * Datos legales: nombre y domicilio fiscal tal como los trae la Constancia de
+ * Situación Fiscal del SAT. Los usan el Aviso de Privacidad y los Términos.
+ * Meta los cruza con esa constancia al verificar el negocio: deben decir
+ * exactamente las mismas palabras. No los cambies sin una constancia nueva.
+ */
+export const NOMBRE_LEGAL = 'Irving Esteban de los Santos Reyes'
+export const DOMICILIO_FISCAL =
+  'Calle 27 de Febrero sin número exterior, colonia Centro, localidad Aldama, municipio de Comalcalco, Tabasco, C.P. 86640, México'
+
+/**
  * Redes sociales. `de`: 'negocio' = perfiles de Cognitia (van al sameAs del negocio
  * en index.html); 'fundador' = perfiles personales de Irving (van al sameAs del founder).
  * Si cambias una URL aquí, cámbiala también en el schema de index.html.
