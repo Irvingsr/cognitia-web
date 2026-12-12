@@ -56,6 +56,11 @@ export const seo = {
     description:
       'Qué datos personales recaba Cognitia, para qué los usa, con quién se comparten y cómo ejercer tus derechos ARCO.',
   },
+  '/terminos': {
+    title: 'Términos y Condiciones | Cognitia',
+    description:
+      'Quién opera este sitio, cómo se usan sus herramientas orientativas y cómo se contratan los servicios de Cognitia.',
+  },
   '/manifiesto': {
     title: 'Manifiesto | Cognitia',
     description:
