@@ -110,11 +110,13 @@ src/
 
 > Ruta nueva = agregarla en `src/App.jsx`, en `STATIC_ROUTES` de `prerender.mjs` y en `src/data/seo.js`.
 >
-> **Ruta en prueba:** con `noindex: true` en su entrada de `seo.js` no se indexa ni entra al sitemap,
-> a `llms.txt` ni al pie del sitio (lo aplican `Seo.jsx`, `prerender.mjs` y `TallerFoot.jsx`). Así está
-> `/comalcalco` (página de zona; usa los mismos bloques que Home y solo agrega la tablilla del hero,
-> estilos en `taller.css` bajo "página de zona"). Para publicarla basta quitar esa línea: entra sola al
-> sitemap (con su fecha `updated`), a `llms.txt` y al pie. Solo con el sí de Irving.
+> **Página de zona `/comalcalco`** (publicada el 20-dic-2026): usa los mismos bloques que Home y solo
+> agrega la tablilla del hero; estilos en `taller.css` bajo "página de zona".
+>
+> **Ruta en prueba:** con `noindex: true` en su entrada de `seo.js`, una ruta no se indexa ni entra al
+> sitemap. Así se probó `/comalcalco`, que además sale sola de `llms.txt` (`prerender.mjs`) y del pie
+> (`TallerFoot.jsx`) si se le vuelve a poner esa línea. Una página de zona nueva necesita su propio
+> enlace en esos dos archivos, con la misma condición. Quitar el `noindex`: solo con el sí de Irving.
 >
 > **Imagen propia al compartir:** una ruta puede declarar `image` e `imageAlt` en `seo.js`; si no, usa
 > `og-image.jpg`. `updated` (AAAA-MM-DD) es la fecha real del último cambio de contenido: va al sitemap

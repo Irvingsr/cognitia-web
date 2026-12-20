@@ -66,9 +66,9 @@ export const seo = {
     description:
       'En qué creemos y cómo trabajamos con los negocios que acompañamos.',
   },
-  // Página de zona, EN PRUEBA. `noindex: true` la deja fuera de buscadores, del
-  // sitemap, de llms.txt y del pie del sitio (lo aplican Seo.jsx, prerender.mjs y
-  // TallerFoot.jsx). Para publicarla basta quitar esa línea.
+  // Página de zona, publicada el 20-dic-2026. Para volver a cerrarla basta agregar
+  // `noindex: true` a esta entrada: sale sola de buscadores, del sitemap, de llms.txt
+  // y del pie del sitio (lo aplican Seo.jsx, prerender.mjs y TallerFoot.jsx).
   // `image`/`imageAlt`: imagen propia al compartir el enlace. `updated`: fecha real del
   // último cambio de contenido; va al sitemap y a los datos estructurados.
   '/comalcalco': {
@@ -78,7 +78,6 @@ export const seo = {
     image: `${SITE_URL}/og-comalcalco.jpg`,
     imageAlt: 'Cognitia: consultoría de negocios en Comalcalco, Tabasco',
     updated: '2026-12-20',
-    noindex: true,
   },
 }
 
