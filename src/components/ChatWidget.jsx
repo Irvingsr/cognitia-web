@@ -312,6 +312,10 @@ export default function ChatWidget() {
   const [error, setError] = useState('')
   const [unread, setUnread] = useState(false)
   const [listening, setListening] = useState(false) // dictado por voz activo
+  // El micrófono se decide después de montar: el prerender no tiene navegador, y el
+  // primer dibujo aquí debe coincidir con ese HTML para que React lo adopte (main.jsx).
+  const [voz, setVoz] = useState(false)
+  useEffect(() => { setVoz(VOICE_SUPPORTED) }, [])
 
   // Lead capture
   const [leadStatus, setLeadStatus] = useState('idle') // 'idle' | 'show' | 'sent' | 'skipped'
@@ -532,6 +536,11 @@ export default function ChatWidget() {
           opacity: open ? 1 : 0,
           pointerEvents: open ? 'all' : 'none',
           transform: open ? 'translateY(0) scale(1)' : 'translateY(20px) scale(0.97)',
+          // Cerrado, el panel sale del recorrido del teclado y de los lectores de pantalla
+          // (antes solo era transparente y el Tab entraba a botones invisibles). Al cerrar
+          // se oculta cuando termina el desvanecido.
+          visibility: open ? 'visible' : 'hidden',
+          transition: `${s.panel.transition}, visibility 0s linear ${open ? '0s' : '0.25s'}`,
         }}
         aria-hidden={!open}
       >
@@ -646,7 +655,7 @@ export default function ChatWidget() {
             maxLength={500}
           />
           {/* Micrófono: solo si el navegador soporta reconocimiento de voz */}
-          {VOICE_SUPPORTED && (
+          {voz && (
             <button
               onClick={toggleVoice}
               disabled={loading}

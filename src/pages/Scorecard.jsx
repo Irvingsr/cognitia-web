@@ -107,7 +107,7 @@ export default function Scorecard() {
           </p>
           <p className="t-micro" style={{ margin: '20px auto 0', maxWidth: 620, borderTop: '1px solid var(--borde)', paddingTop: 16 }}>
             Es una evaluación inicial y automática. <strong>No sustituye al{' '}
-            <Link to="/diagnostico" style={{ color: 'var(--verde)' }}>Diagnóstico Estratégico Cognitia</Link></strong>,
+            <Link to="/diagnostico" style={{ color: 'var(--verde-osc)' }}>Diagnóstico Estratégico Cognitia</Link></strong>,
             que analiza tu operación a fondo y entrega un dashboard con prioridades y un plan
             de acción.
           </p>
@@ -214,7 +214,7 @@ export default function Scorecard() {
                 </div>
 
                 <p className="t-eyebrow" style={{ marginBottom: 2 }}>Nivel de Madurez Operativa</p>
-                <p style={{ fontSize: 18, fontWeight: 700, color: 'var(--verde)', marginBottom: 12 }}>
+                <p style={{ fontSize: 18, fontWeight: 700, color: 'var(--verde-osc)', marginBottom: 12 }}>
                   {roadmap.maturity}
                 </p>
                 <p className="t-cardtxt" style={{ marginBottom: 24 }}>{roadmap.description}</p>

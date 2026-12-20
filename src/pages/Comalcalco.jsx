@@ -371,7 +371,12 @@ export default function Comalcalco() {
                 <p className="t-quote">{g.caso}</p>
                 <h3>{g.titulo}</h3>
                 <p className="t-cardtxt">{g.desc}</p>
-                <a href={wa(g.motivo)} target="_blank" rel="noreferrer" className="t-entrega">
+                {/* Los tres enlaces se leen igual pero abren mensajes distintos: el nombre
+                    accesible dice de cuál giro es cada uno. */}
+                <a
+                  href={wa(g.motivo)} target="_blank" rel="noreferrer" className="t-entrega"
+                  aria-label={`Consultar por WhatsApp: ${g.titulo.toLowerCase()}`}
+                >
                   Consultar por WhatsApp →
                 </a>
               </article>

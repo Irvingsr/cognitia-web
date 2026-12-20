@@ -64,6 +64,10 @@
 Framework:    React 18 + Vite 5
 Routing:      React Router v6 (páginas separadas)
 Prerender:    prerender.mjs con react-dom/server (src/entry-server.jsx) → HTML estático en dist/
+Arranque:     src/main.jsx ADOPTA ese HTML (hydrateRoot) cuando #root trae data-ruta igual a la
+              dirección; en dev y en el 404 dibuja desde cero. Por eso el primer dibujo en el
+              navegador debe ser idéntico al del prerender: nada que dependa de window, de la
+              fecha o del azar fuera de un useEffect (ver el micrófono en ChatWidget.jsx)
 SEO:          src/data/seo.js (títulos/meta por ruta, SITE_URL) + src/components/Seo.jsx
               Schema JSON-LD en index.html. sitemap.xml se genera en el build desde las rutas reales
               llms.txt también se genera en el build (prerender.mjs) desde seo.js, posts.js y contacto.js:
@@ -143,8 +147,15 @@ Colores oficiales del logo: **morado `#7B5CF5`** + **azul `#5B8DEF`**. Fondo mar
 --marfil:#F6F4EE;  --marfil-2:#EFEDE5;  --blanco:#FFFFFF;
 --verde:#7B5CF5;      /* acento principal (el nombre es histórico: hoy es morado) */
 --verde-osc:#5B44C9;  --salvia:#EFEAFE;  --salvia-borde:#DCD1F7;
+--azul:#5B8DEF;  --azul-osc:#3A6FD8;
+--degradado-osc: de --verde-osc a --azul-osc (banda de cierre);  --boton: fondo del botón principal
 --tinta:#252C28;  --tinta-2:#5A6560;  --borde:#E2DFD6;  --radio:12px;
 ```
+
+> **Contraste (mínimo 4.5:1 en letra chica):** el morado y el azul de marca (`--verde`, `--azul`) van en
+> fondos, bordes, adornos y letra grande. En letra chica sobre marfil, blanco o salvia se usa
+> `--verde-osc`; con letra blanca encima, fondos `-osc`. Sobre la banda de cierre (`.t-cta`) la letra
+> va en blanco pleno, sin transparencia.
 
 > La paleta oscura vieja (`--electric`, `--dark`, glassmorphism) ya NO es la dirección del sitio.
 > No reintroducirla.

@@ -132,9 +132,11 @@ async function run() {
     try {
       const appHtml = render(route)
       const meta = getMeta(route)
+      // `data-ruta` le dice a src/main.jsx que este HTML es el de esta ruta y puede
+      // adoptarlo (hidratar). El 404 no lo lleva: ahí el navegador dibuja desde cero.
       let html = applyMeta(template, meta).replace(
         '<div id="root"></div>',
-        `<div id="root">${appHtml}</div>`
+        `<div id="root" data-ruta="${attr(route)}">${appHtml}</div>`
       )
 
       // Ruta en prueba (noindex en seo.js): se hornea ya cerrada a buscadores.
