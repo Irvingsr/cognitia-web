@@ -91,7 +91,7 @@ h1{font-size:clamp(40px,4.17vw,58px);line-height:1.075;letter-spacing:-.047em}
 .pad{position:relative;isolation:isolate;margin:16px 23px 15px 14px}
 .pad:before{content:"";position:absolute;inset:-14px -19px -22px -12px;border-radius:21px;transform:rotate(3.7deg);background:linear-gradient(146deg,var(--salvia-borde),var(--verde) 120%);z-index:-1;box-shadow:0 12px 30px #5233a512}
 .clip{width:34%;position:absolute;top:0;left:50%;transform:translate(-50%,-51%);filter:drop-shadow(0 3px 2px #27165e25)}
-.cacao{position:absolute;width:30%;right:-14%;bottom:-14%;color:var(--verde-osc);pointer-events:none;filter:drop-shadow(1px 2px 0 var(--marfil))}
+.cacao{position:absolute;width:min(30%,132px);right:-14%;bottom:-17%;pointer-events:none;filter:drop-shadow(0 3px 2px #27165e25)}
 .pad-title,.task,.end{display:flex;align-items:center;gap:12px}
 .pad-title{justify-content:space-between;margin-bottom:16px}
 .pad h2{font-size:clamp(21px,1.85vw,26px);letter-spacing:-.035em}
@@ -114,7 +114,7 @@ h1{font-size:clamp(40px,4.17vw,58px);line-height:1.075;letter-spacing:-.047em}
 #contacto .wrap{gap:30px}
 #contacto p:not(.over){max-width:60ch}
 #contacto h2{max-width:24ch}
-@media(max-width:1200px){.paper{padding:34px 22px 20px}.task{gap:10px}.pad{margin-right:14px}.cacao{right:-10%;width:27%}.actions{gap:4px 18px}.hero .btn{padding-inline:18px}.actions a{font-size:15px}.split{gap:6%}#contacto .wrap{padding-right:60px}}
+@media(max-width:1200px){.paper{padding:34px 22px 20px}.task{gap:10px}.pad{margin-right:14px}.cacao{right:-10%;width:min(27%,132px)}.actions{gap:4px 18px}.hero .btn{padding-inline:18px}.actions a{font-size:15px}.split{gap:6%}#contacto .wrap{padding-right:60px}}
 @media(max-width:1040px){.hero{gap:4%}.task strong{font-size:15px}.task small,.task time{font-size:13px}.paper{padding-inline:17px}.pad{margin-left:5px}.pad-title{flex-wrap:wrap;gap:8px}.end{font-size:13px}.badge{font-size:11px}.hero .over{font-size:12px}}
 @media(max-width:900px){
  nav{display:none}.hero,.split{grid-template-columns:1fr;gap:36px}.hero,.split,#contacto .wrap{max-width:650px}.hero{gap:58px;padding:52px 0 90px}
@@ -131,7 +131,7 @@ h1{font-size:clamp(40px,4.17vw,58px);line-height:1.075;letter-spacing:-.047em}
  .pad-title{margin-bottom:13px;gap:5px 8px}.pad h2{font-size:20px}.badge{font-size:11px;padding:4px 6px}
  .task{display:grid;grid-template-columns:22px 1fr auto;gap:3px 10px;padding:13px 0;align-items:start}
  .task input{width:21px;height:21px}.task strong{font-size:15px}.task time,.task small{font-size:13px}
- .end{font-size:13px;padding-top:13px;padding-right:16%}.cacao{bottom:-9%;right:-7%;width:25%}
+ .end{font-size:13px;padding-top:13px;padding-right:16%}.cacao{bottom:-9%;right:-7%;width:min(25%,96px)}
  .section{padding:48px 0}.split{gap:13px}details p{padding:0 0 12px}details .text-link{margin-left:0}summary{gap:12px}
  #revision .split{gap:26px}#contacto .wrap{padding-right:0}.wa{width:48px;height:48px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}
  .steps li{padding-left:52px}footer .wrap{gap:2px 20px}.btn,.text-link{max-width:calc(100vw - 96px)}.text-link{justify-content:flex-start}
@@ -239,21 +239,7 @@ h1{font-size:clamp(40px,4.17vw,58px);line-height:1.075;letter-spacing:-.047em}
 <label class="task"><input type="checkbox" autocomplete="off"><span><strong>Acordar la entrega</strong><small>Ana para Taller Los Pinos</small></span><time datetime="12:00">12:00</time></label>
 <p class="end"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg><span role="status" id="avance">Marca una tarea para probar la lista.</span></p>
 </div>
-<svg class="cacao" viewBox="0 0 200 205" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
-<defs>
-<g id="hoja"><path fill="var(--salvia)" d="M0 0C9-41 52-35 89-43C58-24 49 15 0 0Z"/><path d="M0 0Q56-18 83-41M10-4Q16-17 32-25M23-8Q30-24 46-29M37-14Q46-26 59-31M14-5Q28-3 35-4M30-11Q40-9 49-13M46-18Q54-19 60-23"/></g>
-<g id="fruto"><path fill="var(--salvia-borde)" d="M0 0C-9-6-22 5-26 20C-37 53-19 79-7 94L0 106L9 94C21 81 32 57 28 28C28 9 11-6 0 0Z"/><path fill="var(--salvia)" d="M0 0C-31 13-17 78 0 105C13 79 31 12 0 0Z"/><path d="M0 0C-12 19-6 74 0 103C8 55 10 14 0 0M-7 3Q-34 27-13 82M6 3Q34 31 12 83"/><path stroke-width="1.2" d="M-9 13l4 3m-6 2 5 3m-6 2 5 3m-6 2 5 3m-6 2 6 3m-6 2 6 3m-6 2 6 3m-5 2 5 3m-5 2 5 3m-4 2 4 3m-3 3 4 3m20-45 5-4m-4 10 5-4m-4 10 5-4m-5 10 6-4m-6 10 6-4m-7 10 6-4m-7 10 6-4"/></g>
-</defs>
-<g stroke="var(--marfil)" stroke-width="9"><path d="M14 177Q40 117 107 72L150 24"/></g>
-<path stroke-width="5" d="M14 177Q40 117 107 72L150 24"/>
-<use href="#hoja" transform="translate(49 122) rotate(-59) scale(1.08)"/>
-<use href="#hoja" transform="translate(87 85) rotate(-48) scale(.85)"/>
-<use href="#hoja" transform="translate(100 78) rotate(7) scale(1.03)"/>
-<use href="#hoja" transform="translate(94 84) rotate(42) scale(1.02)"/>
-<path stroke-width="4" d="M69 103Q90 98 96 106M48 125L57 137"/>
-<use href="#fruto" transform="translate(96 104) rotate(-35) scale(.96)"/>
-<use href="#fruto" transform="translate(57 135) rotate(-21) scale(.66)"/>
-</svg>
+<svg class="cacao" viewBox="10 11 208 230" fill="none" aria-hidden="true"><defs><linearGradient id="cacao-tinta" x1="0" y1="0" x2="1" y2="1"><stop style="stop-color:var(--verde)"/><stop offset="1" style="stop-color:var(--azul)"/></linearGradient><path id="cacao-vaina" d="M-78 0C-70-24-34-40 8-38C40-36 62-22 74-8Q79-3 86 0Q79 3 74 8C62 22 40 36 8 38C-34 40-70 24-78 0Z"/><path id="cacao-hoja" d="M0 0C18-24 60-34 104-4C70 24 24 24 0 0Z"/></defs><g fill="var(--blanco)" stroke="var(--blanco)" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"><use href="#cacao-hoja" transform="translate(42 88) rotate(-8) scale(1.12)"/><use href="#cacao-hoja" transform="translate(44 86) rotate(-44) scale(.9)"/><path fill="none" stroke-width="20" d="M22 76C36 80 47 92 45 114"/><circle cx="57" cy="103" r="8"/><use href="#cacao-vaina" transform="translate(112 152) rotate(26)"/><use href="#cacao-vaina" transform="translate(126 192) rotate(12)"/></g><g transform="translate(44 86) rotate(-44) scale(.9)" stroke="url(#cacao-tinta)" stroke-linecap="round" stroke-linejoin="round"><use href="#cacao-hoja" fill="var(--salvia)" stroke-width="5.4"/><path stroke-width="3.6" d="M5 0C36-5 70-7 98-4"/><path stroke-width="2.8" d="M22-3Q30-11 41-14M42-5Q50-13 61-15M62-6Q70-11 79-11M24 0Q34 7 45 9M44-1Q54 6 65 7M64-3Q72 2 81 2"/></g><g transform="translate(42 88) rotate(-8) scale(1.12)"><use href="#cacao-hoja" fill="url(#cacao-tinta)"/><path fill="var(--blanco)" d="M6 0C36-5 70-7 100-4C70-3 36 0 6 3Z"/><path stroke="var(--blanco)" stroke-width="2.6" stroke-linecap="round" d="M22-3Q30-12 42-16M42-5Q50-14 62-16M62-6Q70-11 80-11M24 0Q34 8 46 10M44-1Q54 7 66 8M64-3Q73 3 83 3"/></g><path stroke="url(#cacao-tinta)" stroke-width="9" stroke-linecap="round" d="M22 76C36 80 47 92 45 114"/><g transform="translate(112 152) rotate(26)"><use href="#cacao-vaina" fill="url(#cacao-tinta)"/><path fill="var(--blanco)" d="M-66 0C-30-5 30-5 74 0C30 3-30 3-66 0ZM-62-10C-30-24 30-25 68-7C30-19-30-17-62-10ZM-62 10C-30 24 30 25 68 7C30 19-30 17-62 10ZM-44-24C-20-33 24-33 52-21C24-29-20-28-44-24ZM-44 24C-20 33 24 33 52 21C24 29-20 28-44 24Z"/></g><g transform="translate(126 192) rotate(12)"><use href="#cacao-vaina" fill="var(--blanco)" stroke="var(--blanco)" stroke-width="9" stroke-linejoin="round"/><use href="#cacao-vaina" fill="url(#cacao-tinta)"/><path fill="var(--salvia)" d="M-62 0C-56-17-28-28 6-27C32-26 50-16 62-5Q66-2 70 0Q66 2 62 5C50 16 32 26 6 27C-28 28-56 17-62 0Z"/><path fill="url(#cacao-tinta)" d="M-54.5 0a7.5 8.5 0 1 0 15 0a7.5 8.5 0 1 0-15 0ZM-35.5-11a9.5 8.3 0 1 0 19 0a9.5 8.3 0 1 0-19 0ZM-12.5-13a9.5 8.5 0 1 0 19 0a9.5 8.5 0 1 0-19 0ZM10.5-12a9.5 8.3 0 1 0 19 0a9.5 8.3 0 1 0-19 0ZM-35.5 11a9.5 8.3 0 1 0 19 0a9.5 8.3 0 1 0-19 0ZM-12.5 13a9.5 8.5 0 1 0 19 0a9.5 8.5 0 1 0-19 0ZM10.5 12a9.5 8.3 0 1 0 19 0a9.5 8.3 0 1 0-19 0ZM34.5 0a8.5 9.5 0 1 0 17 0a8.5 9.5 0 1 0-17 0Z"/></g></svg>
 </div>
 </section>
 <section class="section" id="ejemplos"><div class="wrap split">
