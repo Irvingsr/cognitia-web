@@ -374,8 +374,18 @@ textarea.t-input{resize:vertical}
 .t-ancla{scroll-margin-top:44px}
 
 /* enlace al pie de una tarjeta: mismo aspecto que "Terminas con" */
-.taller a.t-entrega{display:block;color:var(--verde)}
-.taller a.t-entrega:hover{color:var(--verde-osc)}
+/* morado oscuro: el morado de marca no alcanza el contraste mínimo en letra chica */
+.taller a.t-entrega{display:block;color:var(--verde-osc)}
+.taller a.t-entrega:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* enlace dentro de un párrafo */
+.taller a.t-enlace{color:var(--verde-osc);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.taller a.t-enlace:hover{color:var(--tinta)}
+/* que el párrafo no deje una sola palabra en el último renglón */
+.taller p:has(>a.t-enlace){text-wrap:pretty}
+
+/* etiqueta dentro del titular: se ve igual que cuando va arriba, suelta */
+.taller h1>.t-eyebrow{display:block;line-height:1.65;text-wrap:wrap;margin:0}
 
 /* retrato + presentación en el hero */
 .t-persona{display:flex;align-items:center;gap:20px}
@@ -404,15 +414,15 @@ textarea.t-input{resize:vertical}
   filter:drop-shadow(0 3px 2px rgba(37,44,40,.14));
 }
 .t-tablilla-cab{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-.t-tablilla-cab h3{font-size:19.5px;font-weight:600;line-height:1.3}
+.t-tablilla-titulo{font-size:19.5px;font-weight:600;line-height:1.3;letter-spacing:1.5px;color:var(--tinta)}
 .t-tablilla-tipo{
   font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;
-  color:var(--verde);background:var(--salvia);padding:5px 12px;border-radius:100px;
+  color:var(--verde-osc);background:var(--salvia);padding:5px 12px;border-radius:100px;
 }
 .t-tarea{display:flex;align-items:center;gap:12px;padding:16px 0;border-top:1px solid var(--borde);cursor:pointer}
 .t-tarea input{
   -webkit-appearance:none;appearance:none;display:grid;place-content:center;flex-shrink:0;
-  width:22px;height:22px;margin:0;border:1.5px solid var(--verde);border-radius:6px;
+  width:24px;height:24px;margin:0;border:1.5px solid var(--verde);border-radius:6px;
   background:var(--blanco);cursor:pointer;
 }
 .t-tarea input:checked{background:var(--verde);border-color:var(--verde)}
@@ -425,7 +435,7 @@ textarea.t-input{resize:vertical}
 .t-tarea small{display:block;font-size:14px;line-height:1.5;color:var(--tinta-2);margin-top:2px}
 .t-tarea input:checked + span strong{text-decoration:line-through;color:var(--tinta-2)}
 .t-tarea time{
-  margin-left:auto;font-size:14.5px;font-weight:600;color:var(--verde);
+  margin-left:auto;font-size:14.5px;font-weight:600;color:var(--verde-osc);
   white-space:nowrap;font-variant-numeric:tabular-nums;
 }
 .t-tablilla-pie{
@@ -441,6 +451,7 @@ textarea.t-input{resize:vertical}
 
 /* pasos numerados dentro de la banda del método */
 .t-pasos{list-style:none;margin:0;padding:0}
+.taller .t-pasos + .t-metodo-pie{margin-top:28px}
 .taller .t-paso{
   font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;
   color:var(--tinta-2);margin-bottom:8px;
@@ -454,6 +465,7 @@ textarea.t-input{resize:vertical}
 }
 .taller button.t-acc-head:focus-visible{outline-offset:-3px;border-radius:var(--radio)}
 .t-acc-body p + p{margin-top:10px}
+.t-acc-flecha::before{content:'⌄'}
 
 /* ---- responsive ---- */
 @media (max-width:980px){
@@ -494,14 +506,14 @@ textarea.t-input{resize:vertical}
   .t-tablilla-papel{padding:30px 16px 16px}
   .t-tablilla-cab{flex-wrap:wrap;gap:6px 10px;margin-bottom:12px}
   .t-tarea{align-items:flex-start;gap:10px;padding:13px 0}
-  .t-tarea input{width:20px;height:20px;margin-top:1px}
+  .t-tarea input{margin-top:1px}
   .t-tarea strong{font-size:15px}
   .t-tarea small,.t-tarea time{font-size:13.5px}
   .t-tablilla-pie{font-size:13.5px;padding-top:13px;padding-right:18%}
   .t-cacao{right:-6px;bottom:-9%;width:min(25%,92px)}
 }
 @media (max-width:365px){
-  .t-tarea{display:grid;grid-template-columns:20px 1fr;gap:4px 10px}
+  .t-tarea{display:grid;grid-template-columns:24px 1fr;gap:4px 10px}
   .t-tarea time{grid-column:2;margin-left:0}
   .taller .t-retrato{width:72px;height:72px}
 }

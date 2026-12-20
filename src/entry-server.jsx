@@ -49,7 +49,8 @@ export function getMeta(url) {
     description: base.description,
     canonical,
     type: 'website',
-    image: DEFAULT_OG_IMAGE,
+    image: base.image || DEFAULT_OG_IMAGE,
+    imageAlt: base.imageAlt,
     noindex: Boolean(base.noindex),
   }
 }

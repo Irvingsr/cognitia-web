@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { whatsappCon } from '../data/contacto'
-import { SITE_URL, absoluteUrl } from '../data/seo'
+import { Link } from 'react-router-dom'
+import { whatsappCon, REDES } from '../data/contacto'
+import { SITE_URL, absoluteUrl, seoFor } from '../data/seo'
 
 /**
  * Comalcalco — página de zona.
@@ -66,6 +67,7 @@ const PREGUNTAS = [
   {
     q: '¿Cuánto cuesta?',
     a: ['La primera conversación es gratuita. Si decides continuar, antes de empezar acordamos qué vamos a revisar y cuánto cuesta.'],
+    mas: { antes: 'Si antes quieres ubicar en qué punto está tu negocio, puedes responder la ', texto: 'evaluación gratuita', to: '/scorecard', despues: '.' },
   },
   {
     q: '¿Tengo que comprar un sistema o cambiar el que ya uso?',
@@ -84,32 +86,98 @@ const PREGUNTAS = [
   {
     q: '¿Y si mi negocio es de otro giro?',
     a: ['Si tu equipo recibe solicitudes de clientes y alguien tiene que darles seguimiento, podemos revisarlo. Cuéntame tu caso por WhatsApp.'],
+    mas: { antes: 'También puedes ver ', texto: 'los servicios de Cognitia', to: '/servicios', despues: '.' },
   },
   {
     q: '¿Atiendes fuera de Comalcalco?',
     a: [
       'Sí. En Comalcalco te visito en tu negocio. En Playa del Carmen atiendo a distancia y hago visitas presenciales con cita previa. En el resto de México trabajamos por videollamada.',
-      'Si tu negocio está en Paraíso o en otro municipio cercano, escríbeme y acordamos la visita.',
+      'Si tu negocio está en Paraíso o en otro municipio cercano de Tabasco, escríbeme y acordamos la visita.',
     ],
   },
 ]
 
+const RUTA = '/comalcalco'
+const URL_PAGINA = absoluteUrl(RUTA)
+const META = seoFor(RUTA)
+const RETRATO = '/comalcalco/irving-de-los-santos-consultor-264.webp'
+const NEGOCIO = { '@id': `${SITE_URL}/#business` }
+const AUTOR = { '@id': `${SITE_URL}/#irving` }
+const ciudad = name => ({
+  '@type': 'City',
+  name,
+  containedInPlace: { '@type': 'AdministrativeArea', name: 'Tabasco' },
+})
+
+/** Texto de una respuesta tal como se lee en la página (el schema debe decir lo mismo). */
+const respuesta = p =>
+  [...p.a, p.mas ? `${p.mas.antes}${p.mas.texto}${p.mas.despues}` : ''].filter(Boolean).join(' ')
+
 /**
- * Schema del servicio en esta zona. El proveedor apunta por @id al negocio ya
- * declarado en index.html, para no crear una segunda entidad "Cognitia".
+ * Datos estructurados de la página, en un solo grafo:
+ * - WebPage: qué es esta página, cuándo se actualizó y quién la firma.
+ * - Service: el servicio en esta zona. El proveedor apunta por @id al negocio ya
+ *   declarado en index.html, para no crear una segunda entidad "Cognitia".
+ * - BreadcrumbList: Inicio > esta página.
+ * - FAQPage: las mismas preguntas que se ven abajo. Ya no da resultado enriquecido en
+ *   Google; se deja porque ayuda a los asistentes a entender y citar la página.
+ * - Person: quién atiende, con sus perfiles (los mismos de contacto.js).
  */
 const SCHEMA = JSON.stringify({
   '@context': 'https://schema.org',
-  '@type': 'Service',
-  name: 'Consultoría de negocios en Comalcalco',
-  description: 'Revisión presencial del seguimiento a clientes para negocios de Comalcalco, Tabasco.',
-  url: absoluteUrl('/comalcalco'),
-  provider: { '@id': `${SITE_URL}/#business` },
-  areaServed: {
-    '@type': 'City',
-    name: 'Comalcalco',
-    containedInPlace: { '@type': 'AdministrativeArea', name: 'Tabasco' },
-  },
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${URL_PAGINA}#pagina`,
+      url: URL_PAGINA,
+      name: META.title,
+      description: META.description,
+      inLanguage: 'es-MX',
+      dateModified: META.updated,
+      primaryImageOfPage: { '@type': 'ImageObject', url: META.image },
+      about: { '@id': `${URL_PAGINA}#servicio` },
+      breadcrumb: { '@id': `${URL_PAGINA}#ruta` },
+      author: AUTOR,
+      publisher: NEGOCIO,
+    },
+    {
+      '@type': 'Service',
+      '@id': `${URL_PAGINA}#servicio`,
+      name: 'Consultoría de negocios en Comalcalco',
+      serviceType: 'Revisión del seguimiento a clientes',
+      description:
+        'Revisión presencial del seguimiento a clientes para negocios de Comalcalco, Tabasco: qué clientes esperan respuesta, quién atiende cada solicitud y a qué hora debe retomarla.',
+      url: URL_PAGINA,
+      provider: NEGOCIO,
+      areaServed: [ciudad('Comalcalco'), ciudad('Paraíso')],
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${URL_PAGINA}#ruta`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Inicio', item: absoluteUrl('/') },
+        { '@type': 'ListItem', position: 2, name: 'Consultoría en Comalcalco', item: URL_PAGINA },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${URL_PAGINA}#preguntas`,
+      mainEntity: PREGUNTAS.map(p => ({
+        '@type': 'Question',
+        name: p.q,
+        acceptedAnswer: { '@type': 'Answer', text: respuesta(p) },
+      })),
+    },
+    {
+      '@type': 'Person',
+      '@id': AUTOR['@id'],
+      name: 'Irving de los Santos Reyes',
+      jobTitle: 'Consultor en automatización de procesos',
+      worksFor: NEGOCIO,
+      image: absoluteUrl(RETRATO),
+      sameAs: REDES.filter(r => r.de === 'fundador').map(r => r.url),
+    },
+  ],
 }).replace(/</g, '\\u003c')
 
 const BLANCO = { fill: 'var(--blanco)', stroke: 'var(--blanco)' }
@@ -210,7 +278,7 @@ function Tablilla() {
         </svg>
 
         <div className="t-tablilla-cab">
-          <h3 id="tablilla-titulo">Pendientes de hoy</h3>
+          <p className="t-tablilla-titulo" id="tablilla-titulo">Pendientes de hoy</p>
           <span className="t-tablilla-tipo" id="tablilla-tipo">Ejemplo ficticio</span>
         </div>
 
@@ -249,13 +317,17 @@ export default function Comalcalco() {
       <section className="t-hero">
         <div className="t-wrap t-hero-in">
           <div className="t-hero-txt">
-            <p className="t-eyebrow">Consultoría de negocios en Comalcalco</p>
-            <h1>¿Tu equipo sabe qué clientes siguen esperando respuesta?</h1>
+            {/* La etiqueta va DENTRO del h1: así el titular lleva el servicio y la ciudad,
+                que es lo que buscan, sin cambiar cómo se ve. */}
+            <h1>
+              <span className="t-eyebrow">Consultoría de negocios en Comalcalco, Tabasco</span>{' '}
+              ¿Tu equipo sabe qué clientes siguen esperando respuesta?
+            </h1>
 
             <div className="t-persona">
               <img
                 className="t-retrato"
-                src="/comalcalco/retrato-264.webp"
+                src={RETRATO}
                 alt="Irving de los Santos, consultor de Cognitia"
                 width="264" height="264" loading="eager" decoding="async"
               />
@@ -330,6 +402,11 @@ export default function Comalcalco() {
             ))}
           </ol>
 
+          <p className="t-metodo-pie">
+            ¿Quieres revisar toda la operación y no solo el seguimiento a clientes? Para eso
+            está el <Link to="/diagnostico" className="t-enlace">Diagnóstico Estratégico</Link>.
+          </p>
+
           <div className="t-actions">
             <a
               href={wa('quiero saber qué incluye la revisión del seguimiento y cuánto cuesta.')}
@@ -362,6 +439,10 @@ export default function Comalcalco() {
                 no lo estaban esperando. Con esa misma regla reviso el seguimiento de tu
                 negocio.
               </p>
+              <p>
+                En el <Link to="/manifiesto" className="t-enlace">manifiesto de Cognitia</Link>{' '}
+                cuento cómo trabajo y en qué creo.
+              </p>
               <div className="t-infobox">
                 <p>Los datos de tus clientes se quedan en tu negocio</p>
                 <p>
@@ -373,8 +454,8 @@ export default function Comalcalco() {
 
             <figure className="t-grupo">
               <img
-                src="/comalcalco/sesion-1200.webp"
-                srcSet="/comalcalco/sesion-750.webp 750w, /comalcalco/sesion-1200.webp 1200w"
+                src="/comalcalco/irving-de-los-santos-presentacion-1200.webp"
+                srcSet="/comalcalco/irving-de-los-santos-presentacion-750.webp 750w, /comalcalco/irving-de-los-santos-presentacion-1200.webp 1200w"
                 sizes="(max-width: 980px) 100vw, 55vw"
                 alt="Irving de los Santos durante una presentación sobre seguridad de datos."
                 width="1200" height="800" loading="lazy" decoding="async"
@@ -416,11 +497,18 @@ export default function Comalcalco() {
                       onClick={() => setAbierta(abre ? -1 : i)}
                     >
                       <span>{p.q}</span>
-                      <span className="t-acc-chevron" aria-hidden="true">⌄</span>
+                      <span className="t-acc-chevron t-acc-flecha" aria-hidden="true" />
                     </button>
                   </h3>
                   <div className="t-acc-body" id={`pregunta-${i}`} hidden={!abre}>
                     {p.a.map(parrafo => <p key={parrafo}>{parrafo}</p>)}
+                    {p.mas && (
+                      <p>
+                        {p.mas.antes}
+                        <Link to={p.mas.to} className="t-enlace">{p.mas.texto}</Link>
+                        {p.mas.despues}
+                      </p>
+                    )}
                   </div>
                 </div>
               )
@@ -452,7 +540,7 @@ export default function Comalcalco() {
               Consultar desde Playa del Carmen
             </a>
           </div>
-          <p style={{ fontSize: 13, color: 'rgba(255,255,255,.7)', marginTop: 18 }}>
+          <p style={{ fontSize: 13, color: 'var(--blanco)', marginTop: 18 }}>
             Si estás en otra parte de México, podemos hablar por videollamada.
           </p>
         </div>

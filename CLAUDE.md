@@ -110,10 +110,15 @@ src/
 
 > Ruta nueva = agregarla en `src/App.jsx`, en `STATIC_ROUTES` de `prerender.mjs` y en `src/data/seo.js`.
 >
-> **Ruta en prueba:** con `noindex: true` en su entrada de `seo.js` no se indexa ni entra al sitemap
-> (lo aplican `Seo.jsx` y `prerender.mjs`). Así está `/comalcalco` (página de zona; usa los mismos
-> bloques que Home y solo agrega la tablilla del hero, estilos en `taller.css` bajo "página de zona").
-> Para publicarla: quitar esa línea y agregarla a `llms.txt` en `prerender.mjs`. Solo con el sí de Irving.
+> **Ruta en prueba:** con `noindex: true` en su entrada de `seo.js` no se indexa ni entra al sitemap,
+> a `llms.txt` ni al pie del sitio (lo aplican `Seo.jsx`, `prerender.mjs` y `TallerFoot.jsx`). Así está
+> `/comalcalco` (página de zona; usa los mismos bloques que Home y solo agrega la tablilla del hero,
+> estilos en `taller.css` bajo "página de zona"). Para publicarla basta quitar esa línea: entra sola al
+> sitemap (con su fecha `updated`), a `llms.txt` y al pie. Solo con el sí de Irving.
+>
+> **Imagen propia al compartir:** una ruta puede declarar `image` e `imageAlt` en `seo.js`; si no, usa
+> `og-image.jpg`. `updated` (AAAA-MM-DD) es la fecha real del último cambio de contenido: va al sitemap
+> y a los datos estructurados; actualizarla al cambiar el texto de la página.
 
 ---
 

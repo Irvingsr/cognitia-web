@@ -58,7 +58,16 @@ function text(value = '') {
 
 /** Sustituye en la plantilla la metadata por la de esta ruta. */
 function applyMeta(template, meta) {
-  return template
+  let base = template
+  // Imagen al compartir: solo se toca si la ruta trae la suya; si no, queda la del sitio.
+  if (meta.image) {
+    const alt = meta.imageAlt ? `\n    <meta property="og:image:alt" content="${attr(meta.imageAlt)}">` : ''
+    if (!/<meta property="og:image"\s+content="[^"]*">/.test(base)) throw new Error('no se encontró la etiqueta og:image')
+    base = base
+      .replace(/<meta property="og:image"\s+content="[^"]*">/, `<meta property="og:image" content="${attr(meta.image)}">${alt}`)
+      .replace(/<meta name="twitter:image"\s+content="[^"]*">/, `<meta name="twitter:image" content="${attr(meta.image)}">`)
+  }
+  return base
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${text(meta.title)}</title>`)
     .replace(
       /<meta name="description" content="[^"]*">/,
@@ -172,7 +181,10 @@ async function run() {
   // build en todas las rutas la volvería falsa, y Google ignora lastmod poco confiable.
   const lastmod = route => {
     const post = posts.find(p => `/blog/${p.slug}` === route)
-    return post ? `    <lastmod>${post.updated || post.date}</lastmod>` : null
+    if (post) return `    <lastmod>${post.updated || post.date}</lastmod>`
+    // Páginas fijas: solo si seo.js declara su fecha real (`updated`).
+    const fecha = STATIC_ROUTES.includes(route) && seoFor(route).updated
+    return fecha ? `    <lastmod>${fecha}</lastmod>` : null
   }
   // Las rutas en prueba (noindex) no entran al sitemap.
   const indexables = routes.filter(route => !getMeta(route).noindex)
@@ -221,6 +233,8 @@ async function run() {
     pagina('Calculadora ROI', '/calculadora'),
     pagina('Manifiesto', '/manifiesto'),
     pagina('Contacto', '/contacto'),
+    // Las páginas de zona entran solas cuando dejan de estar en prueba (noindex en seo.js).
+    ...(seoFor('/comalcalco').noindex ? [] : [pagina('Consultoría en Comalcalco, Tabasco', '/comalcalco')]),
     '',
     '## Blog',
     '',

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import Logo from './Logo'
 import { WHATSAPP_URL, TELEFONO_DISPLAY, TELEFONO_E164, EMAIL, UBICACION, REDES } from '../data/contacto'
+import { seo } from '../data/seo'
 
 export default function TallerFoot() {
   return (
@@ -27,6 +28,8 @@ export default function TallerFoot() {
           <a href={`tel:${TELEFONO_E164}`}>{TELEFONO_DISPLAY}</a>
           <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
           <span>{UBICACION}</span>
+          {/* Página de zona: se enlaza desde todo el sitio en cuanto deja de estar en prueba. */}
+          {!seo['/comalcalco'].noindex && <Link to="/comalcalco">Comalcalco, Tabasco</Link>}
           <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">WhatsApp</a>
         </div>
 
