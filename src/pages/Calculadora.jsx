@@ -113,7 +113,7 @@ function SliderField({ label, helper, value, min, max, step, display, onChange, 
         <span className="t-slider-val">{display}</span>
       </div>
       <p style={{ fontSize: 12, color: 'var(--tinta-2)', lineHeight: 1.4, marginBottom: 8 }}>{helper}</p>
-      <input type="range" min={min} max={max} step={step} value={value}
+      <input type="range" aria-label={label} aria-valuetext={display} min={min} max={max} step={step} value={value}
         onChange={e => onChange(Number(e.target.value))}
         className="t-range"
       />

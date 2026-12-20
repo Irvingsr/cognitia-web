@@ -123,12 +123,12 @@ export default function Scorecard() {
               <h3>Paso 1: Cuéntanos de tu negocio</h3>
               <div className="t-form-row2" style={{ marginTop: 18 }}>
                 <div className="t-field">
-                  <label>Nombre del Negocio / Empresa</label>
-                  <input className="t-input" placeholder="Ej. Restaurante El Sabor" value={nombre} onChange={e => setNombre(e.target.value)} required />
+                  <label htmlFor="scorecard-nombre">Nombre del Negocio / Empresa</label>
+                  <input id="scorecard-nombre" autoComplete="organization" className="t-input" placeholder="Ej. Restaurante El Sabor" value={nombre} onChange={e => setNombre(e.target.value)} required />
                 </div>
                 <div className="t-field">
-                  <label>Sector o Industria</label>
-                  <select className="t-select" value={sector} onChange={e => setSector(e.target.value)} required>
+                  <label htmlFor="scorecard-sector">Sector o Industria</label>
+                  <select id="scorecard-sector" className="t-select" value={sector} onChange={e => setSector(e.target.value)} required>
                     <option value="">Selecciona una opción</option>
                     {SECTORS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
                   </select>

@@ -99,27 +99,28 @@ export default function Contacto() {
                 <h3>Envíanos un mensaje</h3>
                 <div className="t-form-row2">
                   <div className="t-field">
-                    <label>Nombre *</label>
-                    <input className="t-input" placeholder="Tu nombre" value={form.nombre} onChange={set('nombre')} required />
+                    <label htmlFor="contacto-nombre">Nombre *</label>
+                    <input id="contacto-nombre" autoComplete="name" className="t-input" placeholder="Tu nombre" value={form.nombre} onChange={set('nombre')} required />
                   </div>
                   <div className="t-field">
-                    <label>Email *</label>
-                    <input className="t-input" type="email" placeholder="correo@empresa.com" value={form.email} onChange={set('email')} required />
+                    <label htmlFor="contacto-email">Email *</label>
+                    <input id="contacto-email" autoComplete="email" className="t-input" type="email" placeholder="correo@empresa.com" value={form.email} onChange={set('email')} required />
                   </div>
                 </div>
                 <div className="t-form-row2">
                   <div className="t-field">
-                    <label>Teléfono</label>
-                    <input className="t-input" placeholder="+52 984 000 0000" value={form.telefono} onChange={set('telefono')} />
+                    <label htmlFor="contacto-telefono">Teléfono</label>
+                    <input id="contacto-telefono" autoComplete="tel" className="t-input" placeholder="+52 984 000 0000" value={form.telefono} onChange={set('telefono')} />
                   </div>
                   <div className="t-field">
-                    <label>Nombre del negocio</label>
-                    <input className="t-input" placeholder="Mi Empresa S.A." value={form.negocio} onChange={set('negocio')} />
+                    <label htmlFor="contacto-negocio">Nombre del negocio</label>
+                    <input id="contacto-negocio" autoComplete="organization" className="t-input" placeholder="Mi Empresa S.A." value={form.negocio} onChange={set('negocio')} />
                   </div>
                 </div>
                 <div className="t-field">
-                  <label>¿En qué podemos ayudarte?</label>
+                  <label htmlFor="contacto-mensaje">¿En qué podemos ayudarte?</label>
                   <textarea
+                    id="contacto-mensaje"
                     className="t-input"
                     placeholder="Cuéntanos brevemente qué procesos quieres automatizar o qué problema tienes..."
                     value={form.mensaje} onChange={set('mensaje')}

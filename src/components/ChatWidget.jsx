@@ -587,9 +587,9 @@ export default function ChatWidget() {
               <div style={s.leadTitle}>¿Quieres una consulta gratuita?</div>
               <div style={s.leadSub}>Déjanos tus datos y un asesor de Cognitia te contacta para una revisión personalizada de 30 min, sin costo.</div>
               <form onSubmit={submitLead}>
-                <input style={s.leadInput} placeholder="Tu nombre *" value={leadName} onChange={e => setLeadName(e.target.value)} maxLength={80} />
-                <input style={s.leadInput} placeholder="Tu WhatsApp * (ej. 984 123 4567)" value={leadPhone} onChange={e => setLeadPhone(e.target.value)} maxLength={20} type="tel" />
-                <input style={s.leadInput} placeholder="Tu email (opcional)" value={leadEmail} onChange={e => setLeadEmail(e.target.value)} maxLength={150} type="email" />
+                <input style={s.leadInput} aria-label="Tu nombre" autoComplete="name" placeholder="Tu nombre *" value={leadName} onChange={e => setLeadName(e.target.value)} maxLength={80} />
+                <input style={s.leadInput} aria-label="Tu WhatsApp" autoComplete="tel" placeholder="Tu WhatsApp * (ej. 984 123 4567)" value={leadPhone} onChange={e => setLeadPhone(e.target.value)} maxLength={20} type="tel" />
+                <input style={s.leadInput} aria-label="Tu email, opcional" autoComplete="email" placeholder="Tu email (opcional)" value={leadEmail} onChange={e => setLeadEmail(e.target.value)} maxLength={150} type="email" />
                 {leadError && <div style={{ ...s.errorMsg, marginBottom: 8 }}>{leadError}</div>}
                 <div style={s.leadBtns}>
                   <button type="submit" style={s.leadSubmit} disabled={leadSubmitting}>
@@ -650,6 +650,7 @@ export default function ChatWidget() {
             onChange={handleTextareaInput}
             onKeyDown={handleKey}
             placeholder="Escribe tu pregunta..."
+            aria-label="Escribe tu pregunta"
             style={s.textarea}
             rows={1}
             maxLength={500}
