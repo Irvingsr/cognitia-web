@@ -100,15 +100,20 @@ src/
     posts.js        Índice del blog
   components/       TallerNav, TallerFoot, Seo, ChatWidget, WhatsAppFlotante, Logo, ErrorBoundary
   pages/            Home, Servicios, Manifiesto, Diagnostico, Scorecard, Calculadora,
-                    Contacto, Blog, BlogPost, Privacidad, NotFound
+                    Contacto, Blog, BlogPost, Privacidad, NotFound, Comalcalco
   posts/            que-es-un-agente-de-ia, automatizar-whatsapp-negocio,
                     ia-agencias-inmobiliarias-riviera-maya
 ```
 
 ### Rutas
-`/` · `/servicios` · `/manifiesto` · `/diagnostico` · `/scorecard` · `/calculadora` · `/contacto` · `/blog` · `/blog/:slug` · `/privacidad` · `*` (404)
+`/` · `/servicios` · `/manifiesto` · `/diagnostico` · `/scorecard` · `/calculadora` · `/contacto` · `/blog` · `/blog/:slug` · `/privacidad` · `/comalcalco` · `*` (404)
 
 > Ruta nueva = agregarla en `src/App.jsx`, en `STATIC_ROUTES` de `prerender.mjs` y en `src/data/seo.js`.
+>
+> **Ruta en prueba:** con `noindex: true` en su entrada de `seo.js` no se indexa ni entra al sitemap
+> (lo aplican `Seo.jsx` y `prerender.mjs`). Así está `/comalcalco` (página de zona; usa los mismos
+> bloques que Home y solo agrega la tablilla del hero, estilos en `taller.css` bajo "página de zona").
+> Para publicarla: quitar esa línea y agregarla a `llms.txt` en `prerender.mjs`. Solo con el sí de Irving.
 
 ---
 

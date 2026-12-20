@@ -43,7 +43,8 @@ export default function Seo({ title, description, image, type = 'website', noind
 
     document.title = finalTitle
     setMeta('name', 'description', finalDescription)
-    setMeta('name', 'robots', noindex ? 'noindex, follow' : 'index, follow')
+    // `base.noindex` viene de seo.js: rutas en prueba que todavía no deben indexarse.
+    setMeta('name', 'robots', noindex || base.noindex ? 'noindex, follow' : 'index, follow')
     setCanonical(canonical)
 
     setMeta('property', 'og:type', type)

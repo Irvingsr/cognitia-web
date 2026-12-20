@@ -50,5 +50,6 @@ export function getMeta(url) {
     canonical,
     type: 'website',
     image: DEFAULT_OG_IMAGE,
+    noindex: Boolean(base.noindex),
   }
 }

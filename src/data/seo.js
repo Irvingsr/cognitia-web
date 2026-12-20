@@ -66,6 +66,15 @@ export const seo = {
     description:
       'En qué creemos y cómo trabajamos con los negocios que acompañamos.',
   },
+  // Página de zona, EN PRUEBA. `noindex: true` la deja fuera de buscadores y del
+  // sitemap (lo aplican Seo.jsx y prerender.mjs). Para publicarla, quitar esa línea
+  // y agregarla a llms.txt en prerender.mjs.
+  '/comalcalco': {
+    title: 'Consultoría de negocios en Comalcalco, Tabasco | Cognitia',
+    description:
+      'Consultoría de negocios en Comalcalco, Tabasco. Te visito para revisar con tu equipo qué clientes siguen esperando respuesta. Primera conversación gratuita.',
+    noindex: true,
+  },
 }
 
 /** Metadata de una ruta. Si no está registrada, devuelve la del Home. */
