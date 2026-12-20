@@ -107,7 +107,7 @@ export default function Scorecard() {
           </p>
           <p className="t-micro" style={{ margin: '20px auto 0', maxWidth: 620, borderTop: '1px solid var(--borde)', paddingTop: 16 }}>
             Es una evaluación inicial y automática. <strong>No sustituye al{' '}
-            <Link to="/diagnostico" style={{ color: 'var(--verde)' }}>Diagnóstico Estratégico Cognitia</Link></strong>,
+            <Link to="/diagnostico" style={{ color: 'var(--verde-osc)' }}>Diagnóstico Estratégico Cognitia</Link></strong>,
             que analiza tu operación a fondo y entrega un dashboard con prioridades y un plan
             de acción.
           </p>
@@ -123,12 +123,12 @@ export default function Scorecard() {
               <h3>Paso 1: Cuéntanos de tu negocio</h3>
               <div className="t-form-row2" style={{ marginTop: 18 }}>
                 <div className="t-field">
-                  <label>Nombre del Negocio / Empresa</label>
-                  <input className="t-input" placeholder="Ej. Restaurante El Sabor" value={nombre} onChange={e => setNombre(e.target.value)} required />
+                  <label htmlFor="scorecard-nombre">Nombre del Negocio / Empresa</label>
+                  <input id="scorecard-nombre" autoComplete="organization" className="t-input" placeholder="Ej. Restaurante El Sabor" value={nombre} onChange={e => setNombre(e.target.value)} required />
                 </div>
                 <div className="t-field">
-                  <label>Sector o Industria</label>
-                  <select className="t-select" value={sector} onChange={e => setSector(e.target.value)} required>
+                  <label htmlFor="scorecard-sector">Sector o Industria</label>
+                  <select id="scorecard-sector" className="t-select" value={sector} onChange={e => setSector(e.target.value)} required>
                     <option value="">Selecciona una opción</option>
                     {SECTORS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
                   </select>
@@ -214,7 +214,7 @@ export default function Scorecard() {
                 </div>
 
                 <p className="t-eyebrow" style={{ marginBottom: 2 }}>Nivel de Madurez Operativa</p>
-                <p style={{ fontSize: 18, fontWeight: 700, color: 'var(--verde)', marginBottom: 12 }}>
+                <p style={{ fontSize: 18, fontWeight: 700, color: 'var(--verde-osc)', marginBottom: 12 }}>
                   {roadmap.maturity}
                 </p>
                 <p className="t-cardtxt" style={{ marginBottom: 24 }}>{roadmap.description}</p>

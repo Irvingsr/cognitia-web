@@ -312,6 +312,10 @@ export default function ChatWidget() {
   const [error, setError] = useState('')
   const [unread, setUnread] = useState(false)
   const [listening, setListening] = useState(false) // dictado por voz activo
+  // El micrófono se decide después de montar: el prerender no tiene navegador, y el
+  // primer dibujo aquí debe coincidir con ese HTML para que React lo adopte (main.jsx).
+  const [voz, setVoz] = useState(false)
+  useEffect(() => { setVoz(VOICE_SUPPORTED) }, [])
 
   // Lead capture
   const [leadStatus, setLeadStatus] = useState('idle') // 'idle' | 'show' | 'sent' | 'skipped'
@@ -532,6 +536,11 @@ export default function ChatWidget() {
           opacity: open ? 1 : 0,
           pointerEvents: open ? 'all' : 'none',
           transform: open ? 'translateY(0) scale(1)' : 'translateY(20px) scale(0.97)',
+          // Cerrado, el panel sale del recorrido del teclado y de los lectores de pantalla
+          // (antes solo era transparente y el Tab entraba a botones invisibles). Al cerrar
+          // se oculta cuando termina el desvanecido.
+          visibility: open ? 'visible' : 'hidden',
+          transition: `${s.panel.transition}, visibility 0s linear ${open ? '0s' : '0.25s'}`,
         }}
         aria-hidden={!open}
       >
@@ -578,9 +587,9 @@ export default function ChatWidget() {
               <div style={s.leadTitle}>¿Quieres una consulta gratuita?</div>
               <div style={s.leadSub}>Déjanos tus datos y un asesor de Cognitia te contacta para una revisión personalizada de 30 min, sin costo.</div>
               <form onSubmit={submitLead}>
-                <input style={s.leadInput} placeholder="Tu nombre *" value={leadName} onChange={e => setLeadName(e.target.value)} maxLength={80} />
-                <input style={s.leadInput} placeholder="Tu WhatsApp * (ej. 984 123 4567)" value={leadPhone} onChange={e => setLeadPhone(e.target.value)} maxLength={20} type="tel" />
-                <input style={s.leadInput} placeholder="Tu email (opcional)" value={leadEmail} onChange={e => setLeadEmail(e.target.value)} maxLength={150} type="email" />
+                <input style={s.leadInput} aria-label="Tu nombre" autoComplete="name" placeholder="Tu nombre *" value={leadName} onChange={e => setLeadName(e.target.value)} maxLength={80} />
+                <input style={s.leadInput} aria-label="Tu WhatsApp" autoComplete="tel" placeholder="Tu WhatsApp * (ej. 984 123 4567)" value={leadPhone} onChange={e => setLeadPhone(e.target.value)} maxLength={20} type="tel" />
+                <input style={s.leadInput} aria-label="Tu email, opcional" autoComplete="email" placeholder="Tu email (opcional)" value={leadEmail} onChange={e => setLeadEmail(e.target.value)} maxLength={150} type="email" />
                 {leadError && <div style={{ ...s.errorMsg, marginBottom: 8 }}>{leadError}</div>}
                 <div style={s.leadBtns}>
                   <button type="submit" style={s.leadSubmit} disabled={leadSubmitting}>
@@ -641,12 +650,13 @@ export default function ChatWidget() {
             onChange={handleTextareaInput}
             onKeyDown={handleKey}
             placeholder="Escribe tu pregunta..."
+            aria-label="Escribe tu pregunta"
             style={s.textarea}
             rows={1}
             maxLength={500}
           />
           {/* Micrófono: solo si el navegador soporta reconocimiento de voz */}
-          {VOICE_SUPPORTED && (
+          {voz && (
             <button
               onClick={toggleVoice}
               disabled={loading}

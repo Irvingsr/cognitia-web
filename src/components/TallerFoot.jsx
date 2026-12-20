@@ -41,7 +41,9 @@ export default function TallerFoot() {
         </div>
       </div>
       <div className="t-wrap t-foot-legal">
-        <span>© {new Date().getFullYear()} Cognitia — EstrategIA Consulting</span>
+        {/* El año puede diferir entre el HTML horneado y el navegador (enero, antes del
+            siguiente build): se le avisa a React para que no lo tome como error al hidratar. */}
+        <span suppressHydrationWarning>© {new Date().getFullYear()} Cognitia — EstrategIA Consulting</span>
         <span style={{ display: 'flex', flexWrap: 'wrap', gap: 18 }}>
           <Link to="/privacidad">Aviso de Privacidad</Link>
           <Link to="/terminos">Términos y Condiciones</Link>

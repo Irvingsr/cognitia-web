@@ -101,7 +101,7 @@ export default function Diagnostico() {
           <div className="t-grid3" style={{ marginTop: 28 }}>
             {ANALIZAMOS.map((item, i) => (
               <div key={item.t} className="t-card">
-                <p className="t-quote" style={{ fontStyle: 'normal', color: 'var(--verde)', fontWeight: 700 }}>
+                <p className="t-quote" style={{ fontStyle: 'normal', color: 'var(--verde-osc)', fontWeight: 700 }}>
                   {String(i + 1).padStart(2, '0')}
                 </p>
                 <h3>{item.t}</h3>
@@ -129,7 +129,7 @@ export default function Diagnostico() {
           <ol className="t-grid2" style={{ listStyle: 'none', margin: '28px 0 0', padding: 0 }}>
             {DASHBOARD.map((t, i) => (
               <li key={t} style={{ display: 'flex', gap: 12, fontSize: 15, alignItems: 'baseline' }}>
-                <span style={{ color: 'var(--verde)', fontWeight: 700, flexShrink: 0 }}>
+                <span style={{ color: 'var(--verde-osc)', fontWeight: 700, flexShrink: 0 }}>
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 {t}
@@ -182,7 +182,7 @@ export default function Diagnostico() {
             <Link to="/contacto" className="t-btn t-btn-claro">Solicitar Diagnóstico Estratégico →</Link>
             <Link to="/scorecard" className="t-btn-ghost t-ghost-claro">Hacer primero la evaluación gratuita</Link>
           </div>
-          <p style={{ fontSize: 13, color: 'rgba(255,255,255,.7)', marginTop: 18 }}>
+          <p style={{ fontSize: 13, marginTop: 18 }}>
             La evaluación gratuita es un punto de partida de dos minutos. No sustituye al
             Diagnóstico Estratégico.
           </p>

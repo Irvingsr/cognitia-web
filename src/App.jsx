@@ -29,8 +29,11 @@ export default function App() {
   return (
     <div className="taller">
       <Seo />
+      {/* Primer Tab de la página: lleva al contenido sin recorrer el menú. Es un <a> normal
+          (no <Link>): el navegador mueve el foco a <main>, que por eso lleva tabIndex -1. */}
+      <a className="t-salto" href="#contenido">Saltar al contenido</a>
       <TallerNav />
-      <main style={{ position: 'relative', zIndex: 1 }}>
+      <main id="contenido" tabIndex={-1} style={{ position: 'relative', zIndex: 1 }}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/servicios" element={<Servicios />} />
