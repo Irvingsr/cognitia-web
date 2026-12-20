@@ -66,6 +66,19 @@ export const seo = {
     description:
       'En qué creemos y cómo trabajamos con los negocios que acompañamos.',
   },
+  // Página de zona, publicada el 20-dic-2026. Para volver a cerrarla basta agregar
+  // `noindex: true` a esta entrada: sale sola de buscadores, del sitemap, de llms.txt
+  // y del pie del sitio (lo aplican Seo.jsx, prerender.mjs y TallerFoot.jsx).
+  // `image`/`imageAlt`: imagen propia al compartir el enlace. `updated`: fecha real del
+  // último cambio de contenido; va al sitemap y a los datos estructurados.
+  '/comalcalco': {
+    title: 'Consultoría de negocios en Comalcalco, Tabasco | Cognitia',
+    description:
+      'Consultoría de negocios en Comalcalco, Tabasco. Te visito para revisar con tu equipo qué clientes siguen esperando respuesta. Primera conversación gratis.',
+    image: `${SITE_URL}/og-comalcalco.jpg`,
+    imageAlt: 'Cognitia: consultoría de negocios en Comalcalco, Tabasco',
+    updated: '2026-12-20',
+  },
 }
 
 /** Metadata de una ruta. Si no está registrada, devuelve la del Home. */

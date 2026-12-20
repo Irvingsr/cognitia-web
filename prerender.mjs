@@ -33,7 +33,11 @@ const STATIC_ROUTES = [
   '/blog',
   '/privacidad',
   '/terminos',
+  '/comalcalco',
 ]
+
+const ROBOTS_INDEX = '<meta name="robots" content="index, follow">'
+const ROBOTS_NOINDEX = '<meta name="robots" content="noindex, follow">'
 
 /** Escapa texto que va dentro de un atributo HTML. */
 function attr(value = '') {
@@ -54,7 +58,16 @@ function text(value = '') {
 
 /** Sustituye en la plantilla la metadata por la de esta ruta. */
 function applyMeta(template, meta) {
-  return template
+  let base = template
+  // Imagen al compartir: solo se toca si la ruta trae la suya; si no, queda la del sitio.
+  if (meta.image) {
+    const alt = meta.imageAlt ? `\n    <meta property="og:image:alt" content="${attr(meta.imageAlt)}">` : ''
+    if (!/<meta property="og:image"\s+content="[^"]*">/.test(base)) throw new Error('no se encontró la etiqueta og:image')
+    base = base
+      .replace(/<meta property="og:image"\s+content="[^"]*">/, `<meta property="og:image" content="${attr(meta.image)}">${alt}`)
+      .replace(/<meta name="twitter:image"\s+content="[^"]*">/, `<meta name="twitter:image" content="${attr(meta.image)}">`)
+  }
+  return base
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${text(meta.title)}</title>`)
     .replace(
       /<meta name="description" content="[^"]*">/,
@@ -119,10 +132,17 @@ async function run() {
     try {
       const appHtml = render(route)
       const meta = getMeta(route)
-      const html = applyMeta(template, meta).replace(
+      let html = applyMeta(template, meta).replace(
         '<div id="root"></div>',
         `<div id="root">${appHtml}</div>`
       )
+
+      // Ruta en prueba (noindex en seo.js): se hornea ya cerrada a buscadores.
+      // Si la etiqueta no está, se detiene el build antes que publicarla abierta.
+      if (meta.noindex) {
+        if (!html.includes(ROBOTS_INDEX)) throw new Error('no se encontró la etiqueta robots para marcarla noindex')
+        html = html.replace(ROBOTS_INDEX, ROBOTS_NOINDEX)
+      }
 
       const file = outputPath(route)
       await mkdir(dirname(file), { recursive: true })
@@ -145,7 +165,7 @@ async function run() {
       type: 'website',
     })
       .replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`)
-      .replace('<meta name="robots" content="index, follow">', '<meta name="robots" content="noindex, follow">')
+      .replace(ROBOTS_INDEX, ROBOTS_NOINDEX)
 
     await writeFile(join(DIST, '404.html'), html, 'utf8')
     console.log(`  ✓ ${'404.html'.padEnd(42)} ${String(html.length).padStart(7)} B`)
@@ -161,12 +181,17 @@ async function run() {
   // build en todas las rutas la volvería falsa, y Google ignora lastmod poco confiable.
   const lastmod = route => {
     const post = posts.find(p => `/blog/${p.slug}` === route)
-    return post ? `    <lastmod>${post.updated || post.date}</lastmod>` : null
+    if (post) return `    <lastmod>${post.updated || post.date}</lastmod>`
+    // Páginas fijas: solo si seo.js declara su fecha real (`updated`).
+    const fecha = STATIC_ROUTES.includes(route) && seoFor(route).updated
+    return fecha ? `    <lastmod>${fecha}</lastmod>` : null
   }
+  // Las rutas en prueba (noindex) no entran al sitemap.
+  const indexables = routes.filter(route => !getMeta(route).noindex)
   const sitemap = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...routes.map(route =>
+    ...indexables.map(route =>
       [
         '  <url>',
         `    <loc>${SITE_URL}${route === '/' ? '/' : route}</loc>`,
@@ -179,7 +204,7 @@ async function run() {
     '',
   ].join('\n')
   await writeFile(join(DIST, 'sitemap.xml'), sitemap, 'utf8')
-  console.log(`  ✓ ${'sitemap.xml'.padEnd(42)} ${String(routes.length).padStart(7)} URLs`)
+  console.log(`  ✓ ${'sitemap.xml'.padEnd(42)} ${String(indexables.length).padStart(7)} URLs`)
 
   // llms.txt (formato llmstxt.org): resumen del sitio para asistentes y motores de
   // respuesta. Se genera de las mismas fuentes que las páginas (seo.js, posts.js,
@@ -208,6 +233,8 @@ async function run() {
     pagina('Calculadora ROI', '/calculadora'),
     pagina('Manifiesto', '/manifiesto'),
     pagina('Contacto', '/contacto'),
+    // Las páginas de zona entran solas cuando dejan de estar en prueba (noindex en seo.js).
+    ...(seoFor('/comalcalco').noindex ? [] : [pagina('Consultoría en Comalcalco, Tabasco', '/comalcalco')]),
     '',
     '## Blog',
     '',

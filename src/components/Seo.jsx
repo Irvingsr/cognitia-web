@@ -38,12 +38,13 @@ export default function Seo({ title, description, image, type = 'website', noind
     const base = seoFor(pathname)
     const finalTitle = title || base.title
     const finalDescription = description || base.description
-    const finalImage = image || DEFAULT_OG_IMAGE
+    const finalImage = image || base.image || DEFAULT_OG_IMAGE
     const canonical = absoluteUrl(pathname)
 
     document.title = finalTitle
     setMeta('name', 'description', finalDescription)
-    setMeta('name', 'robots', noindex ? 'noindex, follow' : 'index, follow')
+    // `base.noindex` viene de seo.js: rutas en prueba que todavía no deben indexarse.
+    setMeta('name', 'robots', noindex || base.noindex ? 'noindex, follow' : 'index, follow')
     setCanonical(canonical)
 
     setMeta('property', 'og:type', type)
@@ -51,6 +52,10 @@ export default function Seo({ title, description, image, type = 'website', noind
     setMeta('property', 'og:title', finalTitle)
     setMeta('property', 'og:description', finalDescription)
     setMeta('property', 'og:image', finalImage)
+    // El texto alternativo solo aplica a la imagen propia de una ruta; al salir de ella se quita.
+    const altActual = document.head.querySelector('meta[property="og:image:alt"]')
+    if (!image && base.imageAlt) setMeta('property', 'og:image:alt', base.imageAlt)
+    else if (altActual) altActual.remove()
     setMeta('property', 'og:site_name', SITE_NAME)
     setMeta('property', 'og:locale', 'es_MX')
 

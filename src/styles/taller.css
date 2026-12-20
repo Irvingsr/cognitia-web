@@ -4,6 +4,7 @@
   --blanco:#FFFFFF;
   --verde:#7B5CF5;
   --verde-osc:#5B44C9;
+  --azul:#5B8DEF;
   --salvia:#EFEAFE;
   --salvia-borde:#DCD1F7;
   --tinta:#252C28;
@@ -369,6 +370,103 @@ textarea.t-input{resize:vertical}
   background:var(--blanco);font-family:inherit;font-size:15px;color:var(--tinta);
 }
 
+/* ---- página de zona (Comalcalco): presentación, tablilla de pendientes y dibujo ---- */
+.t-ancla{scroll-margin-top:44px}
+
+/* enlace al pie de una tarjeta: mismo aspecto que "Terminas con" */
+/* morado oscuro: el morado de marca no alcanza el contraste mínimo en letra chica */
+.taller a.t-entrega{display:block;color:var(--verde-osc)}
+.taller a.t-entrega:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* enlace dentro de un párrafo */
+.taller a.t-enlace{color:var(--verde-osc);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.taller a.t-enlace:hover{color:var(--tinta)}
+/* que el párrafo no deje una sola palabra en el último renglón */
+.taller p:has(>a.t-enlace){text-wrap:pretty}
+
+/* etiqueta dentro del titular: se ve igual que cuando va arriba, suelta */
+.taller h1>.t-eyebrow{display:block;line-height:1.65;text-wrap:wrap;margin:0}
+
+/* retrato + presentación en el hero */
+.t-persona{display:flex;align-items:center;gap:20px}
+.taller .t-retrato{
+  flex-shrink:0;width:104px;height:104px;border-radius:50%;object-fit:cover;
+  border:1px solid var(--borde);
+  box-shadow:0 0 0 4px var(--blanco),0 0 0 5px var(--salvia-borde);
+}
+.t-persona .t-lead strong{display:block;color:var(--tinta);font-weight:600;margin-bottom:2px}
+
+/* tablilla: una tarjeta del sitio sobre una base con el degradado de la marca */
+.t-tablilla{position:relative;isolation:isolate;margin:18px 28px 26px 14px}
+.t-tablilla::before{
+  content:'';position:absolute;inset:-14px -19px -22px -12px;z-index:-1;
+  border-radius:calc(var(--radio) + 8px);transform:rotate(3.7deg);
+  background:linear-gradient(135deg,var(--verde),var(--azul));
+}
+.t-tablilla-papel{
+  position:relative;background:var(--blanco);
+  border:1px solid var(--borde);border-radius:var(--radio);
+  padding:38px 28px 22px;
+  box-shadow:0 1px 2px rgba(37,44,40,.04),0 18px 44px -26px rgba(37,44,40,.35);
+}
+.t-tablilla-clip{
+  position:absolute;top:0;left:50%;width:34%;transform:translate(-50%,-51%);
+  filter:drop-shadow(0 3px 2px rgba(37,44,40,.14));
+}
+.t-tablilla-cab{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.t-tablilla-titulo{font-size:19.5px;font-weight:600;line-height:1.3;letter-spacing:1.5px;color:var(--tinta)}
+.t-tablilla-tipo{
+  font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;
+  color:var(--verde-osc);background:var(--salvia);padding:5px 12px;border-radius:100px;
+}
+.t-tarea{display:flex;align-items:center;gap:12px;padding:16px 0;border-top:1px solid var(--borde);cursor:pointer}
+.t-tarea input{
+  -webkit-appearance:none;appearance:none;display:grid;place-content:center;flex-shrink:0;
+  width:24px;height:24px;margin:0;border:1.5px solid var(--verde);border-radius:6px;
+  background:var(--blanco);cursor:pointer;
+}
+.t-tarea input:checked{background:var(--verde);border-color:var(--verde)}
+.t-tarea input:checked::after{
+  content:'';width:5px;height:10px;border:solid var(--blanco);border-width:0 2px 2px 0;
+  transform:translateY(-1px) rotate(45deg);
+}
+.t-tarea input:focus-visible{outline:2px solid var(--verde);outline-offset:3px}
+.t-tarea strong{display:block;font-size:15.5px;font-weight:600;line-height:1.4;color:var(--tinta)}
+.t-tarea small{display:block;font-size:14px;line-height:1.5;color:var(--tinta-2);margin-top:2px}
+.t-tarea input:checked + span strong{text-decoration:line-through;color:var(--tinta-2)}
+.t-tarea time{
+  margin-left:auto;font-size:14.5px;font-weight:600;color:var(--verde-osc);
+  white-space:nowrap;font-variant-numeric:tabular-nums;
+}
+.t-tablilla-pie{
+  display:flex;align-items:center;gap:9px;padding:16px 15% 0 0;border-top:1px solid var(--borde);
+  font-size:14px;line-height:1.45;color:var(--tinta-2);
+}
+.t-tablilla-pie svg{flex-shrink:0;color:var(--verde)}
+.t-tablilla-ok{color:var(--verde);font-weight:600}
+.t-cacao{
+  position:absolute;right:-28px;bottom:-15%;width:min(27%,128px);pointer-events:none;
+  filter:drop-shadow(0 3px 2px rgba(37,44,40,.14));
+}
+
+/* pasos numerados dentro de la banda del método */
+.t-pasos{list-style:none;margin:0;padding:0}
+.taller .t-pasos + .t-metodo-pie{margin-top:28px}
+.taller .t-paso{
+  font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--tinta-2);margin-bottom:8px;
+}
+
+/* acordeón con botón: se abre también con el teclado */
+.t-acc-item>h3{font-size:16.5px;font-weight:600;line-height:1.35}
+.taller button.t-acc-head{
+  width:100%;background:none;border:0;text-align:left;
+  font:inherit;letter-spacing:inherit;color:inherit;
+}
+.taller button.t-acc-head:focus-visible{outline-offset:-3px;border-radius:var(--radio)}
+.t-acc-body p + p{margin-top:10px}
+.t-acc-flecha::before{content:'⌄'}
+
 /* ---- responsive ---- */
 @media (max-width:980px){
   .t-hero-in{grid-template-columns:1fr;gap:44px}
@@ -378,6 +476,13 @@ textarea.t-input{resize:vertical}
   .t-blog-grid{grid-template-columns:1fr 1fr}
   .t-foot-in{grid-template-columns:1fr 1fr;gap:34px}
   .t-contact-grid,.t-calc-grid{grid-template-columns:1fr;gap:32px}
+  .t-tablilla{width:min(540px,100% - 42px);margin:18px auto 30px}
+}
+/* Entre 981 y 1359 px los botones flotantes (WhatsApp y chat) caen sobre la orilla
+   derecha del contenido: ahí el dibujo pasa a la esquina izquierda, en espejo. */
+@media (min-width:981px) and (max-width:1359px){
+  .t-cacao{right:auto;left:-28px;bottom:-22%;transform:scaleX(-1)}
+  .t-tablilla-pie{padding-right:0;padding-left:88px}
 }
 @media (max-width:820px){
   .t-links,.t-navcta{display:none}
@@ -394,6 +499,23 @@ textarea.t-input{resize:vertical}
   .t-actions .t-btn,.t-actions .t-btn-ghost{width:100%}
   .t-pregunta{font-size:18px;padding:20px 22px}
   .t-cta{padding:60px 0}
+  .t-persona{gap:14px}
+  .taller .t-retrato{width:84px;height:84px}
+  .t-tablilla{width:calc(100% - 12px);margin:14px auto 26px}
+  .t-tablilla::before{inset:-10px -7px -13px;transform:rotate(2.6deg)}
+  .t-tablilla-papel{padding:30px 16px 16px}
+  .t-tablilla-cab{flex-wrap:wrap;gap:6px 10px;margin-bottom:12px}
+  .t-tarea{align-items:flex-start;gap:10px;padding:13px 0}
+  .t-tarea input{margin-top:1px}
+  .t-tarea strong{font-size:15px}
+  .t-tarea small,.t-tarea time{font-size:13.5px}
+  .t-tablilla-pie{font-size:13.5px;padding-top:13px;padding-right:18%}
+  .t-cacao{right:-6px;bottom:-9%;width:min(25%,92px)}
+}
+@media (max-width:365px){
+  .t-tarea{display:grid;grid-template-columns:24px 1fr;gap:4px 10px}
+  .t-tarea time{grid-column:2;margin-left:0}
+  .taller .t-retrato{width:72px;height:72px}
 }
 @media (prefers-reduced-motion:reduce){
   .taller *{transition:none!important}

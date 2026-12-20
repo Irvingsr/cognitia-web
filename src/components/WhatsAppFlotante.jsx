@@ -22,6 +22,7 @@ const POR_RUTA = [
   ['/contacto',    'Hola Irving, quiero platicar sobre mi negocio y ver si puedes ayudarme.'],
   ['/manifiesto',  'Hola Irving, leí cómo trabajas y me gustaría platicar sobre mi negocio.'],
   ['/blog',        'Hola Irving, estaba leyendo un artículo de tu blog y me surgió una duda sobre mi negocio.'],
+  ['/comalcalco',  'Hola, Irving. Vi la página de Cognitia para Comalcalco y me interesa la consultoría presencial para mi negocio.'],
 ]
 
 /** Mensaje por sección dentro del inicio. */
