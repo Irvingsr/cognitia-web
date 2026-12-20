@@ -7,7 +7,9 @@
 // Si algún día se invierte ese redirect en el panel, basta cambiar esta constante.
 export const SITE_URL = 'https://www.cognitiamx.com'
 export const SITE_NAME = 'Cognitia'
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.jpg`
+// La marca ?v= obliga a WhatsApp, Facebook y LinkedIn a pedir la imagen otra vez (la guardan por
+// dirección). Al cambiar public/og-image.jpg, subir el número aquí y en index.html.
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.jpg?v=2`
 
 /** Construye una URL absoluta y canónica a partir de una ruta. */
 export function absoluteUrl(path = '/') {
