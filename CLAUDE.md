@@ -156,6 +156,9 @@ Colores oficiales del logo: **morado `#7B5CF5`** + **azul `#5B8DEF`**. Fondo mar
 > fondos, bordes, adornos y letra grande. En letra chica sobre marfil, blanco o salvia se usa
 > `--verde-osc`; con letra blanca encima, fondos `-osc`. Sobre la banda de cierre (`.t-cta`) la letra
 > va en blanco pleno, sin transparencia.
+>
+> **Orden de títulos:** nunca saltar de `h1` a `h3`. El título de una tarjeta o de un paso que cuelga
+> directo del `h1` es `<h2 className="t-h3">`: se ve como un h3 y cuenta como h2.
 
 > La paleta oscura vieja (`--electric`, `--dark`, glassmorphism) ya NO es la dirección del sitio.
 > No reintroducirla.

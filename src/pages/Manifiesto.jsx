@@ -24,7 +24,7 @@ function AccordionItem({ item }) {
     <div className={`t-acc-item${open ? ' t-acc-open' : ''}`}>
       <div className="t-acc-head" onClick={() => setOpen(o => !o)}>
         <div style={{ flex: 1 }}>
-          <h3>{item.title}</h3>
+          <h2 className="t-h3">{item.title}</h2>
           {open && <p className="t-acc-sub">{item.sub}</p>}
         </div>
         <span className="t-acc-chevron">⌄</span>
