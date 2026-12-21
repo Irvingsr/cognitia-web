@@ -1,0 +1,16 @@
+{
+  "id": "/tablero",
+  "name": "Tablero",
+  "short_name": "Tablero",
+  "lang": "es-MX",
+  "start_url": "/tablero?abrir=1",
+  "scope": "/tablero",
+  "display": "standalone",
+  "background_color": "#060C18",
+  "theme_color": "#060C18",
+  "icons": [
+    { "src": "/tablero/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/tablero/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/tablero/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

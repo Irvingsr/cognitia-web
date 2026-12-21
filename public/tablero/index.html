@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tablero</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#060C18">
+<link rel="manifest" href="/tablero/manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="/tablero/icon-192.png">
+<link rel="apple-touch-icon" href="/tablero/icon-192.png">
+<script>
+/* Acceso directo: el ícono abre esta página con ?abrir=1 y salta al tablero.
+   Sin ese dato la página se queda quieta para poder agregarla a la pantalla de inicio. */
+var DESTINO = "https://claude.ai/artifact/QALALBKf6qQvd14A8oufKy";
+if (/[?&]abrir=1(&|$)/.test(location.search)) location.replace(DESTINO);
+</script>
+<style>
+  :root{--fondo:#060C18;--panel:#0E1729;--borde:#1E2A44;--texto:#E8EEF9;--suave:#9DB0CC;--electrico:#00C2FF;--morado:#7B5CF5}
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:var(--fondo);color:var(--texto);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;display:flex;align-items:center;justify-content:center;padding:24px}
+  main{width:100%;max-width:420px;text-align:center}
+  img{width:96px;height:96px;border-radius:22px;display:block;margin:0 auto 16px}
+  h1{font-size:1.6rem;margin:0 0 4px}
+  p{margin:0 0 20px;color:var(--suave)}
+  a.boton{display:block;padding:14px 18px;border-radius:12px;background:linear-gradient(135deg,var(--electrico),var(--morado));color:#000;font-weight:700;text-decoration:none;font-size:1.05rem}
+  a.boton:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  section{margin-top:28px;padding:16px 18px;border:1px solid var(--borde);border-radius:12px;background:var(--panel);text-align:left}
+  h2{font-size:1rem;margin:0 0 8px}
+  ol{margin:0;padding-left:1.2em;color:var(--suave)}
+  li{margin:4px 0}
+  li b{color:var(--texto);font-weight:600}
+</style>
+</head>
+<body>
+<main>
+  <img src="/tablero/icon-192.png" alt="" width="96" height="96">
+  <h1>Tablero</h1>
+  <p>Acceso privado. Pide iniciar sesión.</p>
+  <a class="boton" href="https://claude.ai/artifact/QALALBKf6qQvd14A8oufKy">Abrir el tablero</a>
+  <section aria-labelledby="como">
+    <h2 id="como">Para dejarlo como ícono en Android</h2>
+    <ol>
+      <li>En Chrome, toca los <b>tres puntos</b> de arriba a la derecha.</li>
+      <li>Toca <b>«Agregar a pantalla principal»</b> y luego <b>«Instalar»</b>.</li>
+      <li>Abre el tablero desde el ícono nuevo.</li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>
