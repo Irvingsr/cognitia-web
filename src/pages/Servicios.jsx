@@ -72,7 +72,7 @@ export default function Servicios() {
                 <p className="t-quote">
                   {String(i + 1).padStart(2, '0')} · {sv.label}
                 </p>
-                <h3>{sv.title}</h3>
+                <h2 className="t-h3">{sv.title}</h2>
                 <p className="t-cardtxt">{sv.desc}</p>
                 <ul className="t-checklist" style={{ marginTop: 18 }}>
                   {sv.items.map(item => <li key={item}>{item}</li>)}

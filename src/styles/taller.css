@@ -157,6 +157,11 @@
   font-size:clamp(26px,3.3vw,38px);line-height:1.2;font-weight:600;
   letter-spacing:-.018em;text-wrap:balance;
 }
+/* Un h2 con la cara de un h3, para el título de una tarjeta o de un paso que cuelga directo del h1:
+   el orden de títulos no debe saltar de h1 a h3 (lectores de pantalla y buscadores).
+   Repite los valores que un h3 hereda de index.css; las reglas por contexto de abajo
+   (.t-card, .t-acc-head, .t-blog-card) lo afinan igual que a un h3. */
+.taller .t-h3{font-size:clamp(1.4rem,2.5vw,2rem);line-height:1.1;font-weight:700;letter-spacing:1.5px;text-wrap:wrap}
 .t-sub{font-size:17px;line-height:1.7;color:var(--tinta-2);margin-top:16px}
 
 .t-grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
@@ -171,7 +176,7 @@
   font-size:15px;font-style:italic;color:var(--tinta-2);line-height:1.6;
   padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--borde);
 }
-.t-card h3{font-size:19.5px;font-weight:600;line-height:1.3;margin-bottom:12px}
+.t-card h3,.t-card .t-h3{font-size:19.5px;font-weight:600;line-height:1.3;margin-bottom:12px}
 .t-cardtxt{font-size:15.5px;line-height:1.7;color:var(--tinta-2);flex:1}
 .t-entrega{
   margin-top:22px;padding-top:18px;border-top:1px solid var(--borde);
@@ -260,7 +265,7 @@
   display:flex;align-items:flex-start;justify-content:space-between;gap:16px;
   padding:20px 24px;cursor:pointer;
 }
-.t-acc-head h3{font-size:16.5px;font-weight:600}
+.t-acc-head h3,.t-acc-head .t-h3{font-size:16.5px;font-weight:600}
 .t-acc-sub{font-size:12.5px;color:var(--verde-osc);margin-top:4px}
 .t-acc-chevron{
   flex-shrink:0;font-size:22px;line-height:1;color:var(--tinta-2);
@@ -323,7 +328,7 @@ textarea.t-input{resize:vertical}
   text-transform:uppercase;color:var(--verde-osc);background:var(--salvia);
   padding:5px 12px;border-radius:100px;margin-bottom:14px;
 }
-.t-blog-card h3{font-size:18.5px;font-weight:600;line-height:1.35;margin-bottom:10px}
+.t-blog-card h3,.t-blog-card .t-h3{font-size:18.5px;font-weight:600;line-height:1.35;margin-bottom:10px}
 .t-blog-excerpt{font-size:14.5px;line-height:1.65;color:var(--tinta-2);flex:1}
 .t-blog-meta{
   display:flex;gap:10px;font-size:12.5px;color:var(--tinta-2);

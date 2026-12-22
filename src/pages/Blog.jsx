@@ -47,7 +47,7 @@ function PostCard({ post }) {
   return (
     <Link to={`/blog/${post.slug}`} className="t-blog-card">
       <span className="t-blog-cat">{post.category}</span>
-      <h3>{post.title}</h3>
+      <h2 className="t-h3">{post.title}</h2>
       <p className="t-blog-excerpt">{post.excerpt}</p>
       <div className="t-blog-meta">
         <span>{post.author}</span>

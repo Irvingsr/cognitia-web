@@ -85,7 +85,7 @@ export default function Contacto() {
             {sent ? (
               <div className="t-thanks">
                 <div className="t-thanks-badge">✓</div>
-                <h3>¡Mensaje recibido!</h3>
+                <h2 className="t-h3">¡Mensaje recibido!</h2>
                 <p className="t-cardtxt">
                   Te contactaremos en menos de 24 horas. También puedes escribirnos por
                   WhatsApp para una respuesta más rápida.
@@ -96,7 +96,7 @@ export default function Contacto() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="t-form">
-                <h3>Envíanos un mensaje</h3>
+                <h2 className="t-h3">Envíanos un mensaje</h2>
                 <div className="t-form-row2">
                   <div className="t-field">
                     <label htmlFor="contacto-nombre">Nombre *</label>

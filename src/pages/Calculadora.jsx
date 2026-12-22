@@ -35,7 +35,7 @@ export default function Calculadora() {
 
             {/* ── SLIDERS ── */}
             <div className="t-card">
-              <h3>1. Configura tus datos</h3>
+              <h2 className="t-h3">1. Configura tus datos</h2>
               <p className="t-cardtxt" style={{ flex: 'none' }}>Ajusta los valores para aproximarlos a la realidad de tu empresa:</p>
 
               <SliderField
@@ -66,7 +66,7 @@ export default function Calculadora() {
 
             {/* ── RESULTADOS ── */}
             <div className="t-result-panel">
-              <h3 style={{ textAlign: 'center' }}>2. Impacto con Cognitia</h3>
+              <h2 className="t-h3" style={{ textAlign: 'center' }}>2. Impacto con Cognitia</h2>
               <p className="t-cardtxt" style={{ textAlign: 'center', flex: 'none', marginBottom: 18 }}>
                 Al automatizar el 75% de estas actividades rutinarias:
               </p>

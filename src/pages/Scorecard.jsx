@@ -120,7 +120,7 @@ export default function Scorecard() {
           {/* ── STEP 1: FORMULARIO ── */}
           {step === 1 && (
             <form onSubmit={startAnalysis} className="t-card">
-              <h3>Paso 1: Cuéntanos de tu negocio</h3>
+              <h2 className="t-h3">Paso 1: Cuéntanos de tu negocio</h2>
               <div className="t-form-row2" style={{ marginTop: 18 }}>
                 <div className="t-field">
                   <label htmlFor="scorecard-nombre">Nombre del Negocio / Empresa</label>
@@ -135,7 +135,7 @@ export default function Scorecard() {
                 </div>
               </div>
 
-              <h3 style={{ marginTop: 32 }}>Paso 2: ¿Con qué problemas lidias a diario?</h3>
+              <h2 className="t-h3" style={{ marginTop: 32 }}>Paso 2: ¿Con qué problemas lidias a diario?</h2>
               <p className="t-sub" style={{ margin: '6px 0 16px', fontSize: 14.5 }}>Selecciona todos los que apliquen:</p>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -175,7 +175,7 @@ export default function Scorecard() {
                   {progress}%
                 </span>
               </div>
-              <h3>Analizando la estructura de tu negocio...</h3>
+              <h2 className="t-h3">Analizando la estructura de tu negocio...</h2>
               <p className="t-cardtxt" style={{ maxWidth: 500 }}>
                 Procesando tus cuellos de botella e identificando qué conviene automatizar primero...
               </p>
@@ -194,7 +194,7 @@ export default function Scorecard() {
             <div className="t-grid2" style={{ gridTemplateColumns: '1fr 1.5fr', alignItems: 'start' }}>
               <div className="t-card t-card-center">
                 <span className="t-blog-cat">Resultado del Diagnóstico</span>
-                <h3 style={{ marginTop: 16 }}>{nombre || 'Tu Empresa'}</h3>
+                <h2 className="t-h3" style={{ marginTop: 16 }}>{nombre || 'Tu Empresa'}</h2>
                 <span className="t-cardtxt" style={{ marginBottom: 24 }}>{sector}</span>
 
                 <div style={{ width: 140, height: 140, margin: '8px 0 24px' }}>
@@ -224,7 +224,7 @@ export default function Scorecard() {
               </div>
 
               <div className="t-card">
-                <h3>Roadmap sugerido</h3>
+                <h2 className="t-h3">Roadmap sugerido</h2>
                 <p className="t-cardtxt" style={{ marginBottom: 24, flex: 'none' }}>
                   Acciones diseñadas por Cognitia para resolver tus cuellos de botella específicos:
                 </p>
