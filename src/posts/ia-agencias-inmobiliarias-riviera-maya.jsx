@@ -15,7 +15,7 @@ export default function PostIAInmobiliariasRivieraMaya() {
 
       <h2>El problema que nadie nombra: fricción cognitiva</h2>
       <p>
-        En hospitalidad de ultra-lujo — donde trabajé durante nueve años en resorts cinco estrellas de
+        En hospitalidad de ultralujo — donde trabajé durante nueve años en resorts cinco estrellas de
         cadenas internacionales en la Riviera Maya — existe un principio fundamental: <strong>el cliente nunca debe
         esperar, nunca debe repetir su información y nunca debe sentir que no era esperado.</strong>
       </p>
@@ -65,28 +65,21 @@ export default function PostIAInmobiliariasRivieraMaya() {
 
       <h2>Cómo se resuelven</h2>
       <p>
-        El <strong>Protocolo de Hospitalidad Cognitiva™</strong> de Cognitia implementa agentes
-        digitales que eliminan la fricción en cada una de estas áreas:
+        A veces basta con acordar quién contesta y a qué hora. Cuando no alcanza, un asistente
+        conectado al WhatsApp de tu agencia y un tablero de seguimiento ayudan en tres cosas:
       </p>
       <ul>
         <li>
-          <strong>Respuesta inmediata 24/7:</strong> el agente responde en segundos a cualquier
-          prospecto que llegue por WhatsApp, portal o formulario web. Con el tono y la personalidad
-          de tu agencia, no como un bot genérico.
+          <strong>Primera respuesta:</strong> el asistente contesta al momento con la información de
+          tu agencia y le pasa a una persona lo que no sabe resolver.
         </li>
         <li>
-          <strong>Calificación automática:</strong> el agente detecta el presupuesto, zona de
-          interés y urgencia del prospecto antes de pasarlo a un asesor humano. Tu equipo solo
-          habla con leads calificados.
+          <strong>Datos del prospecto:</strong> pregunta presupuesto, zona y fecha, y los deja
+          anotados para tu asesor.
         </li>
         <li>
-          <strong>Seguimiento estructurado:</strong> secuencias automáticas de mensajes que nutren
-          al prospecto en cada etapa del ciclo — desde el primer contacto hasta el cierre. Sin
-          que nadie tenga que recordar a quién llamar hoy.
-        </li>
-        <li>
-          <strong>Dashboard de pipeline:</strong> visibilidad en tiempo real de todos los prospectos
-          activos, con alertas cuando un lead lleva más de X días sin contacto.
+          <strong>Seguimiento:</strong> en el tablero ves en qué va cada prospecto y a cuál hay que
+          escribirle hoy.
         </li>
       </ul>
 

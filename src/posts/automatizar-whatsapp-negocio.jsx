@@ -2,28 +2,28 @@ export default function PostAutomatizarWhatsapp() {
   return (
     <article>
       <p>
-        Si tienes un negocio con presencia en WhatsApp, hay una probabilidad muy alta de que tu
-        equipo esté respondiendo los mismos cinco tipos de mensajes todos los días. Siempre.
-        Sin excepción.
+        Si tu negocio usa WhatsApp, es probable que tu equipo conteste todos los días los mismos
+        cinco tipos de mensajes.
       </p>
       <p>
-        Eso no es un problema de disciplina ni de organización — es una oportunidad perfecta para
-        automatización. Un agente digital puede manejar estas conversaciones solo, al instante,
-        las 24 horas, sin que nadie tenga que estar pendiente del teléfono.
+        Buena parte se puede contestar sin que nadie esté pendiente del teléfono. Lo hace un
+        agente digital: un programa que responde con la información que tú le das y le pasa a una
+        persona lo que no sabe resolver.
       </p>
 
       <h2>1. "¿Tienen disponibilidad para el [fecha]?"</h2>
       <p>
-        La consulta de disponibilidad es el mensaje más repetido en negocios de servicios:
-        restaurantes, clínicas, salones, talleres, despachos. Un agente conectado a tu calendario
-        puede responder, ofrecer opciones y confirmar la cita — sin intervención humana.
+        Preguntar por disponibilidad es de lo más común en los negocios de servicios: restaurantes,
+        clínicas, salones, talleres, despachos. Un agente puede preguntar qué día y a qué hora le
+        acomoda al cliente y pasarte el dato para que tú confirmes. Apartar la cita en tu agenda es
+        otro servicio y se cotiza aparte.
       </p>
 
       <h2>2. "¿Cuánto cuesta [producto/servicio]?"</h2>
       <p>
-        Casi siempre tiene una respuesta estándar. Un agente puede responder con
-        la información correcta, agregar fotos o catálogos si los tienes, y guiar al cliente
-        hacia el siguiente paso — ya sea una cotización personalizada o una compra directa.
+        Casi siempre tiene una respuesta estándar. Un agente puede responder con la información
+        correcta y llevar al cliente al siguiente paso: juntar los datos de su cotización o
+        pasarlo contigo para cerrar la compra.
       </p>
 
       <h2>3. "¿En qué horarios atienden?"</h2>
@@ -35,16 +35,16 @@ export default function PostAutomatizarWhatsapp() {
 
       <h2>4. "Quiero hacer un pedido"</h2>
       <p>
-        En negocios de comida, productos o servicios con catálogo fijo, un agente puede
-        recibir el pedido completo: producto, cantidad, dirección, forma de pago. Todo
-        queda registrado en tu sistema sin que nadie tenga que teclear nada.
+        En negocios de comida, productos o servicios con catálogo fijo, un agente puede preguntar
+        producto, cantidad, dirección y forma de pago, y dejarte el pedido anotado para que una
+        persona lo confirme.
       </p>
 
       <h2>5. "¿Ya está listo mi pedido / mi cita es mañana?"</h2>
       <p>
-        Los recordatorios y confirmaciones son tareas críticas que consumen tiempo y que,
-        si no se hacen, generan cancelaciones de último minuto. Un agente los hace solos,
-        con el tono correcto y en el momento exacto.
+        Los recordatorios y las confirmaciones quitan tiempo y, cuando nadie los manda, hay
+        cancelaciones de último minuto. Se pueden programar para que salgan solos, escritos con
+        el tono de tu negocio. Van con el servicio de agenda, que se cotiza aparte.
       </p>
 
       <h2>¿Cuánto tiempo libera esto en la práctica?</h2>
@@ -56,7 +56,7 @@ export default function PostAutomatizarWhatsapp() {
 
       <h2>¿Cómo se implementa?</h2>
       <p>
-        El agente se conecta a tu WhatsApp Business a través de la API oficial de Meta. Si ya
+        El agente se conecta a tu WhatsApp Business por la vía oficial de Meta, la dueña de WhatsApp. Si ya
         usas la app de WhatsApp Business, puedes conservar tu número y seguir contestando desde
         ella. Los mensajes de los{' '}
         <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/onboarding-business-app-users/" target="_blank" rel="noopener noreferrer">últimos seis meses</a>{' '}

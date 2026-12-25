@@ -8,7 +8,7 @@ import { renderToString } from 'react-dom/server'
 import { StaticRouter } from 'react-router-dom/server'
 import App from './App.jsx'
 import { seoFor, absoluteUrl, DEFAULT_OG_IMAGE } from './data/seo.js'
-import { getPost } from './data/posts.js'
+import { getPost, tituloSeo } from './data/posts.js'
 
 /** HTML de la app para una ruta dada. */
 export function render(url) {
@@ -34,7 +34,7 @@ export function getMeta(url) {
     const post = getPost(blogMatch[1])
     if (post) {
       return {
-        title: `${post.title} | Cognitia`,
+        title: tituloSeo(post),
         description: post.excerpt,
         canonical,
         type: 'article',

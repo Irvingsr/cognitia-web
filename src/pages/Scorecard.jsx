@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { CALENDLY_URL } from '../data/contacto'
 import { abrirWhatsapp } from '../lib/abrirWhatsapp'
 import { medir } from '../lib/medicion'
 
@@ -126,7 +125,7 @@ export default function Scorecard() {
           <p className="t-micro" style={{ margin: '20px auto 0', maxWidth: 620, borderTop: '1px solid var(--borde)', paddingTop: 16 }}>
             Es una primera lectura automática. <strong>No sustituye al{' '}
             <Link to="/diagnostico" style={{ color: 'var(--verde-osc)' }}>Diagnóstico Estratégico Cognitia</Link></strong>,
-            que analiza tu operación a fondo y entrega un dashboard con prioridades y un plan
+            que analiza tu operación a fondo y entrega un tablero con prioridades y un plan
             de acción.
           </p>
         </div>
@@ -212,10 +211,6 @@ export default function Scorecard() {
                   <button type="button" className="t-btn" style={{ width: '100%' }} onClick={() => abrirWhatsapp(mensaje, 'Enviar mi resultado')}>
                     Enviar mi resultado por WhatsApp
                   </button>
-                  <p style={{ margin: '14px 0 0', textAlign: 'center' }}>
-                    ¿Prefieres hablarlo?{' '}
-                    <a href={CALENDLY_URL} target="_blank" rel="noreferrer" className="t-enlace">Agenda una llamada de 30 minutos</a>
-                  </p>
                 </div>
               </div>
             </div>

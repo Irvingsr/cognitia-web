@@ -34,6 +34,8 @@ const STATIC_ROUTES = [
   '/privacidad',
   '/terminos',
   '/comalcalco',
+  '/villahermosa',
+  '/google-maps-y-pagina-web',
 ]
 
 const ROBOTS_INDEX = '<meta name="robots" content="index, follow">'
@@ -216,15 +218,15 @@ async function run() {
     '# Cognitia',
     '',
     `> Consultoría en automatización de procesos para negocios, con sede en ${contacto.UBICACION}`,
-    '> (México). Primero diagnostica dónde un negocio pierde clientes, tiempo y eficiencia con',
-    '> su metodología, el Índice de Fricción Cognitiva™, y después implementa solo lo que ese',
-    '> diagnóstico justifica.',
+    '> (México). Revisa dónde un negocio pierde clientes y tiempo, e implementa solo lo que le hace',
+    '> falta. Si hay que revisar toda la operación, empieza por un Diagnóstico Estratégico con su',
+    '> metodología, el Índice de Fricción Cognitiva™.',
     '',
     `- Fundador: Irving de los Santos Reyes`,
-    `- Zona de atención: visitas presenciales en ${contacto.ZONA_TEXTO}, Tabasco; en Playa del Carmen, Quintana Roo, a distancia y con visitas con cita previa; el resto de México, por videollamada`,
-    `- Primer paso: en esos municipios de Tabasco, una visita de 30 minutos en el negocio, sin costo; en el resto de México, una llamada de 30 minutos, también sin costo`,
+    `- Zona de atención: visitas presenciales en ${contacto.ZONA_TEXTO}, Tabasco; en Playa del Carmen, Quintana Roo, primero por videollamada y en persona solo con cita confirmada por Irving; el resto de México, por videollamada`,
+    `- Primer paso: en esos municipios de Tabasco, una visita de 30 minutos en el negocio, sin costo; en el resto de México, una videollamada de 30 minutos, también sin costo`,
     `- Giros con los que trabaja: refaccionarias y distribuidoras, clínicas y consultorios, empresas de servicios y otros negocios que dan seguimiento a clientes`,
-    `- Servicios: Diagnóstico Estratégico con plan a 30, 60 y 90 días; automatización e integración de sistemas (atención por WhatsApp, seguimiento comercial, CRM, reportes); capacitación de equipos en el uso de Claude, ChatGPT y Gemini`,
+    `- Servicios: Diagnóstico Estratégico con plan a 30, 60 y 90 días; automatización e integración de sistemas (atención por WhatsApp, seguimiento comercial, CRM, reportes); ficha de Google, reseñas y página web, que se contratan por separado; capacitación de equipos en el uso de Claude, ChatGPT y Gemini`,
     `- Contacto: WhatsApp ${contacto.TELEFONO_DISPLAY} · ${contacto.EMAIL} · ${SITE_URL}`,
     '',
     '## Páginas principales',
@@ -236,8 +238,12 @@ async function run() {
     pagina('Calculadora de tareas repetitivas', '/calculadora'),
     pagina('Manifiesto', '/manifiesto'),
     pagina('Contacto', '/contacto'),
-    // Las páginas de zona entran solas cuando dejan de estar en prueba (noindex en seo.js).
-    ...(seoFor('/comalcalco').noindex ? [] : [pagina('Consultoría en Comalcalco, Tabasco', '/comalcalco')]),
+    // Estas páginas entran solas cuando dejan de estar en prueba (noindex en seo.js).
+    ...[
+      ['Consultoría en Comalcalco, Tabasco', '/comalcalco'],
+      ['Consultoría en Villahermosa, Tabasco', '/villahermosa'],
+      ['Google Maps y página web', '/google-maps-y-pagina-web'],
+    ].filter(([, ruta]) => !seoFor(ruta).noindex).map(([nombre, ruta]) => pagina(nombre, ruta)),
     '',
     '## Blog',
     '',

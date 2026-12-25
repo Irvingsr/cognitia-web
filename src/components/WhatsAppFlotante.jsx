@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
-import { whatsappCon, VISITA_URL } from '../data/contacto'
+import { whatsappCon, VISITA_URL, VISITA_VILLAHERMOSA_URL, VISITA_GOOGLE_URL } from '../data/contacto'
 
 /**
  * Botón flotante de WhatsApp con mensaje según el contexto.
@@ -25,15 +25,19 @@ const POR_RUTA = [
 ]
 
 /** Páginas donde el botón pide la visita gratis, con el mismo mensaje que su botón principal. */
-const CON_VISITA = ['/comalcalco']
+const CON_VISITA = {
+  '/comalcalco': VISITA_URL,
+  '/villahermosa': VISITA_VILLAHERMOSA_URL,
+  '/google-maps-y-pagina-web': VISITA_GOOGLE_URL,
+}
 
 /** Mensaje por sección dentro del inicio. */
 const POR_SECCION = {
   inicio:    'Hola Irving, vengo de tu sitio y quiero platicar sobre mi negocio.',
   donde:     'Hola Irving, vengo de tu sitio y quiero saber cuál es el primer paso en mi ciudad.',
   servicios: 'Hola Irving, estaba viendo en qué acompañas y quiero saber cuál aplica a mi caso.',
-  metodo:    'Hola Irving, leí sobre el Índice de Fricción Cognitiva y quiero saber cómo se aplicaría a mi negocio.',
-  conmigo:   'Hola Irving, quiero platicar directamente contigo sobre mi negocio.',
+  metodo:    'Hola Irving, leí cómo revisas un negocio y quiero saber qué encontrarías en el mío.',
+  conmigo:   'Hola Irving, leí cómo trabajas y me gustaría platicar sobre mi negocio.',
   contacto:  'Hola Irving, quiero contarte qué me gustaría mejorar en mi negocio.',
 }
 
@@ -74,8 +78,8 @@ export default function WhatsAppFlotante() {
   useEffect(() => { setSeccion('inicio') }, [pathname])
 
   const href =
-    CON_VISITA.includes(pathname) ? VISITA_URL
-    : whatsappCon(esInicio ? (POR_SECCION[seccion] || GENERICO) : mensajeDeRuta(pathname))
+    CON_VISITA[pathname]
+    || whatsappCon(esInicio ? (POR_SECCION[seccion] || GENERICO) : mensajeDeRuta(pathname))
 
   return (
     <a

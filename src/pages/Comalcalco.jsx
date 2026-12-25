@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import Acordeon from '../components/Acordeon'
-import { whatsappCon, VISITA_URL, ZONA_VISITA, REDES } from '../data/contacto'
-import { SITE_URL, absoluteUrl, seoFor } from '../data/seo'
+import PedirVisita from '../components/PedirVisita'
+import Preguntas from '../components/Preguntas'
+import Presentacion from '../components/Presentacion'
+import { whatsappCon, ZONA_VISITA } from '../data/contacto'
+import { schemaPagina } from '../lib/schemaPagina'
 
 /**
  * Comalcalco — página de zona.
@@ -13,7 +15,7 @@ import { SITE_URL, absoluteUrl, seoFor } from '../data/seo'
  * propio es la tablilla de pendientes del hero y el dibujo del cacao; sus estilos
  * están en `src/styles/taller.css`, bajo "página de zona".
  *
- * Todo lleva a una sola acción: pedir la visita gratis de 30 minutos (`VISITA_URL`). Los
+ * Todo lleva a una sola acción: pedir la visita gratis de 30 minutos (`PedirVisita`). Los
  * demás enlaces de WhatsApp son para quien todavía tiene una duda.
  *
  * Mientras esté en prueba no se indexa ni entra al sitemap: lo controla
@@ -70,15 +72,15 @@ const VISITA = [
 const DESPUES = [
   {
     titulo: 'Mandas el mensaje',
-    desc: 'Ya va escrito. Solo agregas tu nombre, tu negocio y tu municipio.',
+    desc: 'Ya va escrito. Solo agregas tu nombre, tu negocio, tu municipio y el día que te acomoda.',
   },
   {
     titulo: 'Confirmo el día',
-    desc: 'El asistente de Cognitia te contesta y pregunta lo que falte. El día y la hora los confirmo yo, en el mismo chat.',
+    desc: 'El asistente automático de Cognitia te contesta y pregunta lo que falte. El día y la hora los confirmo yo, en el mismo chat.',
   },
   {
     titulo: 'Voy a tu negocio',
-    desc: 'Platicamos 30 minutos, contigo o con quien atiende a los clientes.',
+    desc: 'Platico 30 minutos contigo o con quien atiende a los clientes.',
   },
   {
     titulo: 'Tú decides',
@@ -161,93 +163,29 @@ const PREGUNTAS = [
     q: '¿Atiendes fuera de Comalcalco?',
     a: [
       'Sí. La visita gratis también aplica en Cárdenas, Cunduacán, Huimanguillo, Paraíso y Villahermosa.',
-      'En Playa del Carmen atiendo a distancia y hago visitas presenciales con cita previa. En el resto de México trabajamos por videollamada.',
+      'En Playa del Carmen primero hablamos por videollamada, sin costo. Si hace falta que vaya, te confirmo la cita y te digo antes si se cobra. En el resto de México trabajamos por videollamada.',
     ],
+    mas: { antes: 'Si tu negocio está en la capital, mira ', texto: 'cómo es la visita en Villahermosa', to: '/villahermosa', despues: '.' },
+  },
+  {
+    q: '¿También ayudas a que me encuentren en Google?',
+    a: ['Sí, y se cotiza aparte: dejo completa tu ficha de Google, te ayudo a pedir reseñas a tus clientes y, si hace falta, hago tu página.'],
+    mas: { antes: 'Todo está en ', texto: 'Google Maps y página web para negocios en Tabasco', to: '/google-maps-y-pagina-web', despues: '.' },
   },
 ]
 
-const RUTA = '/comalcalco'
-const URL_PAGINA = absoluteUrl(RUTA)
-const META = seoFor(RUTA)
-const RETRATO = '/comalcalco/irving-de-los-santos-consultor-264.webp'
-const NEGOCIO = { '@id': `${SITE_URL}/#business` }
-const AUTOR = { '@id': `${SITE_URL}/#irving` }
-const ciudad = name => ({
-  '@type': 'City',
-  name,
-  containedInPlace: { '@type': 'AdministrativeArea', name: 'Tabasco' },
+const SCHEMA = schemaPagina({
+  ruta: '/comalcalco',
+  migaja: 'Consultoría en Comalcalco',
+  servicio: {
+    nombre: 'Consultoría de negocios en Comalcalco',
+    tipo: 'Revisión del seguimiento a clientes',
+    descripcion:
+      'Revisión presencial del seguimiento a clientes para negocios de Comalcalco, Tabasco: qué clientes esperan respuesta, quién atiende cada solicitud y a qué hora debe retomarla. La primera visita dura 30 minutos y no tiene costo.',
+    ciudades: ZONA_VISITA,
+  },
+  preguntas: PREGUNTAS,
 })
-
-/** Texto de una respuesta tal como se lee en la página (el schema debe decir lo mismo). */
-const respuesta = p =>
-  [...p.a, p.mas ? `${p.mas.antes}${p.mas.texto}${p.mas.despues}` : ''].filter(Boolean).join(' ')
-
-/**
- * Datos estructurados de la página, en un solo grafo:
- * - WebPage: qué es esta página, cuándo se actualizó y quién la firma.
- * - Service: el servicio en esta zona. El proveedor apunta por @id al negocio ya
- *   declarado en index.html, para no crear una segunda entidad "Cognitia".
- * - BreadcrumbList: Inicio > esta página.
- * - FAQPage: las mismas preguntas que se ven abajo. Ya no da resultado enriquecido en
- *   Google; se deja porque ayuda a los asistentes a entender y citar la página.
- * - Person: quién atiende, con sus perfiles (los mismos de contacto.js).
- */
-const SCHEMA = JSON.stringify({
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'WebPage',
-      '@id': `${URL_PAGINA}#pagina`,
-      url: URL_PAGINA,
-      name: META.title,
-      description: META.description,
-      inLanguage: 'es-MX',
-      dateModified: META.updated,
-      primaryImageOfPage: { '@type': 'ImageObject', url: META.image },
-      about: { '@id': `${URL_PAGINA}#servicio` },
-      breadcrumb: { '@id': `${URL_PAGINA}#ruta` },
-      author: AUTOR,
-      publisher: NEGOCIO,
-    },
-    {
-      '@type': 'Service',
-      '@id': `${URL_PAGINA}#servicio`,
-      name: 'Consultoría de negocios en Comalcalco',
-      serviceType: 'Revisión del seguimiento a clientes',
-      description:
-        'Revisión presencial del seguimiento a clientes para negocios de Comalcalco, Tabasco: qué clientes esperan respuesta, quién atiende cada solicitud y a qué hora debe retomarla. La primera visita dura 30 minutos y no tiene costo.',
-      url: URL_PAGINA,
-      provider: NEGOCIO,
-      areaServed: ZONA_VISITA.map(ciudad),
-    },
-    {
-      '@type': 'BreadcrumbList',
-      '@id': `${URL_PAGINA}#ruta`,
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Inicio', item: absoluteUrl('/') },
-        { '@type': 'ListItem', position: 2, name: 'Consultoría en Comalcalco', item: URL_PAGINA },
-      ],
-    },
-    {
-      '@type': 'FAQPage',
-      '@id': `${URL_PAGINA}#preguntas`,
-      mainEntity: PREGUNTAS.map(p => ({
-        '@type': 'Question',
-        name: p.q,
-        acceptedAnswer: { '@type': 'Answer', text: respuesta(p) },
-      })),
-    },
-    {
-      '@type': 'Person',
-      '@id': AUTOR['@id'],
-      name: 'Irving de los Santos Reyes',
-      jobTitle: 'Consultor en automatización de procesos',
-      worksFor: NEGOCIO,
-      image: absoluteUrl(RETRATO),
-      sameAs: REDES.filter(r => r.de === 'fundador').map(r => r.url),
-    },
-  ],
-}).replace(/</g, '\\u003c')
 
 const BLANCO = { fill: 'var(--blanco)', stroke: 'var(--blanco)' }
 const TINTA = 'url(#cacao-tinta)'
@@ -374,31 +312,6 @@ function Tablilla() {
   )
 }
 
-const preguntas = PREGUNTAS.map(p => ({
-  titulo: p.q,
-  cuerpo: (
-    <>
-      {p.a.map(parrafo => <p key={parrafo}>{parrafo}</p>)}
-      {p.mas && (
-        <p>
-          {p.mas.antes}
-          <Link to={p.mas.to} className="t-enlace">{p.mas.texto}</Link>
-          {p.mas.despues}
-        </p>
-      )}
-    </>
-  ),
-}))
-
-/** El botón principal de la página: siempre el mismo texto y el mismo mensaje. */
-function PedirVisita({ claro = false }) {
-  return (
-    <a href={VISITA_URL} target="_blank" rel="noreferrer" className={`t-btn${claro ? ' t-btn-claro' : ''}`}>
-      Pedir mi visita gratis
-    </a>
-  )
-}
-
 export default function Comalcalco() {
   return (
     <>
@@ -415,19 +328,10 @@ export default function Comalcalco() {
               ¿Tu equipo sabe qué clientes siguen esperando respuesta?
             </h1>
 
-            <div className="t-persona">
-              <img
-                className="t-retrato"
-                src={RETRATO}
-                alt="Irving de los Santos, consultor de Cognitia"
-                width="264" height="264" loading="eager" decoding="async"
-              />
-              <p className="t-lead">
-                <strong>Soy Irving de los Santos.</strong>
-                Te visito 30 minutos en tu negocio, sin costo. Revisamos un caso reciente y te
-                digo qué arreglaría primero.
-              </p>
-            </div>
+            <Presentacion>
+              Te visito 30 minutos en tu negocio, sin costo. Revisamos un caso reciente y te
+              digo qué arreglaría primero.
+            </Presentacion>
 
             <div className="t-actions">
               <PedirVisita />
@@ -646,8 +550,8 @@ export default function Comalcalco() {
               </p>
               <p>
                 En Comalcalco, Cunduacán y Paraíso basta con que me digas qué día te acomoda. Para
-                Cárdenas, Huimanguillo y Villahermosa dame dos opciones: el camino es más largo y
-                así es más fácil coincidir.
+                Cárdenas, Huimanguillo y Villahermosa escribe dos días junto a tu municipio: el
+                camino es más largo y así es más fácil coincidir.
               </p>
               <PedirVisita />
             </div>
@@ -668,26 +572,11 @@ export default function Comalcalco() {
         </div>
       </section>
 
-      {/* ---------------- Preguntas frecuentes ---------------- */}
-      <section className="t-sec" id="preguntas">
-        <div className="t-wrap t-conmigo">
-          <div>
-            <p className="t-eyebrow">Preguntas frecuentes</p>
-            <h2>Antes de escribirme</h2>
-            <p className="t-sub">Si tu duda no aparece aquí, pregúntame por WhatsApp.</p>
-            <div className="t-actions">
-              <a
-                href={wa('tengo una duda antes de platicar sobre mi negocio.')}
-                target="_blank" rel="noreferrer" className="t-btn-ghost"
-              >
-                Preguntar por WhatsApp
-              </a>
-            </div>
-          </div>
-
-          <Acordeon items={preguntas} id="pregunta" />
-        </div>
-      </section>
+      <Preguntas
+        preguntas={PREGUNTAS}
+        titulo="Antes de escribirme"
+        duda={wa('tengo una duda antes de platicar sobre mi negocio.')}
+      />
 
       {/* ---------------- CTA ---------------- */}
       <section className="t-cta" id="contacto">

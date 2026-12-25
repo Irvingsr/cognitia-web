@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { WHATSAPP_URL, VISITA_URL, CALENDLY_URL, TELEFONO_DISPLAY, EMAIL, ZONA_TEXTO, UBICACION } from '../data/contacto'
+import { WHATSAPP_URL, VISITA_URL, LLAMADA_URL, TELEFONO_DISPLAY, EMAIL, ZONA_TEXTO, UBICACION } from '../data/contacto'
 import { abrirWhatsapp } from '../lib/abrirWhatsapp'
 import { medir } from '../lib/medicion'
 
@@ -62,7 +62,7 @@ export default function Contacto() {
               <span className="t-quickrule" />
               <div>
                 <p className="t-quicktitle">WhatsApp</p>
-                <p className="t-quicksub">La vía más rápida para contarme tu caso</p>
+                <p className="t-quicksub">La vía más rápida para contarme tu caso. Te contesta primero un asistente automático; si quieres hablar conmigo, pídeselo.</p>
                 <p className="t-quicklink">{TELEFONO_DISPLAY} →</p>
               </div>
             </a>
@@ -76,12 +76,12 @@ export default function Contacto() {
               </div>
             </a>
 
-            <a href={CALENDLY_URL} target="_blank" rel="noreferrer" className="t-quickcard">
+            <a href={LLAMADA_URL} target="_blank" rel="noreferrer" className="t-quickcard">
               <span className="t-quickrule" />
               <div>
-                <p className="t-quicktitle">Llamada de 30 minutos</p>
-                <p className="t-quicksub">Sin costo, desde cualquier parte de México</p>
-                <p className="t-quicklink">Ver disponibilidad →</p>
+                <p className="t-quicktitle">Videollamada de 30 minutos</p>
+                <p className="t-quicksub">Sin costo, desde cualquier parte de México. El horario lo eliges por WhatsApp.</p>
+                <p className="t-quicklink">Pedir mi videollamada →</p>
               </div>
             </a>
 
@@ -101,8 +101,9 @@ export default function Contacto() {
                 <Link to="/comalcalco" className="t-enlace">visito negocios de la Chontalpa y Villahermosa</Link>.
               </p>
               <p>
-                En Playa del Carmen, Quintana Roo, atiendo a distancia y hago visitas con cita
-                previa. En el resto de México, por videollamada.
+                En Playa del Carmen, Quintana Roo, primero hablamos por videollamada. Si hace falta
+                que vaya, te confirmo la cita y te digo antes si se cobra. En el resto de México, por
+                videollamada.
               </p>
             </div>
           </div>

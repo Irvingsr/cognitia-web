@@ -8,12 +8,12 @@ const PILLARS = [
     body: 'Creemos firmemente que la tecnología debe adaptarse a tu equipo y no obligar a tu gente a cambiar su esencia para complacer a una máquina. Debe ser invisible: eliminar la carga mental, automatizar lo aburrido y devolverte el recurso más valioso, que es el tiempo.',
   },
   {
-    title: 'Estrategia + Tecnología + Acompañamiento Humano',
-    sub: 'No vendemos software, entregamos resultados',
+    title: 'Estrategia, tecnología y acompañamiento humano',
+    sub: 'El programa solo sirve si tu equipo lo usa',
     body: 'Automatizar falla cuando es solo tecnología. Nosotros combinamos diagnóstico estratégico, herramientas adecuadas y acompañamiento real para que el cambio funcione en la realidad de tu negocio, no solo en papel.',
   },
   {
-    title: 'Simplicidad sobre Complejidad',
+    title: 'Simplicidad antes que complejidad',
     sub: 'Si necesita un manual de 200 páginas, está mal diseñado',
     body: 'Un sistema bien construido debe sentirse natural desde el primer día. Diseñamos flujos simples, intuitivos y focalizados en el problema real. Sin tecnicismos, sin promesas vacías, sin complejidad innecesaria.',
   },
@@ -43,9 +43,9 @@ export default function Manifiesto() {
         <div className="t-wrap t-grid2">
           <div>
             <p className="t-lead" style={{ maxWidth: 'none' }}>
-              No somos una agencia tradicional que te vende plantillas. Creemos en negocios
-              que operan con claridad, donde la tecnología reduce la frustración y permite a
-              las personas enfocarse en lo que mejor saben hacer: crear valor.
+              No vendemos plantillas. Primero entendemos cómo trabaja tu negocio. Creemos en
+              negocios que operan con claridad, donde la tecnología reduce la frustración y
+              permite a las personas enfocarse en lo que mejor saben hacer: crear valor.
             </p>
             <blockquote className="t-pregunta" style={{ marginTop: 28 }}>
               La tecnología debe facilitar el trabajo humano, reducir estrés y mejorar la

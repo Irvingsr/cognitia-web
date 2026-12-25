@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom'
-import { WHATSAPP_URL } from '../data/contacto'
+import { whatsappCon, ZONA_TEXTO } from '../data/contacto'
+
+const POR_WHATSAPP = whatsappCon('Hola Irving, vi tus servicios y quiero saber cuál le queda mejor a mi negocio.')
 
 const SERVICES = [
   {
@@ -7,23 +9,23 @@ const SERVICES = [
     title: 'Consultoría e identificación de oportunidades',
     desc: 'Analizamos cómo opera tu negocio hoy para identificar qué está frenando los resultados, dónde hay oportunidades reales y qué conviene atender primero.',
     items: [
-      'Mapeo de procesos y puntos de fricción',
+      'Cómo trabaja hoy tu negocio y dónde se le complica al cliente',
       'Identificación de los problemas prioritarios',
       'Qué conviene resolver con tecnología y qué no',
       'Plan de acción priorizado a 30, 60 y 90 días',
     ],
     cta: '/diagnostico',
-    ctaLabel: 'Solicitar Diagnóstico Estratégico',
+    ctaLabel: 'Ver el Diagnóstico Estratégico',
   },
   {
     label: 'Implementación',
     title: 'Automatización e integración de sistemas',
-    desc: 'Después del diagnóstico, construimos lo que la prioridad justifique: automatizaciones, asistentes y sistemas de seguimiento integrados a tu operación real.',
+    desc: 'Construimos lo que haga falta, integrado a tu operación real. Si es algo concreto, como instalar un CRM, lo vemos en la primera visita o llamada y te enviamos el precio por escrito. Si hay que revisar toda la operación, empezamos por el Diagnóstico Estratégico.',
     items: [
       'Automatización de tareas repetitivas',
       'Asistentes de atención y seguimiento comercial',
       'Organización de información y reportes',
-      'Integración con las herramientas que ya usas',
+      'Conexión con las herramientas que ya usas, cuando se puede',
     ],
     cta: '/contacto',
     ctaLabel: 'Hablar de implementación',
@@ -36,15 +38,28 @@ const SERVICES = [
       'Uso aplicado de Claude, ChatGPT y Gemini en el día a día',
       'Talleres sobre las tareas concretas de tu equipo',
       'Criterio para saber cuándo conviene usarlas y cuándo no',
-      'Acompañamiento posterior para sostener la adopción',
+      'Acompañamiento posterior, si lo quieres; se cotiza aparte',
     ],
     cta: '/contacto',
-    ctaLabel: 'Agendar capacitación',
+    ctaLabel: 'Preguntar por la capacitación',
+  },
+  {
+    label: 'Que te encuentren',
+    title: 'Google Maps y página web',
+    desc: 'Para negocios de Tabasco que atienden bien, pero no salen cuando alguien busca lo que venden. Se puede pedir sin contratar antes el Diagnóstico Estratégico.',
+    items: [
+      'Revisión completa de tu ficha, con una lista por escrito',
+      'Ficha de Google completa y a tu nombre',
+      'Mensajes y tarjetas para pedir reseñas',
+      'Página web que lleva a tu WhatsApp',
+    ],
+    cta: '/google-maps-y-pagina-web',
+    ctaLabel: 'Ver Google Maps y página web',
   },
 ]
 
 const CAPACIDADES = [
-  { title: 'Atención y seguimiento', desc: 'Respuesta y seguimiento de prospectos por los canales que ya usa tu negocio.' },
+  { title: 'Atención y seguimiento', desc: 'Respuesta y seguimiento de prospectos en el WhatsApp de tu negocio.' },
   { title: 'Automatización de procesos', desc: 'Tareas repetitivas y de alto volumen que hoy consumen horas de tu equipo.' },
   { title: 'Organización de información', desc: 'Datos y documentos accesibles y ordenados para decidir con menos fricción.' },
   { title: 'Adopción en el equipo', desc: 'Capacitación para que las herramientas se usen de verdad, no solo se contraten.' },
@@ -66,7 +81,7 @@ export default function Servicios() {
 
       <section className="t-sec t-sec-first">
         <div className="t-wrap">
-          <div className="t-grid3">
+          <div className="t-grid2">
             {SERVICES.map((sv, i) => (
               <article key={sv.title} className="t-card">
                 <p className="t-quote">
@@ -90,10 +105,10 @@ export default function Servicios() {
         <div className="t-wrap">
           <div className="t-head">
             <p className="t-eyebrow t-eyebrow-verde">Capacidades</p>
-            <h2>Qué podemos implementar después del diagnóstico</h2>
+            <h2>Qué podemos implementar en tu negocio</h2>
             <p className="t-sub">
-              Ejemplos de lo que suele salir priorizado. Lo que aplique a tu caso lo
-              define el análisis, no un catálogo.
+              Ejemplos de lo que suele hacer falta. Lo que aplique a tu caso sale de
+              revisarlo contigo, no de un catálogo.
             </p>
           </div>
           <div className="t-grid4">
@@ -110,12 +125,16 @@ export default function Servicios() {
       <section className="t-cta">
         <div className="t-wrap t-cta-in">
           <h2>¿No sabes por dónde empezar?</h2>
-          <p>Empezamos por entender tu operación y de ahí sale el plan.</p>
+          <p>
+            Empieza con 30 minutos sin costo: una visita en {ZONA_TEXTO}, o una videollamada
+            desde cualquier parte de México. El Diagnóstico Estratégico es para revisar toda la
+            operación y sí se cobra.
+          </p>
           <div className="t-actions">
-            <Link to="/diagnostico" className="t-btn t-btn-claro">Solicitar Diagnóstico Estratégico →</Link>
-            <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="t-btn-ghost t-ghost-claro">
-              WhatsApp directo
+            <a href={POR_WHATSAPP} target="_blank" rel="noreferrer" className="t-btn t-btn-claro">
+              Escríbenos por WhatsApp
             </a>
+            <Link to="/diagnostico" className="t-btn-ghost t-ghost-claro">Ver el Diagnóstico Estratégico</Link>
           </div>
         </div>
       </section>
