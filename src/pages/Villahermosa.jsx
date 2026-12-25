@@ -102,7 +102,7 @@ const OPCIONES = [
   {
     titulo: 'Nada nuevo, por ahora',
     cuando: 'Contesta una sola persona y se acuerda de todos.',
-    desc: 'Basta con responder a tiempo y apuntar lo pendiente. WhatsApp Business trae listas para separar a los clientes nuevos, los cotizados y los que ya compraron.',
+    desc: 'Basta con responder a tiempo y apuntar lo pendiente. WhatsApp Business trae listas (en algunas cuentas, etiquetas) para separar a los clientes nuevos, los cotizados y los que ya compraron.',
   },
   {
     titulo: 'Una hoja compartida',
@@ -153,13 +153,13 @@ const PREGUNTAS = [
   {
     q: '¿Qué es un CRM?',
     a: [
-      'Es el lugar donde tu equipo apunta a cada cliente: qué pidió, quién lo atiende y qué sigue. Las siglas en inglés quieren decir administración de la relación con el cliente.',
-      'Puede ser un programa conectado a WhatsApp o, para empezar, una hoja de cálculo compartida.',
+      'Es un programa donde tu equipo apunta a cada cliente: qué pidió, quién lo atiende y qué sigue. Las siglas en inglés quieren decir administración de la relación con el cliente.',
+      'Algunos se conectan a WhatsApp. Para empezar puedes apuntar lo mismo en una hoja de cálculo compartida.',
     ],
   },
   {
     q: '¿WhatsApp Business no hace eso mismo?',
-    a: ['Una parte. Con las listas separas a tus clientes por etapa, y varias personas pueden contestar el mismo número desde dispositivos vinculados. Se queda corto cuando necesitas ver qué quedó pendiente con cada cliente, quién lo va a hacer y para cuándo.'],
+    a: ['Una parte. Con las listas o las etiquetas separas a tus clientes por etapa, y varias personas pueden contestar el mismo número desde dispositivos vinculados. Se queda corto cuando necesitas ver qué quedó pendiente con cada cliente, quién lo va a hacer y para cuándo.'],
   },
   {
     q: '¿Tendría que cambiar el número de mi negocio?',
@@ -181,6 +181,10 @@ const PREGUNTAS = [
     q: '¿También ayudas a que me encuentren en Google?',
     a: ['Sí. Es otro trabajo: dejar completa tu ficha de Google, pedir reseñas y, si hace falta, hacer tu página.'],
     mas: { antes: 'Lo explico en ', texto: 'Google Maps y página web para negocios en Tabasco', to: '/google-maps-y-pagina-web', despues: '.' },
+  },
+  {
+    q: '¿Y si en mi negocio contesta una sola persona?',
+    a: ['También voy, sin costo. En lugar de comparar versiones, seguimos un caso reciente de principio a fin: cómo llegó el cliente, cuánto esperó y dónde se detuvo.'],
   },
   {
     q: '¿Y si mi negocio está en otro municipio?',
@@ -219,7 +223,8 @@ export default function Villahermosa() {
 
             <Presentacion>
               Cuando varias personas atienden al mismo cliente, cada una sabe una parte. Te
-              visito 30 minutos, sin costo, y vemos si necesitas un CRM.
+              visito 30 minutos, sin costo, y vemos si necesitas un CRM, el programa donde se
+              apunta qué pidió cada cliente y qué sigue.
             </Presentacion>
 
             <div className="t-actions">
@@ -231,7 +236,7 @@ export default function Villahermosa() {
             </p>
           </div>
 
-          <Comparar titulo="Una ferretería de Cárdenas" versiones={VERSIONES} />
+          <Comparar titulo="Tu cliente: una ferretería de Cárdenas" versiones={VERSIONES} />
         </div>
       </section>
 
@@ -239,10 +244,10 @@ export default function Villahermosa() {
       <section className="t-sec" id="casos">
         <div className="t-wrap">
           <div className="t-head">
-            <p className="t-eyebrow">Tres ejemplos de la ciudad</p>
+            <p className="t-eyebrow">¿Cuál se parece a tu negocio?</p>
             <h2>El cliente es uno. Las versiones, varias</h2>
             <p className="t-sub">
-              A Villahermosa llegan compradores, pacientes y empresas de todo el estado. Mientras
+              A Villahermosa llegan compradores, pacientes y empresas de otros municipios. Mientras
               más gente los atiende, más fácil es que cada quien les diga algo distinto.
             </p>
           </div>
@@ -326,8 +331,10 @@ export default function Villahermosa() {
           </ol>
 
           <p className="t-metodo-pie">
-            La visita no incluye instalar un sistema ni un reporte por escrito. Eso se cotiza
-            aparte y conoces el precio antes de empezar.
+            Cuando pides la visita, te contesta primero el asistente automático de Cognitia y
+            pregunta lo que falte. El día y la hora los confirmo yo, en el mismo chat. La visita no incluye instalar
+            un sistema ni un reporte por escrito: eso se cotiza aparte y conoces el precio antes de
+            empezar.
           </p>
         </div>
       </section>

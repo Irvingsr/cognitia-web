@@ -8,6 +8,7 @@ const LISTAS = 'https://faq.whatsapp.com/2861038884085362/?cms_platform=android&
 const DISPOSITIVOS = 'https://faq.whatsapp.com/647349420360876/?locale=es_LA'
 const AGENTES = 'https://faq.whatsapp.com/395911122612120/?cms_platform=android&locale=es_LA'
 const CONEXION = 'https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/onboarding-business-app-users/'
+const PRECIOS = 'https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/?locale=es_LA'
 
 export default function PostCrmParaWhatsapp() {
   return (
@@ -24,10 +25,10 @@ export default function PostCrmParaWhatsapp() {
 
       <h2>Qué es un CRM, sin vueltas</h2>
       <p>
-        Es una lista de clientes que contesta cuatro preguntas: quién lo atiende, qué pidió, qué se le
-        prometió y qué sigue. Puede vivir en un cuaderno, en una hoja de cálculo o en un programa. Un{' '}
-        <strong>CRM para WhatsApp</strong> pone esa lista junto a la conversación, para no andar buscando
-        en el teléfono de otra persona.
+        Es un programa que guarda la respuesta a cuatro preguntas sobre cada cliente: quién lo atiende, qué
+        pidió, qué se le prometió y qué sigue. Lo mismo se puede apuntar en una hoja de cálculo, y para
+        empezar muchas veces basta. Un <strong>CRM para WhatsApp</strong> pone esas respuestas junto a la
+        conversación, para no andar buscando en el teléfono de otra persona.
       </p>
 
       <h2>Haz esta prueba antes de pagar</h2>
@@ -58,7 +59,8 @@ export default function PostCrmParaWhatsapp() {
       <ul>
         <li>
           <strong>Listas.</strong> <Fuente a={LISTAS}>Puedes crear hasta 20</Fuente> y separar a los
-          clientes: nuevos, cotizados, por entregar, por cobrar.
+          clientes: nuevos, cotizados, por entregar, por cobrar. Si no te aparecen, busca «Etiquetas»:
+          sirven para lo mismo.
         </li>
         <li>
           <strong>Varios dispositivos.</strong> La misma cuenta se usa en tu teléfono y en{' '}
@@ -110,16 +112,36 @@ export default function PostCrmParaWhatsapp() {
       <h2>Qué cambia en tu WhatsApp cuando lo conectas</h2>
       <p>
         Para que un programa lea y conteste tus mensajes, tu número se conecta a la plataforma de WhatsApp
-        para empresas. <Fuente a={CONEXION}>Meta permite hacerlo</Fuente> con el número que ya usas y sin
-        dejar la app, pero algunas cosas cambian:
+        para empresas. <Fuente a={CONEXION}>Meta permite hacerlo</Fuente> con el número que ya usas en
+        WhatsApp Business y sin dejar la app, pero algunas cosas cambian:
       </p>
       <ul>
-        <li>Se pueden pasar los chats de los últimos seis meses. Los de grupo no.</li>
-        <li>Las listas de difusión que ya tienes quedan solo para consulta y no puedes crear nuevas.</li>
-        <li>Los mensajes temporales se desactivan en los chats individuales.</li>
         <li>
-          Lo que escribes desde la app sigue siendo gratis. Lo que manda el programa puede tener costo, y
-          ese lo cobra Meta.
+          Se pueden pasar los mensajes de los últimos seis meses, pero las fotos, los audios y los
+          documentos solo de las últimas dos semanas. Los chats de grupo no pasan.
+        </li>
+        <li>Las listas de difusión que ya tienes quedan solo para consulta y no puedes crear nuevas.</li>
+        <li>
+          Los mensajes temporales, los de una sola vista y la ubicación en tiempo real se desactivan en
+          los chats individuales.
+        </li>
+        <li>
+          Se cierra la sesión en las computadoras y los otros teléfonos vinculados. Los vuelves a vincular,
+          menos la aplicación de WhatsApp para Windows, que no es compatible: en esa computadora se usa
+          WhatsApp Web.
+        </li>
+        <li>
+          El teléfono principal se sigue usando. Si pasa unos 14 días sin actividad, la conexión se corta.
+        </li>
+        <li>
+          Desde el programa contestas libremente durante las 24 horas que siguen al último mensaje del
+          cliente. Después solo puedes mandarle una plantilla, que es un mensaje que Meta aprueba antes.
+          Desde la app le escribes cuando quieras.
+        </li>
+        <li>
+          Lo que escribes desde la app sigue siendo gratis. Lo que manda el programa lo{' '}
+          <Fuente a={PRECIOS}>cobra Meta por mensaje</Fuente>. Las primeras 1,000 respuestas de cada mes
+          no las cobra.
         </li>
       </ul>
       <p>
@@ -155,7 +177,8 @@ export default function PostCrmParaWhatsapp() {
         compara lo que contestan. Si coinciden, ahórrate el programa. Si no, ya sabes qué arreglar primero.
       </p>
       <p>
-        Esa misma prueba la hago contigo en 30 minutos, sin costo. Si tu negocio está en la capital, mira{' '}
+        En la visita hacemos una versión corta, con un solo cliente. Son 30 minutos y no tiene costo. Si tu
+        negocio está en la capital, mira{' '}
         <Link to="/villahermosa">la visita en Villahermosa</Link>; en los municipios,{' '}
         <Link to="/comalcalco">la visita en Comalcalco y la Chontalpa</Link>. Si quieres empezar por lo que
         se repite, lee las{' '}

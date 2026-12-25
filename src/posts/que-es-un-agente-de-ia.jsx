@@ -10,8 +10,8 @@ export default function PostQueEsUnAgenteDeIA() {
         sin que nadie tenga que estar presente para supervisarlo.
       </p>
       <p>
-        Piénsalo así: es como tener un colaborador muy capaz que trabaja 24 horas al día, nunca
-        se enferma, nunca se distrae y siempre responde igual de bien.
+        Piénsalo así: es como tener a alguien que contesta las 24 horas con la información que tú le
+        diste y te pasa lo que no sabe resolver.
       </p>
 
       <h2>¿En qué se diferencia de un chatbot?</h2>
@@ -48,12 +48,14 @@ export default function PostQueEsUnAgenteDeIA() {
       <h2>¿Necesitas saber de tecnología para usarlo?</h2>
       <p>
         No. Ese es exactamente el modelo de Cognitia: nosotros diseñamos, construimos e
-        integramos el agente en tu operación. Tú solo ves los resultados. Sin curva de
-        aprendizaje, sin equipo técnico interno.
+        integramos el agente en tu operación. Le enseñamos a tu equipo a usarlo y no necesitas
+        personal técnico.
       </p>
       <p>
         El agente se integra con las herramientas que ya usas: WhatsApp, Google Calendar,
-        tu CRM, tu sistema de facturación. No tienes que cambiar nada de tu operación actual.
+        tu CRM, tu sistema de facturación. Algunas{' '}
+        <Link to="/blog/crm-para-whatsapp">funciones de WhatsApp cambian al conectarlo</Link>; las
+        revisamos contigo antes de mover nada.
       </p>
 
       <h2>¿Por dónde empezar?</h2>

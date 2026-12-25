@@ -24,7 +24,7 @@ export default function PostPonerNegocioEnGoogleMaps() {
           <strong>Una cuenta de Google tuya.</strong> No la de un sobrino, un empleado o una agencia:
           quien tiene la cuenta controla la ficha. A los demás les das acceso después.
         </li>
-        <li><strong>El nombre del negocio</strong>, tal como está en tu letrero.</li>
+        <li><strong>El nombre del negocio</strong>, tal como está en tu letrero o como lo conocen tus clientes.</li>
         <li><strong>La dirección</strong>, o los municipios a los que vas si trabajas a domicilio.</li>
         <li><strong>Un teléfono que sí contesten</strong> y tu horario real.</li>
         <li><strong>Fotos</strong> de la entrada, del interior y de lo que vendes.</li>
@@ -41,9 +41,12 @@ export default function PostPonerNegocioEnGoogleMaps() {
           ahora». <Ayuda n="2911778">Así lo indica Google</Ayuda>.
         </li>
         <li>
-          Si te avisa que otra persona la administra, elige «Solicitar acceso». Quien la tiene
-          cuenta con tres días para responder. <Ayuda n="4566671">Aquí está qué sigue</Ayuda> si no
-          contesta.
+          Si no aparece ese botón, puede que la ficha ya tenga dueño, o que el dueño ya seas tú.
+          Entra a{' '}
+          <a href="https://business.google.com/add" target="_blank" rel="noreferrer">business.google.com/add</a>,
+          escribe el nombre y la dirección y elige tu negocio de la lista. Si te avisa que otra
+          persona la administra, toca «Solicitar acceso»: esa persona tiene tres días para
+          responder. <Ayuda n="4566671">Aquí está qué sigue</Ayuda> si no contesta.
         </li>
       </ul>
 
@@ -55,7 +58,7 @@ export default function PostPonerNegocioEnGoogleMaps() {
       </p>
       <h3>El nombre</h3>
       <p>
-        Escribe el de tu letrero y nada más. «Taller Hernández frenos clutch baratos Cárdenas» parece
+        Escribe el de tu letrero y nada más. «Taller Tu Nombre frenos clutch baratos Cárdenas» parece
         buena idea, pero <Ayuda n="3038177">Google no permite palabras de más en el nombre</Ayuda> y
         puede suspender la ficha.
       </p>
@@ -70,13 +73,21 @@ export default function PostPonerNegocioEnGoogleMaps() {
       </p>
       <ul>
         <li>
-          <strong>Si reciben gente en tu local,</strong> pon la dirección y mueve el punto del mapa
-          hasta tu entrada. En la zona hay muchas direcciones sin número, así que el punto guía más
-          que la calle.
+          <strong>Si reciben gente en tu local,</strong> contesta que sí, pon la dirección y mueve
+          el punto del mapa hasta tu entrada: si tu calle no tiene número, el punto guía más que la
+          dirección. Necesitas un letrero fijo con el nombre:{' '}
+          <Ayuda n="3038177">Google lo pide</Ayuda> a todo el que muestra su dirección. Si no lo
+          tienes, ponlo antes de crear la ficha; también sirve pintado en la pared.
         </li>
         <li>
-          <strong>Si tú vas con el cliente,</strong> contesta que no y agrega los municipios que
-          atiendes. Tu casa no aparece. <Ayuda n="9157481">Puedes poner hasta 20 zonas</Ayuda>, a no
+          <strong>Si haces las dos cosas,</strong> contesta que sí, pon tu dirección y agrega también
+          los municipios a los que vas. Si todavía no tienes letrero,{' '}
+          <Ayuda n="9157481">Google te pide registrarte</Ayuda> como negocio que va con el cliente, sin
+          mostrar tu dirección.
+        </li>
+        <li>
+          <strong>Si solo vas con el cliente,</strong> contesta que no y agrega los municipios que
+          atiendes. Tu casa no aparece. Puedes poner hasta 20 zonas; Google recomienda que no queden a
           más de dos horas de camino.
         </li>
         <li>
@@ -89,7 +100,8 @@ export default function PostPonerNegocioEnGoogleMaps() {
       <p>
         Google elige cómo comprobarlo: con un código por teléfono, mensaje o correo, con una
         videollamada o con un video que grabas tú. No siempre te deja escoger, y{' '}
-        <Ayuda n="7107242">la revisión puede tardar hasta cinco días hábiles</Ayuda>.
+        <Ayuda n="7107242">la revisión puede tardar hasta cinco días hábiles</Ayuda>. Ya verificada,
+        una ficha nueva <Ayuda n="145585">puede tardar hasta un mes</Ayuda> en salir en las búsquedas.
       </p>
       <p>
         Si te toca video, planéalo antes de grabar. <Ayuda n="14271705">Esto es lo que revisan</Ayuda>:
@@ -97,9 +109,19 @@ export default function PostPonerNegocioEnGoogleMaps() {
       <ul>
         <li>Una sola toma, sin cortes, de 30 segundos o más, grabada desde el celular en tu perfil.</li>
         <li>La calle y algún punto conocido, para que se vea dónde estás.</li>
-        <li>Tu letrero, con el mismo nombre que pusiste en la ficha, y el negocio por dentro.</li>
-        <li>Algo que solo hace quien trabaja ahí, como abrir la caja o entrar a la bodega.</li>
-        <li>Nada de caras de otras personas, documentos ni números de cuenta.</li>
+        <li>
+          <strong>Si tienes local:</strong> tu letrero, con el mismo nombre que pusiste en la ficha, el
+          negocio por dentro y algo que solo hace quien trabaja ahí, como abrir la caja.
+        </li>
+        <li>
+          <strong>Si vas con el cliente:</strong> tus herramientas, tu camioneta o tu uniforme con el
+          nombre del negocio, y tú trabajando. También sirve un permiso, una factura o un recibo de luz
+          donde se lea ese nombre.
+        </li>
+        <li>
+          Nada de caras de otras personas, datos privados, números de cuenta, RFC ni identificaciones.
+          Si enseñas un papel, tápalos.
+        </li>
       </ul>
       <p>
         Si te llega un código, no se lo dictes a nadie, aunque diga que llama de Google.
@@ -116,13 +138,15 @@ export default function PostPonerNegocioEnGoogleMaps() {
         </li>
         <li>
           <strong>WhatsApp.</strong> En «Editar perfil», busca «Contacto» y después «Chat». Tu enlace
-          es https://wa.me/52 seguido de tus diez dígitos, sin espacios.{' '}
+          es https://wa.me/52 seguido de tus diez dígitos, sin espacios. Antes de guardarlo, ábrelo en
+          otro celular: tiene que abrir tu chat. Si no, agrega un 1 después del 52.{' '}
           <Ayuda n="15013580">Google aclara</Ayuda> que esa opción no aparece en todos los perfiles; si
           no la ves, pon tu número como teléfono principal.
         </li>
         <li>
           <strong>Servicios o productos.</strong> Con las palabras que usa tu cliente. Si te piden
-          «balatas», escribe balatas, no «sistemas de frenado».
+          «balatas», escribe balatas, no «sistemas de frenado». No a todos los giros les sale esa
+          opción; si no la ves, escríbelo en la descripción.
         </li>
         <li>
           <strong>Fotos.</strong> La entrada como se ve desde la calle, el mostrador, tu gente
@@ -132,9 +156,11 @@ export default function PostPonerNegocioEnGoogleMaps() {
 
       <h2>Paso 5. Pide reseñas a todos</h2>
       <p>
-        Tu ficha tiene <Ayuda n="3474122">un enlace y un código QR para pedirlas</Ayuda>. Manda el
-        enlace por WhatsApp cuando termines un trabajo o deja el código impreso en el mostrador. Este
-        mensaje lo puedes copiar:
+        Tu ficha tiene <Ayuda n="16816815">un enlace para pedirlas</Ayuda>: está en «Leer opiniones» y
+        luego «Obtener más opiniones». Mándalo por WhatsApp cuando termines un trabajo. Si quieres un
+        código QR para el mostrador, sácalo desde una computadora: en el celular no se puede. Que cada
+        cliente escriba la suya cuando quiera: Google no permite presionarlo para que lo haga ahí
+        mismo. Este mensaje lo puedes copiar:
       </p>
       <p>
         <em>
@@ -173,9 +199,10 @@ export default function PostPonerNegocioEnGoogleMaps() {
 
       <h2>Esta semana haz solo esto</h2>
       <p>
-        Pídele su celular a alguien que no tenga guardado tu número. Busca lo que vendes y tu municipio,
-        sin escribir el nombre de tu negocio. Apunta tres cosas: si sales, qué dato está mal y qué
-        negocio aparece antes. Con eso ya sabes por dónde empezar.
+        Pídele su celular a alguien que nunca haya buscado tu negocio y haz la prueba lejos de tu local:
+        Google toma en cuenta desde dónde se busca y lo que esa persona ya buscó. Escribe lo que vendes
+        y tu municipio, sin el nombre de tu negocio. Apunta tres cosas: si sales, qué dato está mal y
+        qué negocio aparece antes. Con eso ya sabes por dónde empezar.
       </p>
       <p>
         Para revisar punto por punto, abre la{' '}

@@ -5,7 +5,8 @@ import Acordeon from './Acordeon'
  * Sección de preguntas frecuentes, con un botón para quien todavía tiene una duda.
  *
  * `preguntas`: [{ q, a: [párrafos], mas?: { antes, texto, to, despues } }]; `mas` es un renglón
- * final con un enlace a otra página del sitio. La misma lista alimenta los datos estructurados
+ * final con un enlace a otra página del sitio, o a una fuente externa si `to` empieza con http
+ * (esa se abre en otra pestaña). La misma lista alimenta los datos estructurados
  * (src/lib/schemaPagina.js). `duda`: el enlace de WhatsApp del botón.
  */
 export default function Preguntas({ preguntas, titulo, duda }) {
@@ -17,7 +18,12 @@ export default function Preguntas({ preguntas, titulo, duda }) {
         {p.mas && (
           <p>
             {p.mas.antes}
-            <Link to={p.mas.to} className="t-enlace">{p.mas.texto}</Link>
+            <Link
+              to={p.mas.to} className="t-enlace"
+              {...(p.mas.to.startsWith('http') && { target: '_blank', rel: 'noreferrer' })}
+            >
+              {p.mas.texto}
+            </Link>
             {p.mas.despues}
           </p>
         )}

@@ -26,12 +26,12 @@ const SERVICIOS = [
     problema: '«Sé que algo no está funcionando, pero no sé por dónde empezar.»',
     titulo: 'Consultoría y diagnóstico',
     desc: 'Analizo cómo opera tu negocio hoy, identifico qué está frenando los resultados y te entrego prioridades y un plan de acción antes de que inviertas en nada.',
-    entrega: 'Dashboard Estratégico y plan a 30, 60 y 90 días',
+    entrega: 'Un tablero con tus prioridades y un plan a 30, 60 y 90 días',
   },
   {
     problema: '«Ya sé qué me falla, pero no tengo cómo resolverlo.»',
     titulo: 'Implementación y automatización',
-    desc: 'Construimos lo que el diagnóstico justifique: automatización de tareas repetitivas, seguimiento de prospectos, orden en la información. Nada que no salga del análisis.',
+    desc: 'Construimos solo lo que te hace falta: automatización de tareas repetitivas, seguimiento de prospectos, orden en la información.',
     entrega: 'Sistemas funcionando en tu operación real',
   },
   {
@@ -44,7 +44,7 @@ const SERVICIOS = [
     problema: '«Buscan en Google lo que vendo y sale otro negocio.»',
     titulo: 'Google Maps y página web',
     desc: 'Dejo completa tu ficha de Google, te ayudo a pedir reseñas a tus clientes y, si hace falta, hago una página que los lleve a escribirte por WhatsApp.',
-    entrega: 'Un negocio fácil de encontrar y al que es fácil preguntarle',
+    entrega: 'Tu ficha completa, una forma de pedir reseñas y, si hace falta, tu página',
   },
 ]
 
@@ -136,7 +136,7 @@ export default function Home() {
               <span className="t-quickrule" />
               <div>
                 <h3 className="t-quicktitle">Villahermosa</h3>
-                <p className="t-quicksub">También voy, sin costo. Vemos si tu equipo necesita un CRM o basta con ordenarse.</p>
+                <p className="t-quicksub">También voy, sin costo. Vemos si tu equipo necesita un programa de seguimiento (CRM) o basta con ordenarse.</p>
                 <p className="t-quicklink">Ver la visita en Villahermosa →</p>
               </div>
             </Link>
@@ -145,7 +145,7 @@ export default function Home() {
               <span className="t-quickrule" />
               <div>
                 <h3 className="t-quicktitle">Playa del Carmen</h3>
-                <p className="t-quicksub">Atiendo a distancia y hago visitas en persona con cita previa.</p>
+                <p className="t-quicksub">Primero hablamos 30 minutos por videollamada, sin costo. Si hace falta que vaya, te digo antes si se cobra.</p>
                 <p className="t-quicklink">Escribir por WhatsApp →</p>
               </div>
             </a>
@@ -153,7 +153,7 @@ export default function Home() {
             <a href={CALENDLY_URL} target="_blank" rel="noreferrer" className="t-quickcard">
               <span className="t-quickrule" />
               <div>
-                <h3 className="t-quicktitle">Otra ciudad de México</h3>
+                <h3 className="t-quicktitle">Otra ciudad del país</h3>
                 <p className="t-quicksub">Hablamos 30 minutos por videollamada. Eliges el horario en la agenda.</p>
                 <p className="t-quicklink">Ver horarios →</p>
               </div>
@@ -167,7 +167,7 @@ export default function Home() {
         <div className="t-wrap">
           <div className="t-head">
             <p className="t-eyebrow">En qué te acompaño</p>
-            <h2>Cuatro formas de trabajar, según dónde estés hoy</h2>
+            <h2>Cuatro formas de trabajar, según lo que hoy te falte</h2>
             <p className="t-sub">
               No todos los negocios necesitan lo mismo. Busca la frase que más se parezca a la tuya.
             </p>
@@ -221,8 +221,8 @@ export default function Home() {
           </div>
 
           <p className="t-metodo-pie">
-            El IFC se aplica <strong>antes</strong> de implementar nada. Primero se diagnostica
-            la fricción; después se decide qué conviene resolver con mejor proceso, qué con
+            Cuando se trata de cambiar cómo trabaja tu negocio, el IFC se
+            aplica <strong>antes</strong> de implementar nada. Primero se diagnostica la fricción; después se decide qué conviene resolver con mejor proceso, qué con
             automatización y qué con software. A veces la respuesta es que no
             hace falta tecnología todavía.
           </p>

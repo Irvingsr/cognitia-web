@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import { LogoMark } from './Logo'
-import { CALENDLY_URL, WHATSAPP_URL } from '../data/contacto'
+import { CALENDLY_URL, WHATSAPP_URL, ZONA_TEXTO } from '../data/contacto'
 import { medir } from '../lib/medicion'
 
 // Las instrucciones del asistente viven en el servidor (server/chat-instrucciones.js).
@@ -44,7 +44,7 @@ function hasInterest(messages) {
 // Mensaje cálido que invita a dejar datos (se inserta una sola vez antes de la tarjeta)
 const LEAD_INVITE_MSG = {
   role: 'assistant',
-  content: 'Si quieres, Irving lo revisa contigo. Deja aquí abajo tu nombre y tu WhatsApp y él te escribe para acordar una llamada o, si estás cerca de Comalcalco o Villahermosa, una visita a tu negocio. Son 30 minutos, sin costo.',
+  content: `Si quieres, Irving lo revisa contigo. Deja aquí abajo tu nombre y tu WhatsApp y él te escribe para acordar una llamada o una visita a tu negocio. Son 30 minutos, sin costo. Las visitas son en ${ZONA_TEXTO}.`,
 }
 
 // La misma invitación, para quien ya escribió su número en el chat: todavía no se ha enviado

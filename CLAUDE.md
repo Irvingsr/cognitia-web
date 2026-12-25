@@ -2,7 +2,7 @@
 ## Contexto maestro para Claude Code
 
 > Lee este archivo completo antes de tocar cualquier archivo del proyecto.
-> Actualizado: 29 de septiembre de 2026 — Irving de los Santos
+> Actualizado: 24 de diciembre de 2026 — Irving de los Santos
 >
 > Este es el ÚNICO archivo de contexto del repo. No existen MEMORY.md ni AGENTS.md: no los busques.
 
@@ -11,7 +11,7 @@
 ## ANTES DE EMPEZAR (obligatorio)
 
 1. **La lista de tareas NO vive aquí.** Está en la hoja de arranque:
-   `C:\Users\HP\OneDrive\Escritorio\RETOMAR WEB COGNITIA.txt` → sección **"LO QUE SIGUE"**.
+   `C:\Users\HP\OneDrive\Escritorio\Mi universo\01_PROYECTOS\WEB COGNITIA\RETOMAR WEB COGNITIA.txt`.
 2. **Valida el estado real antes de trabajar:** `git status`, `git log --oneline -5` y `git branch -vv`.
    Si hay archivos modificados sin commit, son trabajo ya terminado: revísalos con `git diff` y propón un commit.
    No los rehagas ni los descartes.
@@ -26,18 +26,17 @@
 | Sitio | cognitiamx.com (producción = rama `main`) |
 | Carpeta de código | `C:\Users\HP\dev\cognitia-web` (la carpeta `WEB_CognitiaMX` de OneDrive solo tiene documentación) |
 | Repo | github.com/Irvingsr/cognitia-web |
-| Rama de trabajo | `diseno/home-taller` |
+| Rama de trabajo | Una por tarea, desde `main`: `sitio/…` |
 | Deploy | Vercel. Push a `main` = producción. Push a otra rama = preview |
 | Cuenta Vercel | PERSONAL (Hotmail), workspace `irving-sr-s-projects`. La cuenta de empresa tiene un duplicado sin repo: no usarlo |
 | Dev local | `npm run dev` → http://localhost:5173 |
 | Build con prerender | `npm run build` → `npx serve dist` |
 
 ### Ramas
-- `main`: producción. El 29-sep-2026 se publicó ahí todo el rediseño y la auditoría (PR #3).
-  Punto de regreso: tag `produccion-antes-rediseno` o Instant Rollback en Vercel.
-- `diseno/home-taller`: rama de trabajo. Flujo: commit → push (preview) → Irving revisa →
-  PR a `main` → Irving dice "publícalo" → merge y verificación en vivo.
-- `seo/p0-indexacion` y `brand/ux-conversion`: ya incluidas en `main`; obsoletas.
+- `main`: producción. Volver atrás: Instant Rollback en Vercel o revertir la fusión.
+- `sitio/…`: una rama por tarea. Flujo: commit → push (vista previa) → Irving revisa → PR a `main` →
+  Irving dice "publícalo" → merge y verificación en vivo.
+- Las ramas anteriores (`diseno/home-taller`, `seo/…`, `brand/…`, `landing/…`) ya están en `main`.
 
 ---
 
@@ -53,8 +52,13 @@
    `SITE_URL` en `src/data/seo.js`. Nunca escribir la versión sin www a mano.
 8. Datos de contacto: solo en `src/data/contacto.js` (se propagan a cabecera, pie, contacto, blog y chat).
 9. **Aviso de Privacidad (`src/pages/Privacidad.jsx`):** si cambia qué datos personales recoge el sitio
-   (formularios, chat) o a qué servicio se envían (`api/*.js`), actualizar el aviso y su fecha.
+   (formularios, chat, medición) o a qué servicio se envían (`api/*.js`), actualizar el aviso y su fecha.
+   El nombre legal y el domicilio fiscal de `contacto.js` no se tocan: Meta los compara con la constancia.
 10. Antes de construir algo nuevo, listar puntos ciegos (frontend, backend, dominio).
+11. **Nada inventado:** ni cifras, ni clientes, ni testimonios, ni plazos. Una cifra va con el enlace a su
+    fuente original o no va. Los ejemplos se presentan como ejemplos.
+12. **Datos personales fuera de los enlaces:** un botón que lleva a WhatsApp lo que la persona escribió se
+    abre con `src/lib/abrirWhatsapp.js`, nunca con `<a href>`; así ninguna herramienta lo lee de la página.
 
 ---
 
@@ -80,9 +84,23 @@ Backend:      Vercel Serverless Functions (/api)
 ### API (/api) y variables de entorno en Vercel
 | Archivo | Qué hace | Variables |
 |---|---|---|
-| `chat.js` | Proxy del chat flotante hacia la API de Anthropic, con rate limiting | `ANTHROPIC_API_KEY` |
-| `contact.js` | Formulario de contacto → webhook de Make.com | `MAKE_WEBHOOK_URL` |
+| `chat.js` | Chat flotante → API de Anthropic. Instrucciones, modelo y límites viven en el servidor | `ANTHROPIC_API_KEY` |
+| `contact.js` | Formulario de contacto → webhook de Make.com. Si Make falla, responde error y la página ofrece WhatsApp | `MAKE_WEBHOOK_URL` |
 | `lead.js` | Leads del ChatWidget → resumen con Claude → Make.com | `ANTHROPIC_API_KEY`, `MAKE_WEBHOOK_URL` |
+
+`server/` guarda lo que comparten esas funciones (fuera de `/api` para que Vercel no lo publique):
+`comun.js` (mismo sitio, lectura del WhatsApp, envío a Make) y `chat-instrucciones.js` (lo que sabe el chat).
+
+> **Nombres de los campos que van a Make** (`nombre`, `whatsapp`, `email`, `resumen`, `conversacion`,
+> `fuente`…): son los que el escenario tiene asignados. Si se cambian aquí, el dato llega vacío.
+> **Si el escenario está apagado**, el webhook puede contestar «Accepted» sin avisar a nadie: después de
+> tocar esto, comprobar con un envío real que llegue el correo.
+
+### Medición (GA4)
+`src/lib/medicion.js` + `src/components/Medicion.jsx`. Sin ID en `GA4_ID` no aparece el aviso ni se carga
+nada. Con ID, nada sale hacia Google hasta que la persona acepta. Eventos: `clic_whatsapp`,
+`clic_calendly`, `formulario_enviado`, `evaluacion_terminada`. Nunca datos personales ni respuestas. En GA4
+la «Medición optimizada» va apagada. Probar sin tocar el código: `VITE_GA4_ID=G-PRUEBA npm run build`.
 
 > Las claves van SOLO en Vercel → Project Settings → Environment Variables. Nunca en el código ni en el repo.
 
@@ -92,39 +110,56 @@ Backend:      Vercel Serverless Functions (/api)
 
 ```
 api/                chat.js, contact.js, lead.js
-public/             robots.txt, imágenes, og-image, favicon
-prerender.mjs       Prerender + generación de sitemap
+server/             comun.js, chat-instrucciones.js
+public/             robots.txt, imágenes, og-*.jpg, favicon, recursos/ (PDF), tablero/
+prerender.mjs       Prerender + generación de sitemap y llms.txt
 src/
   App.jsx           Rutas
   entry-server.jsx  Entrada para el prerender
   styles/taller.css Todo el CSS del diseño "Taller"
   data/
-    contacto.js     Teléfono / WhatsApp / email (fuente única)
+    contacto.js     Teléfono, WhatsApp, zona de visita y mensajes de los botones (fuente única)
     seo.js          Títulos y metas por ruta, SITE_URL
     posts.js        Índice del blog
-  components/       TallerNav, TallerFoot, Seo, ChatWidget, WhatsAppFlotante, Logo, ErrorBoundary
-  pages/            Home, Servicios, Manifiesto, Diagnostico, Scorecard, Calculadora,
-                    Contacto, Blog, BlogPost, Privacidad, NotFound, Comalcalco
-  posts/            que-es-un-agente-de-ia, automatizar-whatsapp-negocio,
-                    ia-agencias-inmobiliarias-riviera-maya
+  lib/              medicion (GA4), abrirWhatsapp, schemaPagina (JSON-LD de páginas de zona y servicio)
+  components/       TallerNav, TallerFoot, Seo, ChatWidget, WhatsAppFlotante, Medicion, AlNavegar,
+                    Acordeon, Logo, ErrorBoundary; de las páginas de zona y servicio: Preguntas,
+                    PedirVisita, Presentacion, Comparar
+  pages/            Home, Servicios, Manifiesto, Diagnostico, Scorecard, Calculadora, Contacto, Blog,
+                    BlogPost, Privacidad, Terminos, NotFound, Comalcalco, Villahermosa, GoogleMaps
+  posts/            un archivo por artículo
 ```
 
 ### Rutas
-`/` · `/servicios` · `/manifiesto` · `/diagnostico` · `/scorecard` · `/calculadora` · `/contacto` · `/blog` · `/blog/:slug` · `/privacidad` · `/comalcalco` · `*` (404)
+`/` · `/servicios` · `/manifiesto` · `/diagnostico` · `/scorecard` · `/calculadora` · `/contacto` · `/blog` · `/blog/:slug` · `/privacidad` · `/terminos` · `/comalcalco` · `/villahermosa` · `/google-maps-y-pagina-web` · `*` (404)
 
 > Ruta nueva = agregarla en `src/App.jsx`, en `STATIC_ROUTES` de `prerender.mjs` y en `src/data/seo.js`.
+> Si es de zona o de servicio, también en `llms.txt` (`prerender.mjs`), `TallerNav.jsx`, `TallerFoot.jsx` y el
+> mensaje de `WhatsAppFlotante.jsx`.
 >
-> **Página de zona `/comalcalco`** (publicada el 20-dic-2026): usa los mismos bloques que Home y solo
-> agrega la tablilla del hero; estilos en `taller.css` bajo "página de zona".
+> **Qué página responde a cada búsqueda.** `/comalcalco`: consultoría de negocios en Comalcalco, y con ella
+> Paraíso, Cunduacán, Cárdenas y Huimanguillo. `/villahermosa`: equipos donde varias personas atienden al
+> mismo cliente, y CRM para WhatsApp. `/google-maps-y-pagina-web`: ficha de Google, reseñas y página web en
+> Tabasco. Inicio: consultoría en automatización en Playa del Carmen. Los títulos de `/`, `/contacto` y
+> `/comalcalco` ya están en los primeros lugares: no cambiarlos sin medir antes.
+>
+> **No crear una página por municipio.** Google trata como abuso las páginas casi iguales hechas para cada
+> ciudad. Un municipio tiene la suya solo con un caso real ahí y búsquedas en Search Console. Prueba: si al
+> cambiar el nombre de la ciudad el texto sigue sirviendo, se reescribe.
+>
+> **Página nueva de zona o servicio:** usa los mismos bloques que las demás y arma sus datos estructurados con
+> `schemaPagina()`. Las respuestas de `Preguntas` son las mismas que lee Google: se escriben una sola vez.
 >
 > **Ruta en prueba:** con `noindex: true` en su entrada de `seo.js`, una ruta no se indexa ni entra al
-> sitemap. Así se probó `/comalcalco`, que además sale sola de `llms.txt` (`prerender.mjs`) y del pie
-> (`TallerFoot.jsx`) si se le vuelve a poner esa línea. Una página de zona nueva necesita su propio
-> enlace en esos dos archivos, con la misma condición. Quitar el `noindex`: solo con el sí de Irving.
+> sitemap, y sale sola de `llms.txt` y del pie. Quitar el `noindex`: solo con el sí de Irving.
 >
 > **Imagen propia al compartir:** una ruta puede declarar `image` e `imageAlt` en `seo.js`; si no, usa
 > `og-image.jpg`. `updated` (AAAA-MM-DD) es la fecha real del último cambio de contenido: va al sitemap
 > y a los datos estructurados; actualizarla al cambiar el texto de la página.
+>
+> **Lista en PDF** (`public/recursos/checklist-google-maps.pdf`): se edita su HTML, que vive en
+> `WEB_CognitiaMX/Sitio - Vista previa/checklist-google-maps/`, y se imprime de nuevo con el navegador. El PDF
+> no se retoca a mano.
 
 ---
 
@@ -132,6 +167,8 @@ src/
 
 1. Crear `src/posts/[slug].jsx` con el contenido en JSX.
 2. Registrar el post en `src/data/posts.js` (slug, title, excerpt, date, category, readTime, author).
+   Opcionales: `seoTitle` (título corto para Google) y `cierre` (invitación propia al final; sin él sale la
+   conversación gratuita). `date` es el día en que se publica de verdad.
 3. El sitemap y `llms.txt` se regeneran solos en `npm run build`. No hay que editarlos a mano.
 
 La skill `cognitia-blog-semanal` genera el JSX listo para pegar.
@@ -159,6 +196,10 @@ Colores oficiales del logo: **morado `#7B5CF5`** + **azul `#5B8DEF`**. Fondo mar
 >
 > **Orden de títulos:** nunca saltar de `h1` a `h3`. El título de una tarjeta o de un paso que cuelga
 > directo del `h1` es `<h2 className="t-h3">`: se ve como un h3 y cuenta como h2.
+>
+> **Menú:** en celular va encima de la página (`.t-mobile`, `position:absolute`) y se cierra con cualquier
+> cambio de `useLocation()`. Las dos cosas van juntas: si vuelve a empujar la página, el botón Atrás y los
+> enlaces a una sección caen en otro lugar.
 
 > La paleta oscura vieja (`--electric`, `--dark`, glassmorphism) ya NO es la dirección del sitio.
 > No reintroducirla.
@@ -172,9 +213,17 @@ Colores oficiales del logo: **morado `#7B5CF5`** + **azul `#5B8DEF`**. Fondo mar
 - En el blog se quitó la palabra "IA" (se dice "agente digital" / "automatización").
   El "IA" resaltado del logo sigue pendiente de decidir.
 - "MX" solo en email y dominio.
-- Zona de atención: presencial en Playa del Carmen, Quintana Roo y Tabasco; remota en todo México
-  (schema `areaServed` incluye México desde el 29-sep-2026). Giros: clínicas, inmobiliarias y empresas de
-  servicios. Si cambia, alinear schema (index.html), llms.txt (prerender.mjs) y la ficha de Google.
+- **Algo concreto no pide diagnóstico:** un CRM, la ficha de Google o una página se ven en la primera visita
+  o llamada y se cotizan por escrito. El Diagnóstico Estratégico es para revisar toda la operación y tiene
+  costo. Ningún texto debe decir que todo empieza por él.
+- **Zona de atención (24-dic-2026):** visita gratis de 30 minutos en Comalcalco, Cárdenas, Cunduacán,
+  Huimanguillo, Paraíso y Villahermosa; Playa del Carmen, a distancia y con visitas con cita; el resto de
+  México, por videollamada. Giros, con el mismo peso: refaccionarias y distribuidoras, clínicas y
+  consultorios, empresas de servicios. La lista vive en `ZONA_VISITA` (`contacto.js`); si cambia, hay que
+  igualar el schema de `index.html`, `server/chat-instrucciones.js`, el asistente de WhatsApp y la ficha de
+  Google.
+- **Sin precios para Tabasco** en el sitio hasta que Irving los decida.
+- **Reseñas:** siempre «a todos tus clientes», sin premios ni filtros. Google prohíbe pedir solo las buenas.
 
 ---
 
@@ -189,4 +238,4 @@ Fundador:           Irving de los Santos
 
 ---
 
-*Pendientes y estado de la sesión → hoja de arranque "RETOMAR WEB COGNITIA.txt" (Escritorio).*
+*Pendientes y estado de la sesión → hoja de arranque "RETOMAR WEB COGNITIA.txt" (Mi universo › 01_PROYECTOS › WEB COGNITIA).*

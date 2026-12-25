@@ -37,7 +37,7 @@ const NO_ES_PARA = [
 const NO_INCLUYE = [
   { t: 'No es la implementación', d: 'El diagnóstico define qué hacer y en qué orden. Construir lo priorizado es una etapa aparte.' },
   { t: 'No es una auditoría técnica de sistemas', d: 'Analizamos la operación y sus procesos, no una revisión de infraestructura o de código.' },
-  { t: 'No es la evaluación gratuita', d: 'La evaluación es una primera lectura de dos minutos. El Diagnóstico Estratégico es una intervención con entregable.' },
+  { t: 'No es la visita ni la evaluación gratis', d: 'La visita o llamada de 30 minutos y la evaluación de dos minutos no cuestan. El Diagnóstico Estratégico sí, y conoces el precio antes de empezar.' },
 ]
 
 export default function Diagnostico() {
@@ -57,6 +57,7 @@ export default function Diagnostico() {
           <div className="t-actions">
             <Link to="/contacto" className="t-btn">Solicitar Diagnóstico Estratégico →</Link>
           </div>
+          <p className="t-micro">Tiene costo y conoces el precio antes de empezar.</p>
         </div>
       </section>
 
@@ -121,7 +122,7 @@ export default function Diagnostico() {
       <section className="t-metodo">
         <div className="t-wrap">
           <p className="t-eyebrow t-eyebrow-verde">Qué obtienes</p>
-          <h2 style={{ maxWidth: 640 }}>Dashboard Estratégico Cognitia</h2>
+          <h2 style={{ maxWidth: 640 }}>Tablero Estratégico Cognitia</h2>
           <p className="t-sub">
             El resultado no es una llamada ni un correo con recomendaciones sueltas. Es un
             documento visual, tuyo, con el análisis completo y el plan que sale de él.
@@ -148,7 +149,7 @@ export default function Diagnostico() {
           <p className="t-eyebrow">Qué ocurre después</p>
           <h2>Tú decides el siguiente paso</h2>
           <p className="t-sub">
-            Con el dashboard y el roadmap en la mano tienes tres caminos: ejecutarlo por tu
+            Con el tablero y el plan en la mano tienes tres caminos: ejecutarlo por tu
             cuenta, ejecutarlo con tu equipo, o que lo implementemos contigo. El diagnóstico se
             entrega completo en cualquiera de los tres casos — no es un documento que solo sirva
             si nos contratas después.

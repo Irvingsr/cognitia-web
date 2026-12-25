@@ -7,7 +7,7 @@ const SERVICES = [
     title: 'Consultoría e identificación de oportunidades',
     desc: 'Analizamos cómo opera tu negocio hoy para identificar qué está frenando los resultados, dónde hay oportunidades reales y qué conviene atender primero.',
     items: [
-      'Mapeo de procesos y puntos de fricción',
+      'Cómo trabaja hoy tu negocio y dónde se le complica al cliente',
       'Identificación de los problemas prioritarios',
       'Qué conviene resolver con tecnología y qué no',
       'Plan de acción priorizado a 30, 60 y 90 días',
@@ -18,7 +18,7 @@ const SERVICES = [
   {
     label: 'Implementación',
     title: 'Automatización e integración de sistemas',
-    desc: 'Después del diagnóstico, construimos lo que la prioridad justifique: automatizaciones, asistentes y sistemas de seguimiento integrados a tu operación real.',
+    desc: 'Construimos lo que haga falta, integrado a tu operación real. Si es algo concreto, como instalar un CRM, lo vemos en la primera visita o llamada y te enviamos el precio por escrito. Si hay que revisar toda la operación, empezamos por el Diagnóstico Estratégico.',
     items: [
       'Automatización de tareas repetitivas',
       'Asistentes de atención y seguimiento comercial',
@@ -44,9 +44,9 @@ const SERVICES = [
   {
     label: 'Que te encuentren',
     title: 'Google Maps y página web',
-    desc: 'Para negocios de Tabasco que atienden bien, pero no salen cuando alguien busca lo que venden. No necesita diagnóstico previo.',
+    desc: 'Para negocios de Tabasco que atienden bien, pero no salen cuando alguien busca lo que venden. Se puede pedir sin contratar antes el Diagnóstico Estratégico.',
     items: [
-      'Revisión de cómo sales cuando te buscan',
+      'Revisión completa de tu ficha, con una lista por escrito',
       'Ficha de Google completa y a tu nombre',
       'Mensajes y tarjetas para pedir reseñas',
       'Página web que lleva a tu WhatsApp',
@@ -103,10 +103,10 @@ export default function Servicios() {
         <div className="t-wrap">
           <div className="t-head">
             <p className="t-eyebrow t-eyebrow-verde">Capacidades</p>
-            <h2>Qué podemos implementar después del diagnóstico</h2>
+            <h2>Qué podemos implementar en tu negocio</h2>
             <p className="t-sub">
-              Ejemplos de lo que suele salir priorizado. Lo que aplique a tu caso lo
-              define el análisis, no un catálogo.
+              Ejemplos de lo que suele hacer falta. Lo que aplique a tu caso sale de
+              revisarlo contigo, no de un catálogo.
             </p>
           </div>
           <div className="t-grid4">

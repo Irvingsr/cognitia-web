@@ -76,7 +76,7 @@ const DESPUES = [
   },
   {
     titulo: 'Confirmo el día',
-    desc: 'El asistente de Cognitia te contesta y pregunta lo que falte. El día y la hora los confirmo yo, en el mismo chat.',
+    desc: 'El asistente automático de Cognitia te contesta y pregunta lo que falte. El día y la hora los confirmo yo, en el mismo chat.',
   },
   {
     titulo: 'Voy a tu negocio',
@@ -169,7 +169,7 @@ const PREGUNTAS = [
   },
   {
     q: '¿También ayudas a que me encuentren en Google?',
-    a: ['Sí. Reviso cómo sales cuando alguien busca lo que vendes, dejo completa tu ficha de Google y te ayudo a pedir reseñas a tus clientes.'],
+    a: ['Sí, y se cotiza aparte: dejo completa tu ficha de Google, te ayudo a pedir reseñas a tus clientes y, si hace falta, hago tu página.'],
     mas: { antes: 'Todo está en ', texto: 'Google Maps y página web para negocios en Tabasco', to: '/google-maps-y-pagina-web', despues: '.' },
   },
 ]
@@ -550,8 +550,8 @@ export default function Comalcalco() {
               </p>
               <p>
                 En Comalcalco, Cunduacán y Paraíso basta con que me digas qué día te acomoda. Para
-                Cárdenas, Huimanguillo y Villahermosa dame dos opciones: el camino es más largo y
-                así es más fácil coincidir.
+                Cárdenas, Huimanguillo y Villahermosa escribe dos días junto a tu municipio: el
+                camino es más largo y así es más fácil coincidir.
               </p>
               <PedirVisita />
             </div>

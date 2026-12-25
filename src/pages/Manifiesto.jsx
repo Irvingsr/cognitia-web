@@ -43,9 +43,9 @@ export default function Manifiesto() {
         <div className="t-wrap t-grid2">
           <div>
             <p className="t-lead" style={{ maxWidth: 'none' }}>
-              No somos una agencia tradicional que te vende plantillas. Creemos en negocios
-              que operan con claridad, donde la tecnología reduce la frustración y permite a
-              las personas enfocarse en lo que mejor saben hacer: crear valor.
+              No vendemos plantillas. Primero entendemos cómo trabaja tu negocio. Creemos en
+              negocios que operan con claridad, donde la tecnología reduce la frustración y
+              permite a las personas enfocarse en lo que mejor saben hacer: crear valor.
             </p>
             <blockquote className="t-pregunta" style={{ marginTop: 28 }}>
               La tecnología debe facilitar el trabajo humano, reducir estrés y mejorar la

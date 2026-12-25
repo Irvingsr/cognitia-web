@@ -36,7 +36,7 @@ export const seo = {
   '/servicios': {
     title: 'Automatización de procesos y seguimiento comercial | Cognitia',
     description:
-      'Diagnóstico, estrategia, implementación y adopción. Automatizamos solo lo que el diagnóstico justifica, no lo que está de moda.',
+      'Diagnóstico, automatización, capacitación y ficha de Google para tu negocio. Implementamos solo lo que te hace falta, no lo que está de moda.',
   },
   '/contacto': {
     title: 'Contacta a Cognitia | Consultoría en automatización de procesos',

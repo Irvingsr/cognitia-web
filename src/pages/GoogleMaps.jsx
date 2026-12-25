@@ -125,15 +125,15 @@ const DUDAS = [
 const SERVICIOS = [
   {
     problema: '«Buscan lo que vendo y sale otro negocio.»',
-    titulo: 'Revisión de cómo sales en Google',
-    desc: 'Buscamos lo que vendes como lo haría alguien que no te conoce: tu ficha, tus fotos, tus reseñas y los negocios que salen antes que tú.',
-    entrega: 'Una lista de qué corregir y en qué orden',
+    titulo: 'Revisión completa de tu ficha',
+    desc: 'Comparo tu ficha, tus fotos y tus reseñas con las de los negocios que salen antes que tú.',
+    entrega: 'Una lista por escrito de qué corregir y en qué orden',
     motivo: 'quiero saber por qué salen otros negocios antes que el mío.',
   },
   {
     problema: '«Salgo en el mapa, pero con el teléfono viejo.»',
     titulo: 'Ficha de Google completa',
-    desc: 'Creo tu ficha o te ayudo a recuperar la que ya existe, y la dejo con su categoría, horario, fotos, servicios y tu WhatsApp.',
+    desc: 'Creo tu ficha o te ayudo a recuperar la que ya existe, y la dejo con su categoría, horario, fotos y lo que vendes. También agrego tu WhatsApp, si Google ofrece esa opción en tu perfil.',
     entrega: 'Una ficha a tu nombre, que tú controlas',
     motivo: 'quiero crear o corregir mi ficha de Google.',
   },
@@ -162,7 +162,7 @@ const PRIMERO = [
   {
     titulo: 'Agrega la página web',
     cuando: 'Si tienes que explicar lo que vendes o tu cliente compara antes de decidir.',
-    desc: 'La ficha hace que te encuentren. La página contesta lo que no cabe ahí: opciones, formas de trabajo, trabajos hechos.',
+    desc: 'La ficha te pone en el mapa. La página contesta lo que no cabe ahí: opciones, formas de trabajo, trabajos hechos.',
   },
   {
     titulo: 'Todavía no hagas ninguna',
@@ -195,21 +195,36 @@ const PREGUNTAS = [
     ],
   },
   {
+    q: '¿Qué lleva la página web?',
+    a: ['Qué vendes, para quién y cómo pedirlo, en una página que se lee bien en el celular y lleva a tu WhatsApp. La enlazo desde tu ficha, para que quien te encuentre en el mapa tenga dónde ver más.'],
+  },
+  {
     q: '¿Puedo salir en Google Maps si no tengo local?',
     a: ['Sí, si vas con tus clientes, como un técnico o un servicio a domicilio. En ese caso la ficha no muestra tu dirección: dice qué municipios atiendes. Un negocio que solo vende por internet no puede tener ficha.'],
     mas: { antes: 'El paso a paso está en ', texto: 'cómo poner tu negocio en Google Maps', to: '/blog/poner-negocio-en-google-maps', despues: '.' },
   },
   {
     q: '¿A nombre de quién quedan la ficha y la página?',
-    a: ['A tu nombre. La ficha se crea con tu cuenta de Google y yo entro solo como administrador; el dominio de la página también se registra a tu nombre. Si dejamos de trabajar juntos, todo se queda contigo.'],
+    a: [
+      'La ficha, a tu nombre: se crea con tu cuenta de Google y yo entro solo como administrador. Si dejamos de trabajar juntos, se queda contigo.',
+      'A nombre de quién queda el dominio de la página lo dejamos por escrito antes de empezar.',
+    ],
   },
   {
     q: '¿En cuánto tiempo voy a aparecer?',
-    a: ['Primero Google tiene que verificar que el negocio es tuyo. La revisión puede tardar hasta cinco días hábiles. Después, tu lugar depende de quién busca, desde dónde y qué otros negocios hay cerca, así que nadie te puede dar una fecha.'],
+    a: [
+      'Primero Google tiene que verificar que el negocio es tuyo. Después, un negocio nuevo puede tardar hasta un mes en salir en las búsquedas.',
+      'En qué lugar sales depende de quién busca, desde dónde y qué otros negocios hay cerca. Eso nadie te lo puede asegurar.',
+    ],
+    mas: { antes: 'El plazo de un mes viene en ', texto: 'la ayuda de Google', to: 'https://support.google.com/business/answer/145585?hl=es-419', despues: '.' },
   },
   {
     q: '¿Puedes quitar una reseña mala?',
     a: ['Google solo quita las que rompen sus reglas, como las falsas o las ofensivas, y se le puede pedir que las revise. Las demás se contestan. Una respuesta tranquila la leen todos los que llegan después.'],
+  },
+  {
+    q: '¿Qué pasa cuando pido la visita?',
+    a: ['Te contesta primero el asistente automático de Cognitia y pregunta lo que falte. El día y la hora los confirmo yo, en el mismo chat.'],
   },
   {
     q: '¿Qué necesitas de mí?',
@@ -268,7 +283,7 @@ export default function GoogleMaps() {
             <p className="t-eyebrow">Desde el celular de tu cliente</p>
             <h2>Lo que quiere saber antes de escribirte</h2>
             <p className="t-sub">
-              Si tu ficha le resuelve estas cuatro dudas, te escribe. Si no, sigue buscando.
+              Si tu ficha resuelve estas cuatro dudas, es más fácil que te escriba.
             </p>
           </div>
 
@@ -308,6 +323,20 @@ export default function GoogleMaps() {
               </article>
             ))}
           </div>
+
+          {/* El enlace al aviso para clientes no se quita: Google lo exige, en un lugar visible, a
+              quien maneja fichas de otros negocios (support.google.com/business/answer/7353941). */}
+          <p className="t-metodo-pie">
+            En la visita gratis vemos tu ficha juntos y te digo qué corregir primero. La lista por
+            escrito, la ficha, las reseñas y la página se cotizan aparte, y conoces el precio antes
+            de empezar. Antes de contratar a alguien para tu ficha, también a mí, lee{' '}
+            <a
+              href="https://support.google.com/business/answer/7163406?hl=es-419"
+              target="_blank" rel="noreferrer" className="t-enlace"
+            >
+              lo que Google recomienda revisar
+            </a>.
+          </p>
         </div>
       </section>
 

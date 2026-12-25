@@ -85,7 +85,7 @@ export default function PostIAInmobiliariasRivieraMaya() {
           que nadie tenga que recordar a quién llamar hoy.
         </li>
         <li>
-          <strong>Dashboard de pipeline:</strong> visibilidad en tiempo real de todos los prospectos
+          <strong>Tablero de prospectos:</strong> visibilidad en tiempo real de todos los prospectos
           activos, con alertas cuando un lead lleva más de X días sin contacto.
         </li>
       </ul>

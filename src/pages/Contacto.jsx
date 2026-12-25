@@ -62,7 +62,7 @@ export default function Contacto() {
               <span className="t-quickrule" />
               <div>
                 <p className="t-quicktitle">WhatsApp</p>
-                <p className="t-quicksub">La vía más rápida para contarme tu caso</p>
+                <p className="t-quicksub">La vía más rápida para contarme tu caso. Te contesta primero un asistente automático; si quieres hablar conmigo, pídeselo.</p>
                 <p className="t-quicklink">{TELEFONO_DISPLAY} →</p>
               </div>
             </a>

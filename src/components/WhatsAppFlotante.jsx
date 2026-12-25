@@ -36,7 +36,7 @@ const POR_SECCION = {
   inicio:    'Hola Irving, vengo de tu sitio y quiero platicar sobre mi negocio.',
   donde:     'Hola Irving, vengo de tu sitio y quiero saber cuál es el primer paso en mi ciudad.',
   servicios: 'Hola Irving, estaba viendo en qué acompañas y quiero saber cuál aplica a mi caso.',
-  metodo:    'Hola Irving, leí sobre el Índice de Fricción Cognitiva y quiero saber cómo se aplicaría a mi negocio.',
+  metodo:    'Hola Irving, leí cómo revisas un negocio y quiero saber qué encontrarías en el mío.',
   conmigo:   'Hola Irving, quiero platicar directamente contigo sobre mi negocio.',
   contacto:  'Hola Irving, quiero contarte qué me gustaría mejorar en mi negocio.',
 }

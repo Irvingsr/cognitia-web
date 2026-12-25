@@ -126,7 +126,7 @@ export default function Scorecard() {
           <p className="t-micro" style={{ margin: '20px auto 0', maxWidth: 620, borderTop: '1px solid var(--borde)', paddingTop: 16 }}>
             Es una primera lectura automática. <strong>No sustituye al{' '}
             <Link to="/diagnostico" style={{ color: 'var(--verde-osc)' }}>Diagnóstico Estratégico Cognitia</Link></strong>,
-            que analiza tu operación a fondo y entrega un dashboard con prioridades y un plan
+            que analiza tu operación a fondo y entrega un tablero con prioridades y un plan
             de acción.
           </p>
         </div>
