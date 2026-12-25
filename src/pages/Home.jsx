@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom'
-import { whatsappCon, CALENDLY_URL, UBICACION } from '../data/contacto'
+import { whatsappCon, LLAMADA_URL, UBICACION } from '../data/contacto'
 
 const POR_WHATSAPP = whatsappCon('Hola, Irving. Vengo de tu sitio y quiero platicar sobre mi negocio.')
-const DESDE_PLAYA = whatsappCon('Hola, Irving. Tengo un negocio en Playa del Carmen y quiero platicar contigo.')
 
 /**
  * Home — dirección visual "Taller".
@@ -31,7 +30,7 @@ const SERVICIOS = [
   {
     problema: '«Ya sé qué me falla, pero no tengo cómo resolverlo.»',
     titulo: 'Implementación y automatización',
-    desc: 'Construimos solo lo que te hace falta: automatización de tareas repetitivas, seguimiento de prospectos, orden en la información.',
+    desc: 'Construyo solo lo que te hace falta: automatización de tareas repetitivas, seguimiento de prospectos, orden en la información.',
     entrega: 'Sistemas funcionando en tu operación real',
   },
   {
@@ -90,7 +89,8 @@ export default function Home() {
               <Link to="/comalcalco" className="t-btn-ghost">Visita gratis en Tabasco</Link>
             </div>
             <p className="t-micro">
-              Trabajas directamente conmigo, Irving de los Santos. Si no puedo ayudarte, te lo digo.
+              Trabajas directamente conmigo, Irving de los Santos. En WhatsApp te contesta primero
+              un asistente automático; si quieres hablar conmigo, pídeselo.
             </p>
           </div>
 
@@ -119,7 +119,10 @@ export default function Home() {
         <div className="t-wrap">
           <div className="t-head">
             <h2>¿Dónde está tu negocio?</h2>
-            <p className="t-sub">El primer paso no tiene costo. Cambia según la ciudad.</p>
+            <p className="t-sub">
+              El primer paso no tiene costo. Según la ciudad, voy a tu negocio o hablamos por
+              videollamada.
+            </p>
           </div>
 
           <div className="t-grid2">
@@ -141,21 +144,21 @@ export default function Home() {
               </div>
             </Link>
 
-            <a href={DESDE_PLAYA} target="_blank" rel="noreferrer" className="t-quickcard">
+            <a href={LLAMADA_URL} target="_blank" rel="noreferrer" className="t-quickcard">
               <span className="t-quickrule" />
               <div>
                 <h3 className="t-quicktitle">Playa del Carmen</h3>
                 <p className="t-quicksub">Primero hablamos 30 minutos por videollamada, sin costo. Si hace falta que vaya, te digo antes si se cobra.</p>
-                <p className="t-quicklink">Escribir por WhatsApp →</p>
+                <p className="t-quicklink">Pedir mi videollamada →</p>
               </div>
             </a>
 
-            <a href={CALENDLY_URL} target="_blank" rel="noreferrer" className="t-quickcard">
+            <a href={LLAMADA_URL} target="_blank" rel="noreferrer" className="t-quickcard">
               <span className="t-quickrule" />
               <div>
                 <h3 className="t-quicktitle">Otra ciudad del país</h3>
-                <p className="t-quicksub">Hablamos 30 minutos por videollamada. Eliges el horario en la agenda.</p>
-                <p className="t-quicklink">Ver horarios →</p>
+                <p className="t-quicksub">Hablamos 30 minutos por videollamada, sin costo. El horario lo eliges por WhatsApp.</p>
+                <p className="t-quicklink">Pedir mi videollamada →</p>
               </div>
             </a>
           </div>
@@ -221,7 +224,7 @@ export default function Home() {
           </div>
 
           <p className="t-metodo-pie">
-            Cuando se trata de cambiar cómo trabaja tu negocio, el IFC se
+            Cuando se trata de cambiar cómo trabaja tu negocio, este método se
             aplica <strong>antes</strong> de implementar nada. Primero se diagnostica la fricción; después se decide qué conviene resolver con mejor proceso, qué con
             automatización y qué con software. A veces la respuesta es que no
             hace falta tecnología todavía.
@@ -245,14 +248,14 @@ export default function Home() {
                 la persona que diagnostica tu operación es la misma que te acompaña después.
               </p>
               <p>
-                Vengo de nueve años en hospitalidad de ultra-lujo en la Riviera Maya —en resorts
+                Vengo de nueve años en hospitalidad de ultralujo en la Riviera Maya —en resorts
                 cinco estrellas de cadenas internacionales— donde el estándar era uno solo:
                 que el cliente nunca espere, nunca repita su información y nunca sienta que no
-                lo estaban esperando. Ese estándar es el origen del IFC.
+                lo estaban esperando. De ahí salió el Índice de Fricción Cognitiva.
               </p>
               <p>
-                Trabajo desde {UBICACION}. Visito negocios en la Chontalpa y Villahermosa, voy a
-                Playa del Carmen con cita previa y atiendo al resto del país por videollamada.
+                Trabajo desde {UBICACION}. Visito negocios en la Chontalpa y Villahermosa. En
+                Playa del Carmen y en el resto del país empezamos por videollamada.
               </p>
               <a href={POR_WHATSAPP} target="_blank" rel="noreferrer" className="t-btn">Escríbeme por WhatsApp</a>
             </div>

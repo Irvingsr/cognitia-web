@@ -2,18 +2,13 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { GA4_ID, PREGUNTAR, eleccion, aceptar, rechazar, medir, medirPagina } from '../lib/medicion'
 
-/** Clics que interesan: abrir WhatsApp o la agenda. Se manda la página y el botón, no el mensaje. */
+/** El clic que interesa: abrir WhatsApp. Se manda la página y el botón, no el mensaje. */
 function alHacerClic(e) {
   const enlace = e.target.closest?.('a[href]')
-  if (!enlace) return
-  const evento =
-    enlace.hostname === 'wa.me' ? 'clic_whatsapp'
-    : enlace.hostname === 'calendly.com' ? 'clic_calendly'
-    : null
-  if (!evento) return
+  if (enlace?.hostname !== 'wa.me') return
   // En las tarjetas, el primer renglón es el título
   const boton = (enlace.getAttribute('aria-label') || enlace.innerText.trim().split('\n')[0]).slice(0, 60)
-  medir(evento, { pagina: window.location.pathname, boton })
+  medir('clic_whatsapp', { pagina: window.location.pathname, boton })
 }
 
 /**

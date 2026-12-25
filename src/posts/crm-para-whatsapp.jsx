@@ -73,7 +73,7 @@ export default function PostCrmParaWhatsapp() {
         </li>
       </ul>
       <p>
-        Meta también tiene{' '}
+        Meta, la dueña de WhatsApp, también tiene{' '}
         <Fuente a={AGENTES}>funciones para repartir los chats entre varias personas</Fuente>. Dependen de
         una suscripción de pago y no aparecen en todas las cuentas. Revisa si la tuya las tiene antes de
         buscar otro programa.
@@ -90,7 +90,7 @@ export default function PostCrmParaWhatsapp() {
         precio enviado · confirmar el pedido · jueves</em>.
       </p>
       <p>
-        La hoja funciona con una condición: alguien la abre cada mañana y le escribe a los que tocan ese
+        La hoja funciona con una condición: alguien la abre cada mañana y les escribe a los que tocan ese
         día. Si nadie va a hacer eso, un programa tampoco lo va a hacer.
       </p>
 

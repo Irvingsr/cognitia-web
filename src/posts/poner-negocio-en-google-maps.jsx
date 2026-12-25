@@ -73,14 +73,14 @@ export default function PostPonerNegocioEnGoogleMaps() {
       </p>
       <ul>
         <li>
-          <strong>Si reciben gente en tu local,</strong> contesta que sí, pon la dirección y mueve
+          <strong>Si recibes gente en tu local,</strong> contesta que sí, pon la dirección y mueve
           el punto del mapa hasta tu entrada: si tu calle no tiene número, el punto guía más que la
           dirección. Necesitas un letrero fijo con el nombre:{' '}
           <Ayuda n="3038177">Google lo pide</Ayuda> a todo el que muestra su dirección. Si no lo
           tienes, ponlo antes de crear la ficha; también sirve pintado en la pared.
         </li>
         <li>
-          <strong>Si haces las dos cosas,</strong> contesta que sí, pon tu dirección y agrega también
+          <strong>Si recibes gente y además vas con el cliente,</strong> contesta que sí, pon tu dirección y agrega también
           los municipios a los que vas. Si todavía no tienes letrero,{' '}
           <Ayuda n="9157481">Google te pide registrarte</Ayuda> como negocio que va con el cliente, sin
           mostrar tu dirección.

@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import { LogoMark } from './Logo'
-import { CALENDLY_URL, WHATSAPP_URL, ZONA_TEXTO } from '../data/contacto'
+import { WHATSAPP_URL, ZONA_TEXTO } from '../data/contacto'
 import { medir } from '../lib/medicion'
 
 // Las instrucciones del asistente viven en el servidor (server/chat-instrucciones.js).
@@ -199,7 +199,7 @@ const s = {
     background: 'rgba(0,219,130,0.1)', border: '1px solid rgba(0,219,130,0.25)',
     borderRadius: 14, padding: '14px 16px', animation: 'fadeSlideIn 0.3s ease',
   },
-  calendlyBtn: {
+  leadSuccessBtn: {
     display: 'block', width: '100%', marginTop: 10, padding: '10px 0',
     background: 'linear-gradient(135deg, #00DB82, #00C2FF)', border: 'none',
     borderRadius: 8, color: '#060C18', fontSize: 13, fontWeight: 700,
@@ -558,10 +558,10 @@ export default function ChatWidget() {
                 ✓ Listo. Irving te escribe por WhatsApp.
               </div>
               <div style={{ fontSize: 12, color: '#7A8FAD', marginBottom: 2 }}>
-                ¿Prefieres una llamada? Elige el horario ahora.
+                ¿No quieres esperar? Escríbele tú.
               </div>
-              <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" style={s.calendlyBtn}>
-                Agendar llamada de 30 minutos
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" style={s.leadSuccessBtn}>
+                Escribir por WhatsApp
               </a>
             </div>
           )}

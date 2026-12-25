@@ -6,10 +6,9 @@ export default function NotFound() {
       <div className="t-wrap t-hero-in t-hero-solo" style={{ textAlign: 'center', margin: '0 auto' }}>
         <p className="t-404-code">404</p>
         <p className="t-eyebrow" style={{ justifyContent: 'center' }}>Página no encontrada</p>
-        <h1>Esta ruta se automatizó… y desapareció.</h1>
+        <h1>Esa página ya no está aquí</h1>
         <p className="t-lead" style={{ margin: '0 auto' }}>
-          La página que buscas no existe o cambió de lugar. Pero tranquilo,
-          lo importante sigue aquí: tu negocio puede trabajar sin que tú estés presente.
+          No existe o cambió de lugar. Vuelve al inicio o entra directo a lo que buscabas.
         </p>
 
         <div className="t-actions" style={{ justifyContent: 'center' }}>

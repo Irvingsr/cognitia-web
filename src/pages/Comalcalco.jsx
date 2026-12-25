@@ -80,7 +80,7 @@ const DESPUES = [
   },
   {
     titulo: 'Voy a tu negocio',
-    desc: 'Platicamos 30 minutos, contigo o con quien atiende a los clientes.',
+    desc: 'Platico 30 minutos contigo o con quien atiende a los clientes.',
   },
   {
     titulo: 'Tú decides',
@@ -163,7 +163,7 @@ const PREGUNTAS = [
     q: '¿Atiendes fuera de Comalcalco?',
     a: [
       'Sí. La visita gratis también aplica en Cárdenas, Cunduacán, Huimanguillo, Paraíso y Villahermosa.',
-      'En Playa del Carmen atiendo a distancia y hago visitas presenciales con cita previa. En el resto de México trabajamos por videollamada.',
+      'En Playa del Carmen primero hablamos por videollamada, sin costo. Si hace falta que vaya, te confirmo la cita y te digo antes si se cobra. En el resto de México trabajamos por videollamada.',
     ],
     mas: { antes: 'Si tu negocio está en la capital, mira ', texto: 'cómo es la visita en Villahermosa', to: '/villahermosa', despues: '.' },
   },

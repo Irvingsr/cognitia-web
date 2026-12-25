@@ -7,7 +7,7 @@ import { GA4_ID, PREGUNTAR } from '../lib/medicion'
 // la fecha de ACTUALIZADO. Nombre y domicilio: src/data/contacto.js (datos legales).
 const RESPONSABLE = NOMBRE_LEGAL
 const DOMICILIO = DOMICILIO_FISCAL
-const ACTUALIZADO = '24 de diciembre de 2026'
+const ACTUALIZADO = '25 de diciembre de 2026'
 
 export default function Privacidad() {
   const mail = <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
@@ -97,7 +97,10 @@ export default function Privacidad() {
                 <strong>Anthropic:</strong> procesa las conversaciones del asistente de chat
                 para generar sus respuestas y un resumen para nuestro seguimiento.
               </li>
-              <li><strong>Calendly:</strong> agenda de llamadas, si decides reservar una.</li>
+              <li>
+                <strong>Calendly:</strong> agenda de sesiones, solo si reservas una con un enlace
+                que te hayamos mandado.
+              </li>
               {GA4_ID && (
                 <li>
                   <strong>Google Analytics:</strong> estadísticas de uso del sitio, solo si
@@ -110,8 +113,9 @@ export default function Privacidad() {
               </li>
               <li>
                 <strong>Vocero y OpenRouter:</strong> si nos escribes por WhatsApp, al inicio te
-                contesta un asistente automático. Vocero guarda la conversación y OpenRouter la
-                procesa para redactar las respuestas y pasar a texto las notas de voz.
+                contesta un asistente automático. Vocero guarda la conversación y tu cita, si
+                agendas una; OpenRouter procesa la conversación para redactar las respuestas y
+                pasar a texto las notas de voz.
               </li>
             </ul>
             <p>

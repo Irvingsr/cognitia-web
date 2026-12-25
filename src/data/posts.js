@@ -1,4 +1,4 @@
-import { VISITA_GOOGLE_URL, VISITA_URL } from './contacto'
+import { VISITA_GOOGLE_URL, VISITA_URL, whatsappCon } from './contacto'
 
 // Índice de posts del blog de Cognitia
 // Para agregar un nuevo post:
@@ -65,8 +65,17 @@ export const posts = [
     date: '2026-06-07',
     category: 'Inmobiliarias',
     readTime: '3 min',
-    updated: '2026-12-24',
+    updated: '2026-12-25',
     author: 'Irving de los Santos',
+    cierre: {
+      rotulo: '¿Te pasa en tu agencia?',
+      titulo: 'Revisamos el caso de un prospecto en 30 minutos, sin costo',
+      texto: 'Me cuentas qué pasó y te digo qué arreglaría primero. Lo vemos por videollamada. Si tu agencia está en Playa del Carmen y hace falta que vaya, te digo antes si se cobra.',
+      boton: 'Escríbeme por WhatsApp',
+      whatsapp: whatsappCon('Hola, Irving. Leí tu artículo sobre inmobiliarias y quiero revisar el caso de un prospecto de mi agencia.'),
+      enlace: 'Ver cómo agendar',
+      ruta: '/contacto',
+    },
   },
   {
     slug: 'que-es-un-agente-de-ia',
@@ -75,17 +84,17 @@ export const posts = [
     date: '2026-05-26',
     category: 'Fundamentos',
     readTime: '2 min',
-    updated: '2026-12-24',
+    updated: '2026-12-25',
     author: 'Irving de los Santos',
   },
   {
     slug: 'automatizar-whatsapp-negocio',
     title: '5 conversaciones de WhatsApp que tu negocio puede automatizar',
-    excerpt: 'Muchos de los mensajes que contesta tu equipo son siempre los mismos. Estos son cinco de los más comunes y cómo se pueden resolver sin que tú intervengas.',
+    excerpt: 'Muchos de los mensajes que contesta tu equipo son siempre los mismos. Estos son cinco de los más comunes y qué parte puede contestar un programa.',
     date: '2026-05-26',
     category: 'Casos prácticos',
     readTime: '2 min',
-    updated: '2026-12-24',
+    updated: '2026-12-25',
     author: 'Irving de los Santos',
   },
 ]

@@ -21,17 +21,17 @@ export default function PostQueEsUnAgenteDeIA() {
       </p>
       <p>
         Un agente digital puede <strong>entender el contexto</strong>, tomar decisiones y
-        conectarse con otras herramientas. Por ejemplo: recibe un mensaje de WhatsApp, consulta
-        tu inventario, revisa la disponibilidad en tu calendario y confirma una cita — todo solo,
-        en segundos.
+        conectarse con otras herramientas. Por ejemplo: recibe un mensaje de WhatsApp, contesta
+        con tus precios y horarios, pregunta lo que falta para cotizar y te pasa la conversación
+        con todo anotado.
       </p>
 
       <h2>Ejemplos en negocios como el tuyo</h2>
       <ul>
-        <li><strong>Restaurante:</strong> el agente recibe pedidos por WhatsApp, los registra en tu sistema y confirma el tiempo de entrega.</li>
-        <li><strong>Clínica:</strong> agenda citas, recuerda a los pacientes con 24 horas de anticipación y maneja cancelaciones.</li>
-        <li><strong>Tienda:</strong> responde preguntas sobre productos, verifica stock y procesa cotizaciones sin que nadie toque el teléfono.</li>
-        <li><strong>Despacho legal:</strong> filtra consultas entrantes, recopila información del caso y agenda la primera reunión.</li>
+        <li><strong>Restaurante:</strong> contesta preguntas sobre el menú, los horarios y las zonas de entrega, y te pasa el pedido con los datos completos.</li>
+        <li><strong>Clínica:</strong> contesta las preguntas de siempre, anota qué horario prefiere el paciente y le avisa a recepción. Los recordatorios de cita se instalan aparte.</li>
+        <li><strong>Tienda:</strong> responde preguntas sobre productos, pide medidas y cantidades y te deja la solicitud lista para que mandes el precio.</li>
+        <li><strong>Despacho legal:</strong> recibe la consulta, pregunta lo básico del caso y se la pasa a quien debe atenderla.</li>
       </ul>
 
       <h2>¿Cuánto tiempo puede ahorrarte?</h2>
@@ -52,8 +52,9 @@ export default function PostQueEsUnAgenteDeIA() {
         personal técnico.
       </p>
       <p>
-        El agente se integra con las herramientas que ya usas: WhatsApp, Google Calendar,
-        tu CRM, tu sistema de facturación. Algunas{' '}
+        El agente se conecta a tu WhatsApp Business. Si quieres que trabaje con otra herramienta,
+        como tu agenda o tu CRM, primero revisamos si se puede y te lo decimos por escrito.
+        Algunas{' '}
         <Link to="/blog/crm-para-whatsapp">funciones de WhatsApp cambian al conectarlo</Link>; las
         revisamos contigo antes de mover nada.
       </p>

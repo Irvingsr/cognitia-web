@@ -5,7 +5,7 @@ import { EMAIL, NOMBRE_LEGAL, DOMICILIO_FISCAL } from '../data/contacto'
 // src/data/contacto.js (datos legales), los mismos del Aviso de Privacidad.
 // Si cambia lo que ofrece el sitio (herramientas, chat, formas de contratar),
 // actualizar este texto y la fecha de ACTUALIZADO.
-const ACTUALIZADO = '12 de diciembre de 2026'
+const ACTUALIZADO = '25 de diciembre de 2026'
 
 export default function Terminos() {
   const mail = <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
@@ -86,7 +86,7 @@ export default function Terminos() {
 
             <h2>8. Enlaces a otros sitios</h2>
             <p>
-              El sitio enlaza a servicios de terceros, como WhatsApp, Calendly y redes sociales.
+              El sitio enlaza a servicios de terceros, como WhatsApp, Google y redes sociales.
               No controlamos esos sitios ni respondemos por su contenido: cada uno tiene sus
               propias condiciones y políticas.
             </p>

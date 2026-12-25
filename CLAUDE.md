@@ -99,7 +99,7 @@ Backend:      Vercel Serverless Functions (/api)
 ### Medición (GA4)
 `src/lib/medicion.js` + `src/components/Medicion.jsx`. Sin ID en `GA4_ID` no aparece el aviso ni se carga
 nada. Con ID, nada sale hacia Google hasta que la persona acepta. Eventos: `clic_whatsapp`,
-`clic_calendly`, `formulario_enviado`, `evaluacion_terminada`. Nunca datos personales ni respuestas. En GA4
+`formulario_enviado`, `evaluacion_terminada`. Nunca datos personales ni respuestas. En GA4
 la «Medición optimizada» va apagada. Probar sin tocar el código: `VITE_GA4_ID=G-PRUEBA npm run build`.
 
 > Las claves van SOLO en Vercel → Project Settings → Environment Variables. Nunca en el código ni en el repo.
@@ -232,7 +232,8 @@ Colores oficiales del logo: **morado `#7B5CF5`** + **azul `#5B8DEF`**. Fondo mar
 ```
 Teléfono/WhatsApp:  +52 985 251 4602   (fuente: src/data/contacto.js)
 Email:              irvingsr@cognitiamx.com
-Calendly:           https://calendly.com/irvingsr-cognitiamx/llamada-de-consultoria-cognitia-30-min
+Videollamada:       se pide por WhatsApp (LLAMADA_URL). Calendly salió del sitio el 25-dic-2026: su enlace
+                    llevaba desactivado sin que nadie lo notara, porque contesta 200 aunque no funcione
 Fundador:           Irving de los Santos
 ```
 

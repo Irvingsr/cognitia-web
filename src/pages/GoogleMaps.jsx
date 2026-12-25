@@ -183,7 +183,7 @@ const PREGUNTAS = [
   {
     q: '¿Cuánto cuesta?',
     a: [
-      'La ficha de Google no se paga: crearla y tenerla es gratis. Lo que se cobra es mi trabajo y, si haces página, el dominio y el hospedaje, que se renuevan cada año.',
+      'La ficha de Google no se paga: crearla y tenerla es gratis. Lo que se cobra es mi trabajo y, si haces página, su dirección en internet (como tunegocio.com) y el servicio que la mantiene en línea. Esos dos se pagan cada año.',
       'Te mando el precio por escrito antes de empezar. La visita de 30 minutos no tiene costo.',
     ],
   },
@@ -207,7 +207,7 @@ const PREGUNTAS = [
     q: '¿A nombre de quién quedan la ficha y la página?',
     a: [
       'La ficha, a tu nombre: se crea con tu cuenta de Google y yo entro solo como administrador. Si dejamos de trabajar juntos, se queda contigo.',
-      'A nombre de quién queda el dominio de la página lo dejamos por escrito antes de empezar.',
+      'Antes de empezar te digo por escrito a nombre de quién queda la dirección de tu página (como tunegocio.com).',
     ],
   },
   {
@@ -261,8 +261,8 @@ export default function GoogleMaps() {
             </h1>
 
             <Presentacion>
-              Si no ve tu horario ni cómo escribirte, se va con otro. Te visito 30 minutos, sin
-              costo, y te digo qué corregir primero.
+              Si tu cliente no ve tu horario ni cómo escribirte, se va con otro. Te visito 30
+              minutos, sin costo, y te digo qué corregir primero.
             </Presentacion>
 
             <div className="t-actions">
@@ -283,7 +283,8 @@ export default function GoogleMaps() {
             <p className="t-eyebrow">Desde el celular de tu cliente</p>
             <h2>Lo que quiere saber antes de escribirte</h2>
             <p className="t-sub">
-              Si tu ficha resuelve estas cuatro dudas, es más fácil que te escriba.
+              Tu ficha es el recuadro que sale en Google con tu horario, tu teléfono y tus fotos.
+              Si resuelve estas cuatro dudas, es más fácil que te escriban.
             </p>
           </div>
 

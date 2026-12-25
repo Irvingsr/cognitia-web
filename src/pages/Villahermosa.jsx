@@ -91,7 +91,7 @@ const CASOS = [
     motivo: 'recibimos pacientes de otros municipios. Quiero revisar cómo confirmamos las citas.',
   },
   {
-    caso: 'Compras te escribe por correo, el supervisor por WhatsApp y alguien más llama para preguntar por la factura. Es la misma empresa.',
+    caso: 'El área de compras te escribe por correo, el supervisor por WhatsApp y alguien más llama para preguntar por la factura. Es la misma empresa.',
     titulo: 'Tu cliente es otra empresa',
     desc: 'Decidimos quién lleva la cuenta y dónde se apunta cada acuerdo, para que tu cliente no tenga que explicar todo otra vez.',
     motivo: 'atendemos a otras empresas. Quiero revisar cómo llevamos cada cuenta entre varias personas.',
@@ -107,7 +107,7 @@ const OPCIONES = [
   {
     titulo: 'Una hoja compartida',
     cuando: 'Contestan pocas personas y lo que falla es que nadie apunta.',
-    desc: 'Nombre, qué pidió, quién lo atiende y qué día sigue. Sirve para que el equipo agarre la costumbre antes de pagar un programa.',
+    desc: 'Nombre, qué pidió, quién lo atiende, qué sigue y qué día. Sirve para que el equipo agarre la costumbre antes de pagar un programa.',
   },
   {
     titulo: 'Un CRM conectado a WhatsApp',
@@ -163,13 +163,13 @@ const PREGUNTAS = [
   },
   {
     q: '¿Tendría que cambiar el número de mi negocio?',
-    a: ['No siempre. Meta permite conectar a un CRM el mismo número que ya usas en la app de WhatsApp Business. Algunas funciones cambian, así que lo revisamos antes de mover nada.'],
+    a: ['No siempre. Meta, la dueña de WhatsApp, permite conectar a un CRM el mismo número que ya usas en la app de WhatsApp Business. Algunas funciones cambian, así que lo revisamos antes de mover nada.'],
     mas: { antes: 'Los detalles están en ', texto: 'CRM para WhatsApp: cuándo le conviene a tu negocio', to: '/blog/crm-para-whatsapp', despues: '.' },
   },
   {
     q: '¿Cuánto cuesta un CRM para WhatsApp?',
     a: [
-      'Depende del programa, de cuántas personas lo usan y de cuántos mensajes mandas. Suele haber tres gastos: la instalación, la mensualidad y los mensajes que cobra Meta.',
+      'Depende del programa, de cuántas personas lo usan y de cuántos mensajes mandas. Suele haber tres gastos: la instalación, la mensualidad y los mensajes que cobra WhatsApp.',
       'Si te hace falta, te mando por escrito qué se paga una sola vez y qué se paga cada mes, antes de empezar.',
     ],
   },

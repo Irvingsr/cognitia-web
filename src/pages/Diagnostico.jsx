@@ -1,4 +1,8 @@
 import { Link } from 'react-router-dom'
+import { whatsappCon } from '../data/contacto'
+
+/** El mismo mensaje que manda aquí el botón flotante. */
+const POR_WHATSAPP = whatsappCon('Hola Irving, estaba viendo el Diagnóstico Estratégico y quiero saber cómo funciona para mi negocio.')
 
 const ANALIZAMOS = [
   { t: 'Objetivos', d: 'Qué quieres conseguir en los próximos meses y qué te está frenando para lograrlo.' },
@@ -29,14 +33,17 @@ const PARA_QUIEN = [
 ]
 
 const NO_ES_PARA = [
-  'Buscas que alguien te instale una herramienta específica que ya decidiste.',
-  'Quieres implementar herramientas sin revisar antes cómo opera tu negocio.',
+  <>
+    Ya sabes qué quieres, como un CRM, tu ficha de Google o una página web. Eso se cotiza sin este
+    diagnóstico: <Link to="/contacto" className="t-enlace">escríbenos</Link> y lo vemos en la primera visita
+    o llamada, sin costo.
+  </>,
   'Esperas un resultado garantizado antes de que exista un análisis.',
 ]
 
 const NO_INCLUYE = [
   { t: 'No es la implementación', d: 'El diagnóstico define qué hacer y en qué orden. Construir lo priorizado es una etapa aparte.' },
-  { t: 'No es una auditoría técnica de sistemas', d: 'Analizamos la operación y sus procesos, no una revisión de infraestructura o de código.' },
+  { t: 'No es una auditoría técnica de sistemas', d: 'Analizamos la operación y sus procesos. No revisamos computadoras, redes ni código.' },
   { t: 'No es la visita ni la evaluación gratis', d: 'La visita o llamada de 30 minutos y la evaluación de dos minutos no cuestan. El Diagnóstico Estratégico sí, y conoces el precio antes de empezar.' },
 ]
 
@@ -55,9 +62,11 @@ export default function Diagnostico() {
             nosotros o por tu cuenta.
           </p>
           <div className="t-actions">
-            <Link to="/contacto" className="t-btn">Solicitar Diagnóstico Estratégico →</Link>
+            <a href={POR_WHATSAPP} target="_blank" rel="noreferrer" className="t-btn">
+              Pedir el diagnóstico por WhatsApp
+            </a>
           </div>
-          <p className="t-micro">Tiene costo y conoces el precio antes de empezar.</p>
+          <p className="t-micro">Toma dos semanas. Tiene costo y conoces el precio antes de empezar.</p>
         </div>
       </section>
 
@@ -66,10 +75,8 @@ export default function Diagnostico() {
           <p className="t-eyebrow t-eyebrow-verde">Qué problema resuelve</p>
           <h2>La falta de claridad cuesta más que la tecnología</h2>
           <p className="t-sub">
-            La mayoría de los negocios que se acercan a automatizar no tienen un
-            problema de herramientas: tienen un problema de prioridades. Se invierte en lo que
-            está de moda en lugar de en lo que realmente limita la operación, y el resultado es
-            gasto sin cambio real.
+            Es fácil gastar en lo que está de moda y dejar igual lo que de verdad frena al
+            negocio. El resultado es gasto sin cambio real.
           </p>
           <p className="t-sub">
             El Diagnóstico Estratégico existe para evitar exactamente eso: primero entender el
@@ -89,7 +96,7 @@ export default function Diagnostico() {
           <div className="t-card">
             <p className="t-eyebrow" style={{ color: 'var(--tinta-2)' }}>Para quién no es</p>
             <ul className="t-checklist t-checklist-x">
-              {NO_ES_PARA.map(t => <li key={t}>{t}</li>)}
+              {NO_ES_PARA.map((t, i) => <li key={i}>{t}</li>)}
             </ul>
           </div>
         </div>
@@ -180,7 +187,9 @@ export default function Diagnostico() {
           <h2 style={{ maxWidth: 560 }}>¿Empezamos por entender tu negocio?</h2>
           <p>Cuéntanos qué quieres mejorar. Si el diagnóstico no es lo que necesitas, te lo decimos.</p>
           <div className="t-actions">
-            <Link to="/contacto" className="t-btn t-btn-claro">Solicitar Diagnóstico Estratégico →</Link>
+            <a href={POR_WHATSAPP} target="_blank" rel="noreferrer" className="t-btn t-btn-claro">
+              Pedir el diagnóstico por WhatsApp
+            </a>
             <Link to="/scorecard" className="t-btn-ghost t-ghost-claro">Hacer primero la evaluación gratuita</Link>
           </div>
           <p style={{ fontSize: 13, marginTop: 18 }}>
