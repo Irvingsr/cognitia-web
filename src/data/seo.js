@@ -79,7 +79,7 @@ export const seo = {
       'Consultoría de negocios en Comalcalco, Tabasco. Te visito 30 minutos en tu negocio, gratis, y te digo qué arreglar primero para no perder clientes.',
     image: `${SITE_URL}/og-comalcalco.jpg?v=2`,
     imageAlt: 'Cognitia: consultoría de negocios en Comalcalco, Tabasco',
-    updated: '2026-12-24',
+    updated: '2026-12-25',
   },
   // No se hace una página por municipio: Google trata como abuso las páginas casi iguales
   // para cada ciudad. Villahermosa tiene la suya porque habla de otro problema (varias
@@ -90,7 +90,7 @@ export const seo = {
       'Consultoría de negocios en Villahermosa. Te visito 30 minutos, sin costo, y vemos si tu equipo necesita un CRM para WhatsApp o basta con ordenarse.',
     image: `${SITE_URL}/og-villahermosa.jpg`,
     imageAlt: 'Cognitia: consultoría de negocios en Villahermosa, Tabasco',
-    updated: '2026-12-24',
+    updated: '2026-12-25',
   },
   '/google-maps-y-pagina-web': {
     title: 'Google Maps y página web para negocios en Tabasco | Cognitia',
@@ -98,7 +98,7 @@ export const seo = {
       'Tu ficha de Google completa, reseñas de tus clientes y una página web que lleva a WhatsApp. Visita gratis en Comalcalco, Villahermosa y la Chontalpa.',
     image: `${SITE_URL}/og-google-maps.jpg`,
     imageAlt: 'Cognitia: Google Maps y página web para negocios en Tabasco',
-    updated: '2026-12-24',
+    updated: '2026-12-25',
   },
 }
 
