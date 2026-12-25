@@ -1,18 +1,28 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { WHATSAPP_URL, TELEFONO_DISPLAY, EMAIL } from '../data/contacto'
+import { WHATSAPP_URL, VISITA_URL, CALENDLY_URL, TELEFONO_DISPLAY, EMAIL, ZONA_TEXTO, UBICACION } from '../data/contacto'
+import { abrirWhatsapp } from '../lib/abrirWhatsapp'
+import { medir } from '../lib/medicion'
+
+/** Lo mismo que se llenó en el formulario, para mandarlo por WhatsApp sin volver a escribirlo. */
+const comoMensaje = f =>
+  [
+    'Hola, Irving. Te escribo desde la página de contacto.',
+    f.nombre && `Mi nombre: ${f.nombre}`,
+    f.negocio && `Mi negocio y ciudad: ${f.negocio}`,
+    f.mensaje,
+  ].filter(Boolean).join('\n')
 
 export default function Contacto() {
   const [sent, setSent] = useState(false)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
-  const [form, setForm] = useState({ nombre: '', email: '', telefono: '', negocio: '', mensaje: '' })
+  const [form, setForm] = useState({ nombre: '', whatsapp: '', email: '', negocio: '', mensaje: '', website: '' })
 
   const set = k => e => setForm(f => ({ ...f, [k]: e.target.value }))
 
   const handleSubmit = async e => {
     e.preventDefault()
-    if (!form.nombre || !form.email) return
     setLoading(true)
     setError('')
     try {
@@ -22,10 +32,11 @@ export default function Contacto() {
         body: JSON.stringify(form),
       })
       const data = await res.json()
-      if (!res.ok) { setError(data.error || 'Error al enviar. Escríbenos por WhatsApp.'); return }
+      if (!res.ok) { setError(data.error || 'No pudimos recibir tu mensaje.'); return }
       setSent(true)
+      medir('formulario_enviado', { origen: 'contacto' })
     } catch {
-      setError('Error de conexión. Escríbenos directamente por WhatsApp.')
+      setError('No pudimos recibir tu mensaje: falló la conexión.')
     } finally {
       setLoading(false)
     }
@@ -38,8 +49,8 @@ export default function Contacto() {
           <p className="t-eyebrow" style={{ justifyContent: 'center' }}>Hablemos</p>
           <h1>Hablemos sobre lo que quieres mejorar en tu negocio</h1>
           <p className="t-lead" style={{ margin: '0 auto' }}>
-            Cuéntanos qué te está frenando. Si podemos ayudarte, te decimos cómo; si no,
-            también te lo decimos.
+            Cuéntame qué se te está atorando. Si puedo ayudarte, te digo cómo; si no,
+            también te lo digo.
           </p>
         </div>
       </section>
@@ -50,17 +61,26 @@ export default function Contacto() {
             <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="t-quickcard">
               <span className="t-quickrule" />
               <div>
-                <p className="t-quicktitle">WhatsApp directo</p>
-                <p className="t-quicksub">La vía más rápida para una primera conversación</p>
+                <p className="t-quicktitle">WhatsApp</p>
+                <p className="t-quicksub">La vía más rápida para contarme tu caso</p>
                 <p className="t-quicklink">{TELEFONO_DISPLAY} →</p>
               </div>
             </a>
 
-            <a href="https://calendly.com/irvingsr-cognitiamx/llamada-de-consultoria-cognitia-30-min" target="_blank" rel="noreferrer" className="t-quickcard">
+            <a href={VISITA_URL} target="_blank" rel="noreferrer" className="t-quickcard">
               <span className="t-quickrule" />
               <div>
-                <p className="t-quicktitle">Agendar llamada</p>
-                <p className="t-quicksub">30 minutos con Irving para entender tu caso</p>
+                <p className="t-quicktitle">Visita gratis de 30 minutos</p>
+                <p className="t-quicksub">Voy a tu negocio en {ZONA_TEXTO}</p>
+                <p className="t-quicklink">Pedir mi visita →</p>
+              </div>
+            </a>
+
+            <a href={CALENDLY_URL} target="_blank" rel="noreferrer" className="t-quickcard">
+              <span className="t-quickrule" />
+              <div>
+                <p className="t-quicktitle">Llamada de 30 minutos</p>
+                <p className="t-quicksub">Sin costo, desde cualquier parte de México</p>
                 <p className="t-quicklink">Ver disponibilidad →</p>
               </div>
             </a>
@@ -75,66 +95,86 @@ export default function Contacto() {
             </a>
 
             <div className="t-infobox">
-              <p>Ubicación</p>
-              <p>Playa del Carmen, Quintana Roo · México</p>
-              <p>Atendemos la Riviera Maya de forma presencial, y el resto del país en remoto</p>
+              <p>Dónde atiendo</p>
+              <p>
+                Tengo mi base en {UBICACION}, y desde ahí{' '}
+                <Link to="/comalcalco" className="t-enlace">visito negocios de la Chontalpa y Villahermosa</Link>.
+              </p>
+              <p>
+                En Playa del Carmen, Quintana Roo, atiendo a distancia y hago visitas con cita
+                previa. En el resto de México, por videollamada.
+              </p>
             </div>
           </div>
 
           <div className="t-card">
             {sent ? (
-              <div className="t-thanks">
-                <div className="t-thanks-badge">✓</div>
-                <h2 className="t-h3">¡Mensaje recibido!</h2>
+              <div className="t-thanks" role="status">
+                <div className="t-thanks-badge" aria-hidden="true">✓</div>
+                <h2 className="t-h3">Mensaje recibido</h2>
                 <p className="t-cardtxt">
-                  Te contactaremos en menos de 24 horas. También puedes escribirnos por
-                  WhatsApp para una respuesta más rápida.
+                  Te escribo al WhatsApp que dejaste, a más tardar el siguiente día hábil. Si
+                  prefieres no esperar, mándamelo también por ahí.
                 </p>
-                <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="t-btn" style={{ marginTop: 8 }}>
-                  Ir a WhatsApp
-                </a>
+                <button
+                  type="button" className="t-btn" style={{ marginTop: 8 }}
+                  onClick={() => abrirWhatsapp(comoMensaje(form), 'Seguir por WhatsApp')}
+                >
+                  Seguir por WhatsApp
+                </button>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="t-form">
-                <h2 className="t-h3">Envíanos un mensaje</h2>
+                <h2 className="t-h3">Mándame un mensaje</h2>
                 <div className="t-form-row2">
                   <div className="t-field">
                     <label htmlFor="contacto-nombre">Nombre *</label>
-                    <input id="contacto-nombre" autoComplete="name" className="t-input" placeholder="Tu nombre" value={form.nombre} onChange={set('nombre')} required />
+                    <input id="contacto-nombre" autoComplete="name" className="t-input" placeholder="Tu nombre" value={form.nombre} onChange={set('nombre')} maxLength={100} required />
                   </div>
                   <div className="t-field">
-                    <label htmlFor="contacto-email">Email *</label>
-                    <input id="contacto-email" autoComplete="email" className="t-input" type="email" placeholder="correo@empresa.com" value={form.email} onChange={set('email')} required />
+                    <label htmlFor="contacto-whatsapp">WhatsApp *</label>
+                    <input id="contacto-whatsapp" autoComplete="tel" type="tel" className="t-input" placeholder="10 dígitos" value={form.whatsapp} onChange={set('whatsapp')} maxLength={25} required />
                   </div>
                 </div>
                 <div className="t-form-row2">
                   <div className="t-field">
-                    <label htmlFor="contacto-telefono">Teléfono</label>
-                    <input id="contacto-telefono" autoComplete="tel" className="t-input" placeholder="+52 984 000 0000" value={form.telefono} onChange={set('telefono')} />
+                    <label htmlFor="contacto-negocio">Negocio y ciudad</label>
+                    <input id="contacto-negocio" className="t-input" placeholder="Refaccionaria, Comalcalco" value={form.negocio} onChange={set('negocio')} maxLength={200} />
                   </div>
                   <div className="t-field">
-                    <label htmlFor="contacto-negocio">Nombre del negocio</label>
-                    <input id="contacto-negocio" autoComplete="organization" className="t-input" placeholder="Mi Empresa S.A." value={form.negocio} onChange={set('negocio')} />
+                    <label htmlFor="contacto-email">Correo (opcional)</label>
+                    <input id="contacto-email" autoComplete="email" className="t-input" type="email" placeholder="correo@tunegocio.com" value={form.email} onChange={set('email')} maxLength={254} />
                   </div>
                 </div>
                 <div className="t-field">
-                  <label htmlFor="contacto-mensaje">¿En qué podemos ayudarte?</label>
+                  <label htmlFor="contacto-mensaje">¿Qué se te está atorando?</label>
                   <textarea
                     id="contacto-mensaje"
                     className="t-input"
-                    placeholder="Cuéntanos brevemente qué procesos quieres automatizar o qué problema tienes..."
+                    placeholder="Por ejemplo: mandamos cotizaciones y nadie les da seguimiento."
                     value={form.mensaje} onChange={set('mensaje')}
-                    rows={4}
+                    rows={4} maxLength={1000}
                   />
                 </div>
-                {/* Honeypot anti-bot — oculto para humanos */}
-                <input name="website" style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
-                {error && <p className="t-error">{error}</p>}
+                {/* Trampa para robots: una persona no ve este campo y lo deja vacío */}
+                <input name="website" value={form.website} onChange={set('website')} style={{ display: 'none' }} tabIndex={-1} autoComplete="off" aria-hidden="true" />
+                {error && (
+                  <div role="alert" className="t-infobox">
+                    <p className="t-error">{error}</p>
+                    <p>También puedes mandarme lo mismo por WhatsApp, ya escrito.</p>
+                    <button
+                      type="button" className="t-btn-ghost" style={{ marginTop: 8 }}
+                      onClick={() => abrirWhatsapp(comoMensaje(form), 'Mandarlo por WhatsApp')}
+                    >
+                      Mandarlo por WhatsApp
+                    </button>
+                  </div>
+                )}
                 <button type="submit" className="t-btn" disabled={loading}>
                   {loading ? 'Enviando…' : 'Enviar mensaje →'}
                 </button>
                 <p className="t-form-legal">
-                  Al enviar aceptas que usemos tus datos para responderte, según nuestro{' '}
+                  Al enviar aceptas que use tus datos para responderte, según el{' '}
                   <Link to="/privacidad">Aviso de Privacidad</Link>.
                 </p>
               </form>

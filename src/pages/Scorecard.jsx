@@ -1,99 +1,118 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { CALENDLY_URL } from '../data/contacto'
+import { abrirWhatsapp } from '../lib/abrirWhatsapp'
+import { medir } from '../lib/medicion'
 
-const SECTORS = [
-  { value: 'Servicios Profesionales', label: 'Servicios Profesionales / Consultoría' },
-  { value: 'E-commerce', label: 'E-commerce / Tienda Online' },
-  { value: 'Educación', label: 'Educación / Cursos' },
-  { value: 'Salud y Bienestar', label: 'Salud y Bienestar' },
-  { value: 'Tecnología', label: 'Tecnología / Software' },
-  { value: 'Bienes Raíces', label: 'Bienes Raíces' },
-  { value: 'Turismo', label: 'Turismo y Hospitalidad' },
-  { value: 'Construcción', label: 'Construcción' },
-  { value: 'Legal y Contable', label: 'Legal y Contable' },
-  { value: 'Otro', label: 'Otro sector' },
+const GIROS = [
+  'Refaccionaria o distribuidora',
+  'Comercio o tienda',
+  'Clínica o consultorio',
+  'Empresa de servicios o taller',
+  'Restaurante o cafetería',
+  'Construcción o inmobiliaria',
+  'Hotel o turismo',
+  'Escuela o cursos',
+  'Despacho contable o legal',
+  'Otro giro',
 ]
 
-const BOTTLENECKS = [
-  { id: 'whatsapp',     text: 'Respondemos mensajes de WhatsApp y redes de forma manual todo el día', cat: 'Marketing/Conversacional' },
-  { id: 'no_icp',       text: 'No tenemos claridad de nuestro cliente ideal o propuesta de valor', cat: 'Marketing Estratégico' },
-  { id: 'no_content',   text: 'Publicamos contenido sin estrategia ni consistencia', cat: 'Marketing Digital' },
-  { id: 'no_processes', text: 'Las ventas e interacciones se cierran con total improvisación', cat: 'Procesos Comerciales' },
-  { id: 'no_followup',  text: 'Perdemos ventas porque olvidamos dar seguimiento a los prospectos', cat: 'Sistemas Comerciales' },
-  { id: 'team',         text: 'Nuestro equipo trabaja de forma 100% manual y tradicional', cat: 'Educación y Cultura' },
-  { id: 'saturated',    text: 'El dueño del negocio está saturado operativamente y sin tiempo', cat: 'Consultoría de Procesos' },
-  { id: 'no_tools',     text: 'No sabemos qué herramientas usar ni por dónde empezar', cat: 'Educación y Estrategia' },
+/**
+ * Los problemas se agrupan en las tres áreas del IFC (las mismas de Inicio). `primero` es lo
+ * que conviene hacer antes de pensar en una herramienta: por eso aquí no se recomienda ninguna.
+ */
+const PROBLEMAS = [
+  {
+    area: 'Atención',
+    texto: 'Contestamos los mensajes a mano y algunos se quedan sin respuesta',
+    primero: 'Durante una semana, anota a qué hora llega cada mensaje y a qué hora se contesta. Así se ve si hace falta un horario, una persona o una respuesta automática.',
+  },
+  {
+    area: 'Atención',
+    texto: 'El cliente repite lo mismo a cada persona que lo atiende',
+    primero: 'Junta en un solo lugar su nombre, lo que pidió y en qué quedó. Puede ser una hoja: lo importante es que todos vean la misma.',
+  },
+  {
+    area: 'Atención',
+    texto: 'Todo pasa por el dueño y no le alcanza el tiempo',
+    primero: 'Haz una lista de lo que solo tú puedes decidir. Lo demás se escribe en pasos y se le asigna a alguien.',
+  },
+  {
+    area: 'Seguimiento',
+    texto: 'Mandamos cotizaciones y nadie pregunta qué pasó',
+    primero: 'Fija un día, una hora y un responsable para retomar las cotizaciones abiertas.',
+  },
+  {
+    area: 'Seguimiento',
+    texto: 'Se nos pasan citas, visitas o entregas',
+    primero: 'Confirma cada cita un día antes con un mensaje ya escrito, y anota quién lo mandó.',
+  },
+  {
+    area: 'Seguimiento',
+    texto: 'Los pendientes están en libretas, en chats o en la memoria de alguien',
+    primero: 'Pasa todo a una sola lista con tres datos: qué falta, quién lo hace y a qué hora.',
+  },
+  {
+    area: 'Conversión',
+    texto: 'Nos preguntan el precio y ya no vuelven a escribir',
+    primero: 'Contesta el precio junto con el siguiente paso: qué incluye, cuándo se entrega y cómo se aparta.',
+  },
+  {
+    area: 'Conversión',
+    texto: 'No sabemos cuántos preguntaron ni cuántos compraron',
+    primero: 'Cuenta dos números cada semana: cuántos preguntaron y cuántos compraron. Sin ellos no se sabe qué mejorar.',
+  },
 ]
 
-function getRoadmap(selected, businessName, industry) {
-  const score = Math.max(16, 100 - selected.length * 12)
-  const maturity = score > 75
-    ? 'Intermedio-Alto'
-    : score > 45
-    ? 'Intermedio-Inicial'
-    : 'Nivel de Improvisación Operativa'
-  const description = score > 75
-    ? 'Tu negocio tiene bases sólidas, pero sus sistemas no están conectados entre sí. Estás listo para automatizar de punta a punta.'
-    : score > 45
-    ? 'Tienes procesos funcionando, pero gran parte de la operación depende del esfuerzo manual. Hay alto riesgo de pérdida de ventas.'
-    : 'Gran carga operativa manual. Tu negocio depende de respuestas inmediatas del dueño o equipo, perdiendo escalabilidad y ventas.'
+const AREAS = ['Atención', 'Seguimiento', 'Conversión']
+const EMPEZAR = { Atención: 'la atención', Seguimiento: 'el seguimiento', Conversión: 'el cierre de la venta' }
 
-  const phase1 = [], phase2 = [], tools = []
-
-  if (selected.includes('whatsapp') || selected.includes('no_followup')) {
-    phase1.push('Configurar un sistema de Marketing Conversacional (chatbot híbrido en WhatsApp).')
-    phase2.push('Integrar WhatsApp con un CRM y automatizar el flujo de seguimiento post-venta.')
-    tools.push('ManyChat', 'Make.com', 'Kommo CRM')
-  }
-  if (selected.includes('no_icp') || selected.includes('no_content')) {
-    phase1.push('Estructurar el Avatar de Cliente Ideal (Buyer Persona) con prompts de ingeniería avanzados.')
-    phase2.push('Crear un sistema de contenido generativo recurrente para programar posts mensuales.')
-    tools.push('Claude.ai', 'ChatGPT Plus', 'Buffer / Metricool')
-  }
-  if (selected.includes('no_processes') || selected.includes('saturated') || selected.includes('no_tools')) {
-    phase1.push('Auditar y documentar el proceso más repetitivo de la empresa para delegarlo a un agente digital.')
-    phase2.push('Implementar automatización de tareas administrativas: correo, reportes, facturación.')
-    tools.push('Make.com', 'Zapier', 'Agentes Cognitia')
-  }
-  if (selected.includes('team') || selected.includes('no_tools')) {
-    phase1.push('Taller práctico para nivelar al equipo con las herramientas que ya usa el negocio.')
-    phase2.push('Crear una guía interna de uso de herramientas y criterios para el equipo.')
-    tools.push('Talleres Cognitia', 'ChatGPT Teams')
-  }
-  if (phase1.length === 0) {
-    phase1.push('Taller de Diagnóstico Inicial con Cognitia.')
-    phase2.push('Definición de los primeros procesos a automatizar.')
-    tools.push('ChatGPT', 'Make.com')
-  }
-
-  return { score, maturity, description, phase1, phase2, tools: [...new Set(tools)] }
+/** El área con más problemas marcados; si hay empate, la que el cliente vive primero. */
+function areaPrincipal(marcados) {
+  const cuenta = a => marcados.filter(p => p.area === a).length
+  return AREAS.reduce((mayor, a) => (cuenta(a) > cuenta(mayor) ? a : mayor))
 }
 
+const lectura = n =>
+  n <= 2 ? 'Son pocos puntos y se pueden corregir uno por uno, empezando por el que más se repite.'
+  : n <= 5 ? 'Varios pasos dependen de que alguien se acuerde. Conviene ordenarlos antes de comprar un sistema.'
+  : 'Casi todo depende de la memoria y del tiempo de unas cuantas personas. Conviene elegir un solo punto para empezar.'
+
 export default function Scorecard() {
-  const [step, setStep] = useState(1)
   const [nombre, setNombre] = useState('')
-  const [sector, setSector] = useState('')
-  const [selected, setSelected] = useState([])
-  const [progress, setProgress] = useState(0)
+  const [giro, setGiro] = useState('')
+  const [marcados, setMarcados] = useState([])
+  const [error, setError] = useState('')
+  const [listo, setListo] = useState(false)
+  const resultado = useRef(null)
 
-  const toggle = id => setSelected(p => p.includes(id) ? p.filter(x => x !== id) : [...p, id])
+  // El formulario es largo: al terminar, la vista y el lector de pantalla van al resultado.
+  useEffect(() => { if (listo) resultado.current?.focus() }, [listo])
 
-  const startAnalysis = e => {
-    e.preventDefault()
-    if (selected.length === 0) { alert('Selecciona al menos un cuello de botella.'); return }
-    setStep(2)
-    setProgress(0)
-    let p = 0
-    const iv = setInterval(() => {
-      p += 5
-      setProgress(p)
-      if (p >= 100) { clearInterval(iv); setStep(3) }
-    }, 120)
+  const alternar = p => {
+    setError('')
+    setMarcados(m => (m.includes(p) ? m.filter(x => x !== p) : [...m, p]))
   }
 
-  const reset = () => { setStep(1); setSelected([]); setProgress(0); setNombre(''); setSector('') }
+  const terminar = e => {
+    e.preventDefault()
+    if (marcados.length === 0) { setError('Marca al menos un problema para ver tu resultado.'); return }
+    setListo(true)
+    medir('evaluacion_terminada', { problemas: marcados.length, area: areaPrincipal(marcados) })
+  }
 
-  const roadmap = getRoadmap(selected, nombre, sector)
+  const reiniciar = () => { setListo(false); setMarcados([]); setNombre(''); setGiro('') }
+
+  const area = areaPrincipal(marcados)
+  const primeros = [...marcados.filter(p => p.area === area), ...marcados.filter(p => p.area !== area)].slice(0, 3)
+  const mensaje = [
+    'Hola, Irving. Hice la evaluación de tu sitio.',
+    `Negocio: ${nombre}`,
+    `Giro: ${giro}`,
+    'Lo que marqué:',
+    ...marcados.map(p => `- ${p.texto}`),
+    'Quiero revisarlo contigo.',
+  ].join('\n')
 
   return (
     <>
@@ -102,11 +121,10 @@ export default function Scorecard() {
           <p className="t-eyebrow" style={{ justifyContent: 'center' }}>Gratis · 2 minutos</p>
           <h1>Evaluación de tus procesos</h1>
           <p className="t-lead" style={{ margin: '0 auto' }}>
-            Responde unas preguntas y obtén una primera lectura de en qué punto está tu
-            negocio y qué procesos podrían automatizarse.
+            Marca lo que pasa en tu negocio y te digo por dónde empezar.
           </p>
           <p className="t-micro" style={{ margin: '20px auto 0', maxWidth: 620, borderTop: '1px solid var(--borde)', paddingTop: 16 }}>
-            Es una evaluación inicial y automática. <strong>No sustituye al{' '}
+            Es una primera lectura automática. <strong>No sustituye al{' '}
             <Link to="/diagnostico" style={{ color: 'var(--verde-osc)' }}>Diagnóstico Estratégico Cognitia</Link></strong>,
             que analiza tu operación a fondo y entrega un dashboard con prioridades y un plan
             de acción.
@@ -117,156 +135,87 @@ export default function Scorecard() {
       <section className="t-sec t-sec-first">
         <div className="t-wrap" style={{ maxWidth: 900 }}>
 
-          {/* ── STEP 1: FORMULARIO ── */}
-          {step === 1 && (
-            <form onSubmit={startAnalysis} className="t-card">
-              <h2 className="t-h3">Paso 1: Cuéntanos de tu negocio</h2>
+          {!listo && (
+            <form onSubmit={terminar} className="t-card">
+              <h2 className="t-h3">1. Tu negocio</h2>
               <div className="t-form-row2" style={{ marginTop: 18 }}>
                 <div className="t-field">
-                  <label htmlFor="scorecard-nombre">Nombre del Negocio / Empresa</label>
-                  <input id="scorecard-nombre" autoComplete="organization" className="t-input" placeholder="Ej. Restaurante El Sabor" value={nombre} onChange={e => setNombre(e.target.value)} required />
+                  <label htmlFor="scorecard-nombre">Nombre del negocio</label>
+                  <input id="scorecard-nombre" autoComplete="organization" className="t-input" placeholder="Como lo conocen tus clientes" value={nombre} onChange={e => setNombre(e.target.value)} maxLength={80} required />
                 </div>
                 <div className="t-field">
-                  <label htmlFor="scorecard-sector">Sector o Industria</label>
-                  <select id="scorecard-sector" className="t-select" value={sector} onChange={e => setSector(e.target.value)} required>
-                    <option value="">Selecciona una opción</option>
-                    {SECTORS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
+                  <label htmlFor="scorecard-giro">Giro</label>
+                  <select id="scorecard-giro" className="t-select" value={giro} onChange={e => setGiro(e.target.value)} required>
+                    <option value="">Elige el más parecido</option>
+                    {GIROS.map(g => <option key={g} value={g}>{g}</option>)}
                   </select>
                 </div>
               </div>
 
-              <h2 className="t-h3" style={{ marginTop: 32 }}>Paso 2: ¿Con qué problemas lidias a diario?</h2>
-              <p className="t-sub" style={{ margin: '6px 0 16px', fontSize: 14.5 }}>Selecciona todos los que apliquen:</p>
+              <h2 className="t-h3" style={{ marginTop: 32 }}>2. ¿Qué pasa en tu negocio?</h2>
+              <p className="t-sub" style={{ margin: '6px 0 16px', fontSize: 14.5 }}>Marca todo lo que aplique.</p>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                {BOTTLENECKS.map(b => (
-                  <button
-                    key={b.id}
-                    type="button"
-                    onClick={() => toggle(b.id)}
-                    className={`t-option${selected.includes(b.id) ? ' t-option-selected' : ''}`}
-                  >
-                    <span style={{ display: 'block', fontWeight: 500 }}>{b.text}</span>
-                    <span style={{ display: 'block', fontSize: 11, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '.05em', color: 'var(--tinta-2)', marginTop: 4 }}>
-                      {b.cat}
-                    </span>
-                  </button>
-                ))}
-              </div>
+              {PROBLEMAS.map(p => (
+                <button
+                  key={p.texto}
+                  type="button"
+                  aria-pressed={marcados.includes(p)}
+                  onClick={() => alternar(p)}
+                  className={`t-option${marcados.includes(p) ? ' t-option-selected' : ''}`}
+                >
+                  {p.texto}
+                </button>
+              ))}
 
-              <div style={{ textAlign: 'center', marginTop: 32 }}>
+              <div style={{ textAlign: 'center', marginTop: 22 }}>
+                {error && <p className="t-error" role="alert" style={{ marginBottom: 14 }}>{error}</p>}
                 <button type="submit" className="t-btn" style={{ padding: '16px 40px', fontSize: 16 }}>
-                  Analizar mi negocio →
+                  Ver mi resultado →
                 </button>
               </div>
             </form>
           )}
 
-          {/* ── STEP 2: CARGANDO ── */}
-          {step === 2 && (
-            <div className="t-card t-card-center" style={{ padding: '60px 40px', gap: 20 }}>
-              <div style={{ position: 'relative', width: 100, height: 100 }}>
-                <div style={{
-                  width: '100%', height: '100%', border: '4px solid var(--salvia)',
-                  borderTop: '4px solid var(--verde)', borderRadius: '50%',
-                  animation: 'spin 1.2s linear infinite',
-                }} />
-                <span style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%,-50%)', fontSize: 20, fontWeight: 800 }}>
-                  {progress}%
-                </span>
-              </div>
-              <h2 className="t-h3">Analizando la estructura de tu negocio...</h2>
-              <p className="t-cardtxt" style={{ maxWidth: 500 }}>
-                Procesando tus cuellos de botella e identificando qué conviene automatizar primero...
-              </p>
-              <div className="t-infobox" style={{ maxWidth: 560, textAlign: 'left', width: '100%' }}>
-                {progress > 10 && <p>› Mapeando procesos para: {nombre || 'Empresa'}</p>}
-                {progress > 30 && <p>› Identificando cuellos de botella: {sector || 'General'}</p>}
-                {progress > 50 && <p>› Detectados {selected.length} cuellos de botella operativos.</p>}
-                {progress > 70 && <p>› Diseñando Roadmap de 2 Fases...</p>}
-                {progress > 90 && <p>› Generando sugerencias de herramientas y ROI... ✓</p>}
-              </div>
-            </div>
-          )}
-
-          {/* ── STEP 3: RESULTADOS ── */}
-          {step === 3 && (
-            <div className="t-grid2" style={{ gridTemplateColumns: '1fr 1.5fr', alignItems: 'start' }}>
+          {listo && (
+            <div className="t-resultado">
               <div className="t-card t-card-center">
-                <span className="t-blog-cat">Resultado del Diagnóstico</span>
-                <h2 className="t-h3" style={{ marginTop: 16 }}>{nombre || 'Tu Empresa'}</h2>
-                <span className="t-cardtxt" style={{ marginBottom: 24 }}>{sector}</span>
-
-                <div style={{ width: 140, height: 140, margin: '8px 0 24px' }}>
-                  <div style={{
-                    width: '100%', height: '100%', borderRadius: '50%',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 8,
-                    background: `conic-gradient(var(--verde) ${roadmap.score}%, var(--salvia) ${roadmap.score}%)`,
-                  }}>
-                    <div style={{
-                      background: 'var(--blanco)', width: '100%', height: '100%', borderRadius: '50%',
-                      display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
-                    }}>
-                      <span style={{ fontSize: 32, fontWeight: 800, lineHeight: 1 }}>{roadmap.score}%</span>
-                      <span style={{ fontSize: 10, fontWeight: 600, textTransform: 'uppercase', color: 'var(--tinta-2)' }}>Eficiencia</span>
-                    </div>
-                  </div>
-                </div>
-
-                <p className="t-eyebrow" style={{ marginBottom: 2 }}>Nivel de Madurez Operativa</p>
-                <p style={{ fontSize: 18, fontWeight: 700, color: 'var(--verde-osc)', marginBottom: 12 }}>
-                  {roadmap.maturity}
+                <span className="t-blog-cat" style={{ alignSelf: 'center' }}>Tu resultado</span>
+                <h2 className="t-h3" ref={resultado} tabIndex={-1} style={{ outline: 'none', scrollMarginTop: 110 }}>{nombre}</h2>
+                <p className="t-cardtxt" style={{ flex: 'none' }}>{giro}</p>
+                <p style={{ fontSize: 40, fontWeight: 700, lineHeight: 1.1, color: 'var(--verde-osc)', marginTop: 22 }}>
+                  {marcados.length} de {PROBLEMAS.length}
                 </p>
-                <p className="t-cardtxt" style={{ marginBottom: 24 }}>{roadmap.description}</p>
-                <button onClick={reset} className="t-btn-ghost" style={{ width: '100%' }}>
-                  ↺ Realizar nuevo test
+                <p className="t-cardtxt" style={{ flex: 'none' }}>
+                  {marcados.length === 1 ? 'problema marcado' : 'problemas marcados'}
+                </p>
+                <p className="t-cardtxt" style={{ margin: '18px 0 24px' }}>
+                  {lectura(marcados.length)}
+                </p>
+                <button type="button" onClick={reiniciar} className="t-btn-ghost" style={{ width: '100%' }}>
+                  Volver a empezar
                 </button>
               </div>
 
               <div className="t-card">
-                <h2 className="t-h3">Roadmap sugerido</h2>
-                <p className="t-cardtxt" style={{ marginBottom: 24, flex: 'none' }}>
-                  Acciones diseñadas por Cognitia para resolver tus cuellos de botella específicos:
+                <h2 className="t-h3">Empezaría por {EMPEZAR[area]}</h2>
+                <p className="t-cardtxt" style={{ flex: 'none', marginBottom: 18 }}>
+                  Puedes hacerlo esta semana, sin comprar nada:
                 </p>
+                <ol className="t-checklist t-numeros">
+                  {primeros.map(p => <li key={p.texto}>{p.primero}</li>)}
+                </ol>
 
-                <div className="t-area">
-                  <span className="t-blog-cat">Fase 1: Quick Wins (0 – 30 días)</span>
-                  <ul className="t-checklist" style={{ marginTop: 14 }}>
-                    {roadmap.phase1.map(item => <li key={item}>{item}</li>)}
-                  </ul>
-                </div>
-
-                <div className="t-area" style={{ marginTop: 20 }}>
-                  <span className="t-blog-cat">Fase 2: Automatización Core (30 – 90 días)</span>
-                  <ul className="t-checklist" style={{ marginTop: 14 }}>
-                    {roadmap.phase2.map(item => <li key={item}>{item}</li>)}
-                  </ul>
-                </div>
-
-                <div style={{ marginTop: 28, paddingTop: 20, borderTop: '1px solid var(--borde)' }}>
-                  <span className="t-eyebrow" style={{ display: 'block' }}>Herramientas Recomendadas</span>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 6 }}>
-                    {roadmap.tools.map(t => (
-                      <span key={t} style={{
-                        fontSize: 13, fontWeight: 600, background: 'var(--salvia)',
-                        color: 'var(--tinta)', padding: '6px 14px', borderRadius: 100,
-                      }}>{t}</span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="t-infobox" style={{ marginTop: 28 }}>
-                  <p>¿Quieres implementar este Roadmap?</p>
-                  <p style={{ marginBottom: 16 }}>
-                    En Cognitia no solo te damos el plan — te acompañamos en el diseño, desarrollo
-                    e integración para garantizar resultados reales.
+                <div className="t-infobox" style={{ marginTop: 26 }}>
+                  <p>¿Lo revisamos juntos?</p>
+                  <p>Este es el mensaje que se abre en tu WhatsApp. Nada se envía hasta que tú lo mandes.</p>
+                  <p className="t-mensaje">{mensaje}</p>
+                  <button type="button" className="t-btn" style={{ width: '100%' }} onClick={() => abrirWhatsapp(mensaje, 'Enviar mi resultado')}>
+                    Enviar mi resultado por WhatsApp
+                  </button>
+                  <p style={{ margin: '14px 0 0', textAlign: 'center' }}>
+                    ¿Prefieres hablarlo?{' '}
+                    <a href={CALENDLY_URL} target="_blank" rel="noreferrer" className="t-enlace">Agenda una llamada de 30 minutos</a>
                   </p>
-                  <a
-                    href="https://calendly.com/irvingsr-cognitiamx/llamada-de-consultoria-cognitia-30-min"
-                    target="_blank" rel="noreferrer" className="t-btn" style={{ width: '100%' }}
-                  >
-                    Agendar Sesión de Diagnóstico Gratis →
-                  </a>
                 </div>
               </div>
             </div>

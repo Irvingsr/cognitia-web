@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+
 export default function PostQueEsUnAgenteDeIA() {
   return (
     <article>
@@ -24,7 +26,7 @@ export default function PostQueEsUnAgenteDeIA() {
         en segundos.
       </p>
 
-      <h2>Ejemplos reales en negocios como el tuyo</h2>
+      <h2>Ejemplos en negocios como el tuyo</h2>
       <ul>
         <li><strong>Restaurante:</strong> el agente recibe pedidos por WhatsApp, los registra en tu sistema y confirma el tiempo de entrega.</li>
         <li><strong>Clínica:</strong> agenda citas, recuerda a los pacientes con 24 horas de anticipación y maneja cancelaciones.</li>
@@ -34,13 +36,13 @@ export default function PostQueEsUnAgenteDeIA() {
 
       <h2>¿Cuánto tiempo puede ahorrarte?</h2>
       <p>
-        Según datos de McKinsey (2024), las empresas que automatizan tareas repetitivas recuperan
-        en promedio el <strong>75% del tiempo</strong> que antes invertían en esas actividades.
-        Para un equipo de 3 personas que dedica 15 horas semanales a tareas manuales, eso son
-        más de 45 horas de vuelta a la semana.
+        Depende de cuántas tareas se repiten en tu negocio, así que conviene hacer la cuenta con tus
+        números. Durante una semana anota cuántas horas se van en contestar lo mismo, copiar datos
+        o armar reportes. Después pon esos datos en la{' '}
+        <Link to="/calculadora">calculadora</Link> y mira cuánto vale ese tiempo en un año.
       </p>
       <p>
-        No horas para trabajar más — horas para trabajar en lo que realmente importa.
+        No son horas para trabajar más. Son horas para trabajar en lo que realmente importa.
       </p>
 
       <h2>¿Necesitas saber de tecnología para usarlo?</h2>
@@ -57,11 +59,11 @@ export default function PostQueEsUnAgenteDeIA() {
       <h2>¿Por dónde empezar?</h2>
       <p>
         El primer paso es entender qué procesos de tu negocio consumen más tiempo y se repiten
-        más. Eso es exactamente lo que hacemos en nuestro diagnóstico gratuito de 30 minutos.
+        más. Por ahí empezamos en la primera conversación, que dura 30 minutos y no tiene costo.
       </p>
       <p>
-        Sin compromiso. Sin propuesta de venta inmediata. Solo una conversación para entender
-        dónde está la mayor oportunidad en tu negocio específico.
+        Revisamos un caso reciente de tu negocio y te digo qué arreglaría primero, aunque la
+        respuesta sea que todavía no necesitas un agente.
       </p>
     </article>
   )

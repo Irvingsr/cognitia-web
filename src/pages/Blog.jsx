@@ -19,9 +19,9 @@ export default function Blog() {
         <div className="t-wrap">
           {posts.length === 0 ? (
             <div className="t-blog-empty">
-              <p className="t-cardtxt">Pronto habrá contenido aquí. Mientras tanto, agenda tu diagnóstico gratuito.</p>
-              <Link to="/diagnostico" className="t-btn" style={{ marginTop: 20 }}>
-                Hacer el diagnóstico →
+              <p className="t-cardtxt">Pronto habrá contenido aquí. Mientras tanto, haz la evaluación gratuita.</p>
+              <Link to="/scorecard" className="t-btn" style={{ marginTop: 20 }}>
+                Hacer la evaluación →
               </Link>
             </div>
           ) : (
@@ -35,8 +35,10 @@ export default function Blog() {
       <section className="t-cta">
         <div className="t-wrap t-cta-in">
           <h2>¿Listo para aplicarlo en tu negocio?</h2>
-          <p>Leer es el primer paso. El segundo es una conversación de 30 minutos.</p>
-          <Link to="/diagnostico" className="t-btn t-btn-claro">Hacer el diagnóstico gratuito →</Link>
+          <p>Marca lo que pasa en tu negocio y mira por dónde empezar. Son dos minutos.</p>
+          <div className="t-actions">
+            <Link to="/scorecard" className="t-btn t-btn-claro">Hacer la evaluación gratuita →</Link>
+          </div>
         </div>
       </section>
     </>

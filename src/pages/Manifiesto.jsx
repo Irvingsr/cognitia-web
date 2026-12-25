@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import Acordeon from '../components/Acordeon'
+import { WHATSAPP_URL, UBICACION } from '../data/contacto'
 
 const PILLARS = [
   {
@@ -18,21 +19,15 @@ const PILLARS = [
   },
 ]
 
-function AccordionItem({ item }) {
-  const [open, setOpen] = useState(false)
-  return (
-    <div className={`t-acc-item${open ? ' t-acc-open' : ''}`}>
-      <div className="t-acc-head" onClick={() => setOpen(o => !o)}>
-        <div style={{ flex: 1 }}>
-          <h2 className="t-h3">{item.title}</h2>
-          {open && <p className="t-acc-sub">{item.sub}</p>}
-        </div>
-        <span className="t-acc-chevron">⌄</span>
-      </div>
-      {open && <div className="t-acc-body">{item.body}</div>}
-    </div>
-  )
-}
+const pilares = PILLARS.map(p => ({
+  titulo: p.title,
+  cuerpo: (
+    <>
+      <p className="t-acc-sub">{p.sub}</p>
+      <p>{p.body}</p>
+    </>
+  ),
+}))
 
 export default function Manifiesto() {
   return (
@@ -60,9 +55,7 @@ export default function Manifiesto() {
 
           <div>
             <p className="t-eyebrow t-eyebrow-verde">Nuestros pilares operativos</p>
-            <div className="t-accordion">
-              {PILLARS.map(p => <AccordionItem key={p.title} item={p} />)}
-            </div>
+            <Acordeon items={pilares} id="pilar" Titulo="h2" />
           </div>
         </div>
       </section>
@@ -79,11 +72,23 @@ export default function Manifiesto() {
               <p style={{ fontSize: 17, fontWeight: 600 }}>Irving de los Santos</p>
               <p className="t-eyebrow t-eyebrow-verde" style={{ marginBottom: 8 }}>Fundador · Cognitia</p>
               <p className="t-cardtxt">
-                Consultor en automatización de procesos para negocios reales. Desde Playa
-                del Carmen, acompañando dueños de negocio con un modelo práctico, humano
-                y medible.
+                Consultor en automatización de procesos para negocios reales. Desde{' '}
+                {UBICACION}, acompaño a dueños de negocio con un modelo práctico, humano y
+                medible.
               </p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="t-cta">
+        <div className="t-wrap t-cta-in">
+          <h2>¿Trabajamos así en tu negocio?</h2>
+          <p>Cuéntame qué se te está atorando. Si puedo ayudarte, te digo cómo.</p>
+          <div className="t-actions">
+            <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="t-btn t-btn-claro">
+              Escríbeme por WhatsApp
+            </a>
           </div>
         </div>
       </section>

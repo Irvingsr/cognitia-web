@@ -21,7 +21,7 @@ export default function PostAutomatizarWhatsapp() {
 
       <h2>2. "¿Cuánto cuesta [producto/servicio]?"</h2>
       <p>
-        El 90% de estas preguntas tienen una respuesta estándar. Un agente puede responder con
+        Casi siempre tiene una respuesta estándar. Un agente puede responder con
         la información correcta, agregar fotos o catálogos si los tienes, y guiar al cliente
         hacia el siguiente paso — ya sea una cotización personalizada o una compra directa.
       </p>
@@ -49,10 +49,9 @@ export default function PostAutomatizarWhatsapp() {
 
       <h2>¿Cuánto tiempo libera esto en la práctica?</h2>
       <p>
-        Un negocio pequeño con 50 mensajes diarios de este tipo invierte entre 1.5 y 2.5
-        horas al día en responderlos. Con un agente, ese tiempo baja a cero. En un mes,
-        son entre 30 y 50 horas que tu equipo recupera para atención de calidad, ventas
-        o simplemente descansar.
+        Haz la cuenta con tu negocio. Si llegan 50 mensajes de este tipo al día y contestar
+        cada uno toma dos minutos, son más de una hora y media diaria. Ese es el tiempo que
+        tu equipo puede recuperar para atender mejor, vender o simplemente descansar.
       </p>
 
       <h2>¿Cómo se implementa?</h2>
@@ -63,9 +62,9 @@ export default function PostAutomatizarWhatsapp() {
         lo requiere.
       </p>
       <p>
-        En Cognitia construimos el agente, lo integramos con tu operación actual y lo
-        dejamos funcionando en menos de dos semanas. Sin que tú tengas que aprender
-        tecnología nueva.
+        En Cognitia construimos el agente y lo integramos con tu operación actual, sin que
+        tú tengas que aprender tecnología nueva. El plazo depende de cuántas conversaciones
+        haya que cubrir: te lo decimos por escrito antes de empezar.
       </p>
     </article>
   )

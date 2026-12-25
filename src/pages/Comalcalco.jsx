@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { whatsappCon, REDES } from '../data/contacto'
+import Acordeon from '../components/Acordeon'
+import { whatsappCon, VISITA_URL, ZONA_VISITA, REDES } from '../data/contacto'
 import { SITE_URL, absoluteUrl, seoFor } from '../data/seo'
 
 /**
@@ -12,11 +13,14 @@ import { SITE_URL, absoluteUrl, seoFor } from '../data/seo'
  * propio es la tablilla de pendientes del hero y el dibujo del cacao; sus estilos
  * están en `src/styles/taller.css`, bajo "página de zona".
  *
+ * Todo lleva a una sola acción: pedir la visita gratis de 30 minutos (`VISITA_URL`). Los
+ * demás enlaces de WhatsApp son para quien todavía tiene una duda.
+ *
  * Mientras esté en prueba no se indexa ni entra al sitemap: lo controla
  * `noindex: true` en `src/data/seo.js`.
  */
 
-/** Cada botón abre WhatsApp con un mensaje que ya dice de qué venía leyendo. */
+/** Enlaces secundarios: abren WhatsApp con un mensaje que ya dice de qué venía leyendo. */
 const wa = motivo =>
   whatsappCon(`Hola, Irving. Vi la página de Cognitia para Comalcalco y ${motivo}`)
 
@@ -48,10 +52,61 @@ const GIROS = [
   },
 ]
 
+const VISITA = [
+  {
+    titulo: 'Qué revisamos',
+    desc: 'Un caso reciente: cómo llegó el cliente, quién le contestó, cuánto esperó y en qué punto se detuvo.',
+  },
+  {
+    titulo: 'Qué te llevas',
+    desc: 'Qué arreglaría primero y por qué. Te lo digo ahí mismo, aunque no contrates nada.',
+  },
+  {
+    titulo: 'Qué no incluye',
+    desc: 'Instalar un sistema ni entregarte un reporte por escrito. Eso se acuerda aparte y conoces el precio antes de empezar.',
+  },
+]
+
+const DESPUES = [
+  {
+    titulo: 'Mandas el mensaje',
+    desc: 'Ya va escrito. Solo agregas tu nombre, tu negocio y tu municipio.',
+  },
+  {
+    titulo: 'Confirmo el día',
+    desc: 'El asistente de Cognitia te contesta y pregunta lo que falte. El día y la hora los confirmo yo, en el mismo chat.',
+  },
+  {
+    titulo: 'Voy a tu negocio',
+    desc: 'Platicamos 30 minutos, contigo o con quien atiende a los clientes.',
+  },
+  {
+    titulo: 'Tú decides',
+    desc: 'Si quieres que te ayude a arreglarlo, te mando una propuesta con el precio. Si no, ahí termina.',
+  },
+]
+
+/** Camino desde Comalcalco, en coche (Google Maps, 24-dic-2026). Se redondea a decenas. */
+const CAMINO = [
+  ['Comalcalco', 'aquí estoy'],
+  ['Cunduacán', '30 min'],
+  ['Paraíso', '30 min'],
+  ['Villahermosa', '50 min'],
+  ['Cárdenas', '50 min'],
+  ['Huimanguillo', '1 h 20 min'],
+]
+
+/**
+ * Un negocio de la zona con el que ya se trabajó. Solo se publica con permiso por escrito del
+ * dueño; mientras sea `null`, la sección no aparece.
+ * Forma: { negocio, municipio, foto, alt, antes, cambio, ahora }
+ */
+const CASO = null
+
 const PASOS = [
   {
-    titulo: 'Elegimos un caso reciente',
-    desc: 'En la primera conversación me cuentas qué pasó. Si decides continuar, acordamos qué vamos a revisar y cuánto cuesta.',
+    titulo: 'Acordamos qué revisar',
+    desc: 'Con lo que vimos en la visita te mando una propuesta: qué vamos a revisar, cuánto dura y cuánto cuesta.',
   },
   {
     titulo: 'Revisamos el recorrido de la solicitud',
@@ -66,8 +121,22 @@ const PASOS = [
 const PREGUNTAS = [
   {
     q: '¿Cuánto cuesta?',
-    a: ['La primera conversación es gratuita. Si decides continuar, antes de empezar acordamos qué vamos a revisar y cuánto cuesta.'],
+    a: ['La visita de 30 minutos no tiene costo ni te compromete a nada. Si después quieres que te ayude, te mando una propuesta con lo que incluye y cuánto cuesta, antes de empezar.'],
     mas: { antes: 'Si antes quieres ubicar en qué punto está tu negocio, puedes responder la ', texto: 'evaluación gratuita', to: '/scorecard', despues: '.' },
+  },
+  {
+    q: '¿Qué incluye la visita gratis y qué no?',
+    a: [
+      'Revisamos un caso reciente de tu negocio: cómo llegó el cliente, quién le contestó y dónde se detuvo. Al terminar te digo qué arreglaría primero.',
+      'No incluye instalar un sistema ni un reporte por escrito.',
+    ],
+  },
+  {
+    q: '¿También ayudas a ordenar el WhatsApp del negocio?',
+    a: [
+      'Sí. En muchos negocios los pedidos y las citas llegan por WhatsApp y se quedan en el teléfono de una sola persona. Revisamos quién contesta, en qué horario y qué preguntas se repiten.',
+      'Con eso se decide si basta con ordenar las respuestas o si conviene automatizar una parte, como los avisos y los recordatorios.',
+    ],
   },
   {
     q: '¿Tengo que comprar un sistema o cambiar el que ya uso?',
@@ -77,7 +146,7 @@ const PREGUNTAS = [
     ],
   },
   {
-    q: '¿Qué necesito tener a la mano para la primera conversación?',
+    q: '¿Qué necesito tener a la mano para la visita?',
     a: [
       'Un caso reciente. Puede ser un cliente que tuvo que preguntar dos veces o una cotización que se quedó sin respuesta.',
       'Me lo cuentas sin nombres ni teléfonos.',
@@ -91,8 +160,8 @@ const PREGUNTAS = [
   {
     q: '¿Atiendes fuera de Comalcalco?',
     a: [
-      'Sí. En Comalcalco te visito en tu negocio. En Playa del Carmen atiendo a distancia y hago visitas presenciales con cita previa. En el resto de México trabajamos por videollamada.',
-      'Si tu negocio está en Paraíso o en otro municipio cercano de Tabasco, escríbeme y acordamos la visita.',
+      'Sí. La visita gratis también aplica en Cárdenas, Cunduacán, Huimanguillo, Paraíso y Villahermosa.',
+      'En Playa del Carmen atiendo a distancia y hago visitas presenciales con cita previa. En el resto de México trabajamos por videollamada.',
     ],
   },
 ]
@@ -146,10 +215,10 @@ const SCHEMA = JSON.stringify({
       name: 'Consultoría de negocios en Comalcalco',
       serviceType: 'Revisión del seguimiento a clientes',
       description:
-        'Revisión presencial del seguimiento a clientes para negocios de Comalcalco, Tabasco: qué clientes esperan respuesta, quién atiende cada solicitud y a qué hora debe retomarla.',
+        'Revisión presencial del seguimiento a clientes para negocios de Comalcalco, Tabasco: qué clientes esperan respuesta, quién atiende cada solicitud y a qué hora debe retomarla. La primera visita dura 30 minutos y no tiene costo.',
       url: URL_PAGINA,
       provider: NEGOCIO,
-      areaServed: [ciudad('Comalcalco'), ciudad('Paraíso')],
+      areaServed: ZONA_VISITA.map(ciudad),
     },
     {
       '@type': 'BreadcrumbList',
@@ -305,10 +374,32 @@ function Tablilla() {
   )
 }
 
-export default function Comalcalco() {
-  // Una sola pregunta abierta a la vez; la primera empieza abierta.
-  const [abierta, setAbierta] = useState(0)
+const preguntas = PREGUNTAS.map(p => ({
+  titulo: p.q,
+  cuerpo: (
+    <>
+      {p.a.map(parrafo => <p key={parrafo}>{parrafo}</p>)}
+      {p.mas && (
+        <p>
+          {p.mas.antes}
+          <Link to={p.mas.to} className="t-enlace">{p.mas.texto}</Link>
+          {p.mas.despues}
+        </p>
+      )}
+    </>
+  ),
+}))
 
+/** El botón principal de la página: siempre el mismo texto y el mismo mensaje. */
+function PedirVisita({ claro = false }) {
+  return (
+    <a href={VISITA_URL} target="_blank" rel="noreferrer" className={`t-btn${claro ? ' t-btn-claro' : ''}`}>
+      Pedir mi visita gratis
+    </a>
+  )
+}
+
+export default function Comalcalco() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: SCHEMA }} />
@@ -333,21 +424,18 @@ export default function Comalcalco() {
               />
               <p className="t-lead">
                 <strong>Soy Irving de los Santos.</strong>
-                En Comalcalco te visito directamente en tu negocio. Revisamos juntos qué
-                cotizaciones siguen pendientes y quién debe retomarlas.
+                Te visito 30 minutos en tu negocio, sin costo. Revisamos un caso reciente y te
+                digo qué arreglaría primero.
               </p>
             </div>
 
             <div className="t-actions">
-              <a
-                href={wa('quiero platicar sobre el seguimiento a clientes en mi negocio.')}
-                target="_blank" rel="noreferrer" className="t-btn"
-              >
-                Escríbeme por WhatsApp
-              </a>
-              <a href="#revision" className="t-btn-ghost">Ver cómo trabajamos</a>
+              <PedirVisita />
+              <a href="#visita" className="t-btn-ghost">Ver qué incluye</a>
             </div>
-            <p className="t-micro">La primera conversación es gratuita.</p>
+            <p className="t-micro">
+              También en Cárdenas, Cunduacán, Huimanguillo, Paraíso y Villahermosa.
+            </p>
           </div>
 
           <Tablilla />
@@ -382,18 +470,93 @@ export default function Comalcalco() {
               </article>
             ))}
           </div>
+
+          <div className="t-actions t-actions-centro">
+            <a
+              href={wa('mi negocio es de otro giro. Quiero contarte qué se nos está atorando.')}
+              target="_blank" rel="noreferrer" className="t-btn-ghost"
+            >
+              Mi negocio es de otro giro
+            </a>
+          </div>
         </div>
       </section>
 
-      {/* ---------------- Cómo trabajamos ---------------- */}
+      {/* ---------------- La visita gratis ---------------- */}
+      <section className="t-sec t-ancla" id="visita">
+        <div className="t-wrap">
+          <div className="t-head">
+            <p className="t-eyebrow">Visita gratis</p>
+            <h2>Te visito 30 minutos en tu negocio, sin costo</h2>
+            <p className="t-sub">
+              Elegimos algo que pasó hace poco, como un cliente que tuvo que preguntar dos
+              veces, y lo seguimos de principio a fin.
+            </p>
+          </div>
+
+          <div className="t-grid3">
+            {VISITA.map(v => (
+              <div key={v.titulo} className="t-card">
+                <h3>{v.titulo}</h3>
+                <p className="t-cardtxt">{v.desc}</p>
+              </div>
+            ))}
+          </div>
+
+        </div>
+      </section>
+
+      <section className="t-sec" id="despues">
+        <div className="t-wrap">
+          <div className="t-head">
+            <p className="t-eyebrow">Paso a paso</p>
+            <h2>Qué pasa después de escribirme</h2>
+          </div>
+
+          <ol className="t-grid4 t-pasos">
+            {DESPUES.map((p, i) => (
+              <li key={p.titulo} className="t-area">
+                <p className="t-paso">Paso {i + 1}</p>
+                <h3>{p.titulo}</h3>
+                <p className="t-aread">{p.desc}</p>
+              </li>
+            ))}
+          </ol>
+
+          <div className="t-actions">
+            <PedirVisita />
+          </div>
+        </div>
+      </section>
+
+      {/* ---------------- Un caso de la zona (solo con permiso del dueño) ---------------- */}
+      {CASO && (
+        <section className="t-sec" id="caso">
+          <div className="t-wrap t-conmigo">
+            <div className="t-bio">
+              <p className="t-eyebrow">Un negocio de {CASO.municipio}</p>
+              <h2 style={{ marginBottom: 22 }}>{CASO.negocio}</h2>
+              <p><strong>Antes:</strong> {CASO.antes}</p>
+              <p><strong>Qué cambió:</strong> {CASO.cambio}</p>
+              <p><strong>Ahora:</strong> {CASO.ahora}</p>
+            </div>
+            <figure className="t-grupo">
+              <img src={CASO.foto} alt={CASO.alt} width="1200" height="800" loading="lazy" decoding="async" style={{ aspectRatio: '3 / 2' }} />
+            </figure>
+          </div>
+        </section>
+      )}
+
+      {/* ---------------- Si decides continuar ---------------- */}
       <section className="t-metodo t-ancla" id="revision">
         <div className="t-wrap">
           <div className="t-head">
-            <p className="t-eyebrow t-eyebrow-verde">Revisión del seguimiento</p>
+            <p className="t-eyebrow t-eyebrow-verde">Si decides continuar</p>
             <h2>Una lista para empezar la mañana</h2>
             <p className="t-sub">
-              Te dejo un formato para que tu equipo vea qué clientes esperan respuesta, quién
-              atiende cada solicitud y a qué hora debe retomarla.
+              La revisión del seguimiento es un servicio aparte. Te dejo un formato para que tu
+              equipo vea qué clientes esperan respuesta, quién atiende cada solicitud y a qué
+              hora debe retomarla.
             </p>
           </div>
 
@@ -434,9 +597,9 @@ export default function Comalcalco() {
           <div className="t-conmigo">
             <div className="t-bio">
               <p>
-                Soy <strong>Irving de los Santos Reyes</strong>, consultor de Cognitia. Quien
-                platica contigo la primera vez es la misma persona que revisa el caso y prueba
-                la lista con tu equipo.
+                Soy <strong>Irving de los Santos Reyes</strong>, consultor de Cognitia, y vivo
+                en Comalcalco. Quien te visita la primera vez es la misma persona que revisa el
+                caso y prueba la lista con tu equipo.
               </p>
               <p>
                 Trabajé nueve años en hoteles de lujo de la Riviera Maya. Ahí la regla era que
@@ -471,6 +634,40 @@ export default function Comalcalco() {
         </div>
       </section>
 
+      {/* ---------------- Visitas en la Chontalpa ---------------- */}
+      <section className="t-sec" id="zona">
+        <div className="t-wrap t-conmigo">
+          <div>
+            <p className="t-eyebrow">Visitas en la Chontalpa</p>
+            <h2 style={{ marginBottom: 22 }}>También voy a tu municipio</h2>
+            <div className="t-bio">
+              <p>
+                La visita dura lo mismo y tampoco tiene costo. Lo que cambia es el camino.
+              </p>
+              <p>
+                En Comalcalco, Cunduacán y Paraíso basta con que me digas qué día te acomoda. Para
+                Cárdenas, Huimanguillo y Villahermosa dame dos opciones: el camino es más largo y
+                así es más fácil coincidir.
+              </p>
+              <PedirVisita />
+            </div>
+          </div>
+
+          <div className="t-result-panel">
+            <h3 className="t-h3">Tiempo de camino desde Comalcalco</h3>
+            {CAMINO.map(([lugar, tiempo]) => (
+              <div key={lugar} className="t-result-row">
+                <span className="t-result-label">{lugar}</span>
+                <span className="t-result-val">{tiempo}</span>
+              </div>
+            ))}
+            <p className="t-micro" style={{ marginTop: 14 }}>
+              En coche y sin tráfico, según Google Maps.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* ---------------- Preguntas frecuentes ---------------- */}
       <section className="t-sec" id="preguntas">
         <div className="t-wrap t-conmigo">
@@ -488,37 +685,7 @@ export default function Comalcalco() {
             </div>
           </div>
 
-          <div className="t-accordion">
-            {PREGUNTAS.map((p, i) => {
-              const abre = abierta === i
-              return (
-                <div key={p.q} className={`t-acc-item${abre ? ' t-acc-open' : ''}`}>
-                  <h3>
-                    <button
-                      type="button"
-                      className="t-acc-head"
-                      aria-expanded={abre}
-                      aria-controls={`pregunta-${i}`}
-                      onClick={() => setAbierta(abre ? -1 : i)}
-                    >
-                      <span>{p.q}</span>
-                      <span className="t-acc-chevron t-acc-flecha" aria-hidden="true" />
-                    </button>
-                  </h3>
-                  <div className="t-acc-body" id={`pregunta-${i}`} hidden={!abre}>
-                    {p.a.map(parrafo => <p key={parrafo}>{parrafo}</p>)}
-                    {p.mas && (
-                      <p>
-                        {p.mas.antes}
-                        <Link to={p.mas.to} className="t-enlace">{p.mas.texto}</Link>
-                        {p.mas.despues}
-                      </p>
-                    )}
-                  </div>
-                </div>
-              )
-            })}
-          </div>
+          <Acordeon items={preguntas} id="pregunta" />
         </div>
       </section>
 
@@ -527,26 +694,14 @@ export default function Comalcalco() {
         <div className="t-wrap t-cta-in">
           <h2 style={{ maxWidth: 560 }}>¿Qué cliente tuvo que preguntar dos veces?</h2>
           <p>
-            Cuéntame qué pasó, sin compartir datos del cliente. La primera conversación es
-            gratuita.
+            Cuéntamelo en la visita, sin compartir datos del cliente. Son 30 minutos en tu
+            negocio, sin costo.
           </p>
           <div className="t-actions">
-            <a
-              href={wa('me gustaría que visitaras mi negocio en Comalcalco para revisar el seguimiento a clientes.')}
-              target="_blank" rel="noreferrer" className="t-btn t-btn-claro"
-            >
-              Pedir una visita en Comalcalco
-            </a>
-            <a
-              href={wa('tengo un negocio en Playa del Carmen. Me interesa la atención a distancia o acordar una cita presencial.')}
-              target="_blank" rel="noreferrer" className="t-btn-ghost t-ghost-claro"
-              style={{ whiteSpace: 'nowrap' }}
-            >
-              Consultar desde Playa del Carmen
-            </a>
+            <PedirVisita claro />
           </div>
           <p style={{ fontSize: 13, color: 'var(--blanco)', marginTop: 18 }}>
-            Si estás en otra parte de México, podemos hablar por videollamada.
+            Comalcalco, Cárdenas, Cunduacán, Huimanguillo, Paraíso y Villahermosa.
           </p>
         </div>
       </section>

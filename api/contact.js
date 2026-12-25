@@ -1,3 +1,5 @@
+import { mismoSitio, leerWhatsapp, avisarAMake } from '../server/comun.js'
+
 // Rate limiting para el formulario de contacto
 const contactRateMap = new Map()
 const CONTACT_LIMIT = 3       // máx envíos
@@ -33,52 +35,51 @@ export default async function handler(req, res) {
   res.setHeader('X-Content-Type-Options', 'nosniff')
   res.setHeader('X-Frame-Options', 'DENY')
 
+  if (!mismoSitio(req)) {
+    return res.status(403).json({ error: 'Origen no permitido' })
+  }
+
+  const { nombre, whatsapp, email, negocio, mensaje, website } = req.body || {}
+
+  // Honeypot — campo oculto que solo bots llenan
+  if (website) {
+    return res.status(200).json({ ok: true }) // silenciar bots
+  }
+
+  const cleanNombre = sanitize(nombre, 100)
+  const cleanEmail  = sanitize(email, 254)
+  const cleanNeg    = sanitize(negocio, 200)
+  const cleanMsg    = sanitize(mensaje, 1000)
+  const numero      = leerWhatsapp(whatsapp)
+
+  if (cleanNombre.length < 2) {
+    return res.status(400).json({ error: 'Escribe tu nombre.' })
+  }
+  if (!numero) {
+    return res.status(400).json({ error: 'Revisa tu WhatsApp: deben ser 10 dígitos.' })
+  }
+  if (cleanEmail && !isValidEmail(cleanEmail)) {
+    return res.status(400).json({ error: 'Revisa tu correo o déjalo vacío.' })
+  }
+
+  // Se cuenta aquí para que un dato mal escrito no gaste los intentos
   const ip = req.headers['x-forwarded-for']?.split(',')[0]?.trim() || 'unknown'
   if (!checkContactRate(ip)) {
     return res.status(429).json({ error: 'Demasiados envíos. Intenta en 5 minutos.' })
   }
 
-  const { nombre, email, telefono, negocio, mensaje } = req.body || {}
-
-  // Validaciones requeridas
-  const cleanNombre = sanitize(nombre, 100)
-  const cleanEmail  = sanitize(email, 254)
-  const cleanTel    = sanitize(telefono, 20)
-  const cleanNeg    = sanitize(negocio, 200)
-  const cleanMsg    = sanitize(mensaje, 1000)
-
-  if (!cleanNombre || cleanNombre.length < 2) {
-    return res.status(400).json({ error: 'Nombre requerido' })
-  }
-  if (!isValidEmail(cleanEmail)) {
-    return res.status(400).json({ error: 'Email inválido' })
-  }
-
-  // Honeypot — campo oculto que solo bots llenan
-  if (req.body?.website) {
-    return res.status(200).json({ ok: true }) // silenciar bots
-  }
-
-  // Enviar a Make.com / Zapier webhook (configura MAKE_WEBHOOK_URL en Vercel)
-  const webhookUrl = process.env.MAKE_WEBHOOK_URL
-  if (webhookUrl) {
-    try {
-      await fetch(webhookUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          nombre: cleanNombre,
-          email:  cleanEmail,
-          telefono: cleanTel,
-          negocio: cleanNeg,
-          mensaje: cleanMsg,
-          fecha: new Date().toISOString(),
-          fuente: 'cognitiamx.com',
-        }),
-      })
-    } catch {
-      // No bloquear la respuesta al usuario si el webhook falla
-    }
+  // Si Make no confirma, la página lo dice y ofrece WhatsApp: nunca un «recibido» en falso
+  try {
+    await avisarAMake({
+      nombre: cleanNombre,
+      whatsapp: numero,
+      email: cleanEmail,
+      resumen: `Negocio: ${cleanNeg || 'no lo escribió'}\nMensaje: ${cleanMsg || 'no lo escribió'}`,
+      fuente: 'cognitiamx.com (formulario)',
+    })
+  } catch (err) {
+    console.error('[contact.js]', err.message)
+    return res.status(502).json({ error: 'No pudimos recibir tu mensaje.' })
   }
 
   return res.status(200).json({ ok: true })

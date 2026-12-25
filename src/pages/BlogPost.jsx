@@ -88,18 +88,19 @@ export default function BlogPost() {
             <PostContent />
           </div>
 
-          <div style={{ background: 'var(--salvia)', border: '1px solid var(--salvia-borde)', borderRadius: 'var(--radio)', padding: '32px 36px', marginTop: 48 }}>
-            <p className="t-eyebrow t-eyebrow-verde">¿Quieres aplicar esto en tu negocio?</p>
-            <h3>Empieza por entender qué te está frenando</h3>
-            <p className="t-cardtxt" style={{ marginTop: 10 }}>
-              El Diagnóstico Estratégico analiza tu operación y te entrega prioridades y un
-              plan de acción antes de que inviertas en tecnología.
+          <div className="t-result-panel" style={{ marginTop: 48 }}>
+            <p className="t-eyebrow t-eyebrow-verde">¿Te pasa en tu negocio?</p>
+            <h2 className="t-h3">Revisamos un caso en 30 minutos, sin costo</h2>
+            <p className="t-cardtxt">
+              Me cuentas algo que pasó hace poco con un cliente y te digo qué arreglaría primero.
+              En Comalcalco, la Chontalpa y Villahermosa voy a tu negocio; en el resto de México
+              lo vemos por videollamada.
             </p>
-            <div className="t-actions">
-              <Link to="/diagnostico" className="t-btn">Solicitar Diagnóstico Estratégico →</Link>
-              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="t-btn-ghost">
-                Hablar por WhatsApp
+            <div className="t-actions" style={{ marginTop: 22 }}>
+              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="t-btn">
+                Escríbeme por WhatsApp
               </a>
+              <Link to="/comalcalco" className="t-btn-ghost">Ver la visita gratis</Link>
             </div>
           </div>
 

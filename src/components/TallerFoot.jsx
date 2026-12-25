@@ -29,7 +29,7 @@ export default function TallerFoot() {
           <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
           <span>{UBICACION}</span>
           {/* Página de zona: se enlaza desde todo el sitio en cuanto deja de estar en prueba. */}
-          {!seo['/comalcalco'].noindex && <Link to="/comalcalco">Comalcalco, Tabasco</Link>}
+          {!seo['/comalcalco'].noindex && <Link to="/comalcalco">Consultoría en Comalcalco</Link>}
           <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">WhatsApp</a>
         </div>
 

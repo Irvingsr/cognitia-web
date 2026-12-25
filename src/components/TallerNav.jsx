@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Logo from './Logo'
+import { WHATSAPP_URL } from '../data/contacto'
 
 export default function TallerNav() {
   const [menu, setMenu] = useState(false)
@@ -49,12 +50,13 @@ export default function TallerNav() {
             </div>
           </div>
 
+          <Link to="/comalcalco">Visitas en Tabasco</Link>
           <Link to="/blog">Blog</Link>
           <Link to="/contacto">Contacto</Link>
         </nav>
 
         <div className="t-navcta">
-          <Link to="/contacto" className="t-btn t-btn-sm">Cuéntame sobre tu negocio</Link>
+          <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="t-btn t-btn-sm">Escríbeme por WhatsApp</a>
         </div>
 
         <button
@@ -72,9 +74,10 @@ export default function TallerNav() {
         <div className="t-mobile">
           <Link to="/servicios" onClick={() => setMenu(false)}>Servicios</Link>
           <Link to="/diagnostico" onClick={() => setMenu(false)}>Diagnóstico</Link>
+          <Link to="/comalcalco" onClick={() => setMenu(false)}>Visitas en Tabasco</Link>
           <Link to="/blog" onClick={() => setMenu(false)}>Blog</Link>
           <Link to="/contacto" onClick={() => setMenu(false)}>Contacto</Link>
-          <Link to="/contacto" className="t-btn" onClick={() => setMenu(false)}>Cuéntame sobre tu negocio</Link>
+          <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="t-btn" onClick={() => setMenu(false)}>Escríbeme por WhatsApp</a>
         </div>
       )}
     </header>
