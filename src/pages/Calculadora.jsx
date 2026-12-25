@@ -22,7 +22,7 @@ export default function Calculadora() {
       <section className="t-hero t-sec-first">
         <div className="t-wrap t-hero-in t-hero-solo" style={{ textAlign: 'center', margin: '0 auto' }}>
           <p className="t-eyebrow" style={{ justifyContent: 'center' }}>Calculadora interactiva</p>
-          <h1>¿Cuánto vale automatizar tu operación?</h1>
+          <h1>¿Cuánto te cuestan las tareas repetitivas?</h1>
           <p className="t-lead" style={{ margin: '0 auto' }}>
             Calcula cuánto tiempo y dinero se van hoy en tareas repetitivas, con los números de
             tu propio negocio.

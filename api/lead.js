@@ -34,16 +34,17 @@ function sanitize(str, maxLen = 200) {
  * usa un respaldo de texto crudo — un lead NUNCA se pierde por culpa del resumen.
  */
 async function generarResumen(conversacion) {
-  if (!Array.isArray(conversacion) || conversacion.length === 0) return null
+  if (conversacion.length === 0) return null
 
   const apiKey = process.env.ANTHROPIC_API_KEY
   if (!apiKey) return null
 
-  // Transcript legible de la conversación (un solo bloque, máx ~3500 chars)
+  // Transcript legible de la conversación (un solo bloque). Si es larga se queda el final, que
+  // es donde la persona dice qué quiere.
   const transcript = conversacion
-    .map(m => `${m.role === 'user' ? 'Cliente' : 'Asesor'}: ${typeof m.content === 'string' ? m.content : ''}`)
+    .map(m => `${m.role === 'user' ? 'Cliente' : 'Asesor'}: ${m.content}`)
     .join('\n')
-    .slice(0, 3500)
+    .slice(-3500)
 
   const system = `Eres un analista de leads de Cognitia, una consultoría en automatización de procesos. A partir de la conversación entre un Cliente y el Asesor virtual del sitio, redacta un resumen del lead en español, en texto plano, máximo 5 líneas, sin relleno ni saludos. Usa EXACTAMENTE este formato:
 Negocio: <qué negocio tiene el cliente, o "no especificado">
@@ -88,7 +89,10 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
   if (!mismoSitio(req)) return res.status(403).json({ error: 'Origen no permitido' })
 
-  const { nombre, whatsapp, email, conversacion, fuente } = req.body || {}
+  const { nombre, whatsapp, email, fuente } = req.body || {}
+  const conversacion = Array.isArray(req.body?.conversacion)
+    ? req.body.conversacion.filter(m => typeof m?.content === 'string').slice(-40)
+    : []
 
   // Validación básica
   const cleanNombre = sanitize(nombre, 100)
@@ -105,7 +109,7 @@ export default async function handler(req, res) {
 
   // Resumen del lead con IA. Si falla, respaldo = último mensaje crudo (lo de antes).
   const resumenIA = await generarResumen(conversacion)
-  const resumenRespaldo = Array.isArray(conversacion) && conversacion.length > 0
+  const resumenRespaldo = conversacion.length > 0
     ? `"${sanitize(conversacion.filter(m => m.role === 'user').slice(-1)[0]?.content || '', 200)}"`
     : 'Sin mensajes previos'
 
@@ -114,12 +118,10 @@ export default async function handler(req, res) {
       nombre: cleanNombre,
       whatsapp: numero,
       email: sanitize(email || '', 150),
-      conversacion: Array.isArray(conversacion)
-        ? conversacion.slice(-6).map(m => ({
-            rol: m.role === 'user' ? 'Cliente' : 'Asistente',
-            mensaje: sanitize(m.content, 300),
-          }))
-        : [],
+      conversacion: conversacion.slice(-6).map(m => ({
+        rol: m.role === 'user' ? 'Cliente' : 'Asistente',
+        mensaje: sanitize(m.content, 300),
+      })),
       resumen: resumenIA ? sanitize(resumenIA, 600) : resumenRespaldo,
       fuente: sanitize(fuente || 'cognitiamx.com', 100),
     })

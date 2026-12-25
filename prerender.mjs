@@ -233,7 +233,7 @@ async function run() {
     pagina('Servicios', '/servicios'),
     pagina('Diagnóstico Estratégico', '/diagnostico'),
     pagina('Evaluación gratuita', '/scorecard'),
-    pagina('Calculadora ROI', '/calculadora'),
+    pagina('Calculadora de tareas repetitivas', '/calculadora'),
     pagina('Manifiesto', '/manifiesto'),
     pagina('Contacto', '/contacto'),
     // Las páginas de zona entran solas cuando dejan de estar en prueba (noindex en seo.js).

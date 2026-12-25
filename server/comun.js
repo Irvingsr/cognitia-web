@@ -20,7 +20,8 @@ export function mismoSitio(req) {
 /**
  * Lee un WhatsApp escrito como sea (con +52, espacios o guiones). Devuelve null si no
  * parece un número. `numero` va en 10 dígitos si es de México, porque el aviso de Make
- * le antepone el 52; si es de otro país conserva su clave.
+ * le antepone el 52; si es de otro país conserva su clave y `avisarAMake` pone el enlace
+ * correcto al inicio del resumen.
  */
 export function leerWhatsapp(texto) {
   const digitos = String(texto ?? '').replace(/\D/g, '')
@@ -47,7 +48,7 @@ export async function avisarAMake({ nombre, whatsapp, email = '', resumen, conve
       whatsapp: whatsapp.numero,
       email,
       conversacion,
-      resumen,
+      resumen: whatsapp.numero.startsWith('+') ? `WhatsApp de otro país: ${whatsapp.enlace}\n${resumen}` : resumen,
       timestamp: new Date().toLocaleString('es-MX', {
         timeZone: 'America/Mexico_City',
         year: 'numeric', month: '2-digit', day: '2-digit',

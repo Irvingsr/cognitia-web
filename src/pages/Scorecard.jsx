@@ -98,7 +98,7 @@ export default function Scorecard() {
     e.preventDefault()
     if (marcados.length === 0) { setError('Marca al menos un problema para ver tu resultado.'); return }
     setListo(true)
-    medir('evaluacion_terminada', { problemas: marcados.length, area: areaPrincipal(marcados) })
+    medir('evaluacion_terminada') // sin las respuestas: el aviso de privacidad dice que no salen de aquí
   }
 
   const reiniciar = () => { setListo(false); setMarcados([]); setNombre(''); setGiro('') }

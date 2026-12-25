@@ -22,7 +22,7 @@ export default function NotFound() {
         </p>
         <div className="t-actions" style={{ justifyContent: 'center', marginTop: 14 }}>
           <Link to="/diagnostico" className="t-btn-ghost t-btn-sm">Diagnóstico Estratégico</Link>
-          <Link to="/calculadora" className="t-btn-ghost t-btn-sm">Calculadora de ROI</Link>
+          <Link to="/calculadora" className="t-btn-ghost t-btn-sm">Calculadora de tareas</Link>
           <Link to="/blog" className="t-btn-ghost t-btn-sm">Blog</Link>
           <Link to="/contacto" className="t-btn-ghost t-btn-sm">Contacto</Link>
         </div>

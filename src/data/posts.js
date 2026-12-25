@@ -38,7 +38,7 @@ export const posts = [
   },
   {
     slug: 'automatizar-whatsapp-negocio',
-    title: '5 conversaciones de WhatsApp que tu negocio puede automatizar esta semana',
+    title: '5 conversaciones de WhatsApp que tu negocio puede automatizar',
     excerpt: 'Muchos de los mensajes que contesta tu equipo son siempre los mismos. Estos son cinco de los más comunes y cómo se pueden resolver sin que tú intervengas.',
     date: '2026-05-26',
     category: 'Casos prácticos',

@@ -18,7 +18,7 @@ export default function TallerFoot() {
           <Link to="/manifiesto">Manifiesto</Link>
           <Link to="/diagnostico">Diagnóstico Estratégico</Link>
           <Link to="/scorecard">Evaluación gratuita</Link>
-          <Link to="/calculadora">Calculadora ROI</Link>
+          <Link to="/calculadora">Calculadora de tareas</Link>
           <Link to="/blog">Blog</Link>
           <Link to="/contacto">Contacto</Link>
         </div>

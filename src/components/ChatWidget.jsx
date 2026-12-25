@@ -19,6 +19,20 @@ const INTEREST_KEYWORDS = [
   'clientes', 'ventas', 'problema', 'empezar', 'empezamos', 'avanzar',
 ]
 
+/** El teléfono que venga escrito en un mensaje (10 a 15 dígitos, con o sin espacios), o ''. */
+function telefonoEn(texto) {
+  const grupos = texto.match(/\+?\d[\d\s().-]{8,}\d/g) || []
+  return grupos.map(g => g.replace(/[^\d+]/g, '')).find(n => /^\+?\d{10,15}$/.test(n)) || ''
+}
+
+// "llámame", "que me marquen", "escríbanme", "mi WhatsApp es…". Se compara sin acentos.
+const PIDE_CONTACTO = /\bque (irving )?me (llame|marque|escriba|contacte|busque|visite)n?\b|\b(llame|marque|escriba|contacte|busque)n?me\b|\b(llama|marca|escribe|contacta|busca)me\b|\bmi (numero|whatsapp|telefono|cel|celular) es\b/
+
+function pideContacto(texto) {
+  return QUICK_REPLIES.agendar.includes(texto) ||
+    PIDE_CONTACTO.test(texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''))
+}
+
 function hasInterest(messages) {
   const userTexts = messages
     .filter(m => m.role === 'user')
@@ -31,6 +45,12 @@ function hasInterest(messages) {
 const LEAD_INVITE_MSG = {
   role: 'assistant',
   content: 'Si quieres, Irving lo revisa contigo. Deja aquí abajo tu nombre y tu WhatsApp y él te escribe para acordar una llamada o, si estás cerca de Comalcalco o Villahermosa, una visita a tu negocio. Son 30 minutos, sin costo.',
+}
+
+// La misma invitación, para quien ya escribió su número en el chat: todavía no se ha enviado
+const LEAD_CONFIRMA_MSG = {
+  role: 'assistant',
+  content: 'Para que Irving reciba tu número, escribe tu nombre aquí abajo y envíalo. Él te contacta por WhatsApp.',
 }
 
 // Palabras que sugieren que el usuario está describiendo un dolor operativo
@@ -240,7 +260,7 @@ export default function ChatWidget() {
   useEffect(() => { setVoz(VOICE_SUPPORTED) }, [])
 
   // Lead capture
-  const [leadStatus, setLeadStatus] = useState('idle') // 'idle' | 'show' | 'sent' | 'skipped'
+  const [leadStatus, setLeadStatus] = useState('idle') // 'idle' | 'pide' | 'show' | 'sent' | 'skipped'
   const [leadName, setLeadName] = useState('')
   const [leadPhone, setLeadPhone] = useState('')
   const [leadEmail, setLeadEmail] = useState('')
@@ -270,21 +290,15 @@ export default function ChatWidget() {
     return () => clearTimeout(timer)
   }, [])
 
-  // Mostrar formulario: al pedir la visita o la llamada, en el 3er mensaje con interés, o en el
-  // 4to mensaje a secas.
-  // Antes de la tarjeta, inserta un mensaje cálido invitando a dejar datos (una vez).
+  // Mostrar formulario: en cuanto deja su número o pide que lo busquen ('pide', ver sendMessage),
+  // en el 3er mensaje con interés, o en el 4to mensaje a secas. Antes de la tarjeta va un mensaje
+  // que invita a dejar los datos. Espera a que el chat termine de responder, para no encimarse.
   useEffect(() => {
-    if (leadStatus !== 'idle') return
-    const userMsgs = messages.filter(m => m.role === 'user')
-    const count = userMsgs.length
-    const pideCita = userMsgs.some(m => QUICK_REPLIES.agendar.includes(m.content))
-    const shouldShow = pideCita || (count >= 3 && hasInterest(messages)) || count >= 4
-    if (shouldShow) {
-      // No insertar el mensaje cálido si el chat aún está respondiendo (evita encimar)
-      if (!loading) {
-        setMessages(prev => [...prev, LEAD_INVITE_MSG])
-        setLeadStatus('show')
-      }
+    if (loading || (leadStatus !== 'idle' && leadStatus !== 'pide')) return
+    const count = messages.filter(m => m.role === 'user').length
+    if (leadStatus === 'pide' || (count >= 3 && hasInterest(messages)) || count >= 4) {
+      setMessages(prev => [...prev, leadPhone ? LEAD_CONFIRMA_MSG : LEAD_INVITE_MSG])
+      setLeadStatus('show')
     }
   }, [messages, leadStatus, loading])
 
@@ -386,6 +400,11 @@ export default function ChatWidget() {
     setInput('')
     setLoading(true)
     setError('')
+    // Si deja su número o pide que lo busquen, la tarjeta sale en este turno, con el número ya
+    // puesto y aunque antes la haya omitido. Sin la tarjeta, ese dato no le llega a nadie.
+    const telefono = telefonoEn(text)
+    if (telefono) setLeadPhone(telefono)
+    if ((telefono || pideContacto(text)) && ['idle', 'skipped'].includes(leadStatus)) setLeadStatus('pide')
     try {
       const res = await fetch('/api/chat', {
         method: 'POST',

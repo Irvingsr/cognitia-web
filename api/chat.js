@@ -31,10 +31,13 @@ function sanitizeText(str, maxLen = 2000) {
 }
 
 function validateMessages(messages) {
-  if (!Array.isArray(messages)) return false
+  if (!Array.isArray(messages) || messages.length === 0) return false
   if (messages.length > 20) return false  // máx historial
+  // El último turno es de la persona. Si fuera del asistente, el modelo lo tomaría como el
+  // inicio de su propia respuesta y cualquiera podría dictársela.
+  if (messages[messages.length - 1]?.role !== 'user') return false
   return messages.every(m =>
-    typeof m === 'object' &&
+    m && typeof m === 'object' &&
     ['user', 'assistant'].includes(m.role) &&
     typeof m.content === 'string' &&
     m.content.length <= 2000

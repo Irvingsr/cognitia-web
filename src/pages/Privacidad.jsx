@@ -47,7 +47,10 @@ export default function Privacidad() {
               </li>
               <li>
                 <strong>Asistente de chat del sitio:</strong> nombre, número de WhatsApp,
-                correo electrónico (opcional) y el contenido de la conversación.
+                correo electrónico (opcional) y el contenido de la conversación. Si usas el
+                micrófono, tu navegador convierte tu voz en texto; algunos navegadores lo hacen
+                con un servicio en línea de su fabricante. Nosotros no recibimos el audio, solo
+                el texto que envías.
               </li>
               <li>
                 <strong>WhatsApp, correo o llamada:</strong> los datos que tú decidas
@@ -104,6 +107,11 @@ export default function Privacidad() {
               <li>
                 <strong>WhatsApp (Meta) y nuestro proveedor de correo electrónico:</strong>{' '}
                 para comunicarnos contigo.
+              </li>
+              <li>
+                <strong>Vocero y OpenRouter:</strong> si nos escribes por WhatsApp, al inicio te
+                contesta un asistente automático. Vocero guarda la conversación y OpenRouter la
+                procesa para redactar las respuestas y pasar a texto las notas de voz.
               </li>
             </ul>
             <p>

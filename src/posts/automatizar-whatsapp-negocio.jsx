@@ -56,10 +56,13 @@ export default function PostAutomatizarWhatsapp() {
 
       <h2>¿Cómo se implementa?</h2>
       <p>
-        El agente se conecta a tu WhatsApp Business a través de la API oficial de Meta.
-        No necesitas cambiar tu número. No pierdes tu historial. El agente convive con
-        tu equipo — resuelve lo que puede solo y escala al humano cuando la conversación
-        lo requiere.
+        El agente se conecta a tu WhatsApp Business a través de la API oficial de Meta. Si ya
+        usas la app de WhatsApp Business, puedes conservar tu número y seguir contestando desde
+        ella. Los mensajes de los{' '}
+        <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/onboarding-business-app-users/" target="_blank" rel="noopener noreferrer">últimos seis meses</a>{' '}
+        se pueden pasar al sistema nuevo; lo anterior se queda en tu teléfono. El agente convive
+        con tu equipo: resuelve lo que puede y le pasa la conversación a una persona cuando hace
+        falta.
       </p>
       <p>
         En Cognitia construimos el agente y lo integramos con tu operación actual, sin que

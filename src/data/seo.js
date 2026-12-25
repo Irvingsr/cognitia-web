@@ -44,7 +44,7 @@ export const seo = {
       'Cuéntame qué se te está atorando en tu negocio. Escríbeme por WhatsApp, pide una visita gratis en Tabasco o agenda una llamada de 30 minutos.',
   },
   '/calculadora': {
-    title: 'Calculadora ROI de automatización | Cognitia',
+    title: 'Calculadora de tareas repetitivas para tu negocio | Cognitia',
     description:
       'Calcula cuánto tiempo y dinero se van en tareas repetitivas con los números de tu negocio. Es un punto de partida, no un diagnóstico.',
   },
