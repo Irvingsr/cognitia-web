@@ -41,6 +41,19 @@ const SERVICES = [
     cta: '/contacto',
     ctaLabel: 'Agendar capacitación',
   },
+  {
+    label: 'Que te encuentren',
+    title: 'Google Maps y página web',
+    desc: 'Para negocios de Tabasco que atienden bien, pero no salen cuando alguien busca lo que venden. No necesita diagnóstico previo.',
+    items: [
+      'Revisión de cómo sales cuando te buscan',
+      'Ficha de Google completa y a tu nombre',
+      'Mensajes y tarjetas para pedir reseñas',
+      'Página web que lleva a tu WhatsApp',
+    ],
+    cta: '/google-maps-y-pagina-web',
+    ctaLabel: 'Ver Google Maps y página web',
+  },
 ]
 
 const CAPACIDADES = [
@@ -66,7 +79,7 @@ export default function Servicios() {
 
       <section className="t-sec t-sec-first">
         <div className="t-wrap">
-          <div className="t-grid3">
+          <div className="t-grid2">
             {SERVICES.map((sv, i) => (
               <article key={sv.title} className="t-card">
                 <p className="t-quote">

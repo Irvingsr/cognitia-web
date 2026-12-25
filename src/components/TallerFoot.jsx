@@ -3,6 +3,9 @@ import Logo from './Logo'
 import { WHATSAPP_URL, TELEFONO_DISPLAY, TELEFONO_E164, EMAIL, UBICACION, REDES } from '../data/contacto'
 import { seo } from '../data/seo'
 
+/** Páginas que se enlazan desde todo el sitio en cuanto dejan de estar en prueba (noindex). */
+const abierta = ruta => !seo[ruta].noindex
+
 export default function TallerFoot() {
   return (
     <footer className="t-foot">
@@ -15,6 +18,7 @@ export default function TallerFoot() {
         <div className="t-foot-col">
           <p className="t-foot-t">Navegación</p>
           <Link to="/servicios">Servicios</Link>
+          {abierta('/google-maps-y-pagina-web') && <Link to="/google-maps-y-pagina-web">Google Maps y página web</Link>}
           <Link to="/manifiesto">Manifiesto</Link>
           <Link to="/diagnostico">Diagnóstico Estratégico</Link>
           <Link to="/scorecard">Evaluación gratuita</Link>
@@ -28,8 +32,8 @@ export default function TallerFoot() {
           <a href={`tel:${TELEFONO_E164}`}>{TELEFONO_DISPLAY}</a>
           <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
           <span>{UBICACION}</span>
-          {/* Página de zona: se enlaza desde todo el sitio en cuanto deja de estar en prueba. */}
-          {!seo['/comalcalco'].noindex && <Link to="/comalcalco">Consultoría en Comalcalco</Link>}
+          {abierta('/comalcalco') && <Link to="/comalcalco">Consultoría en Comalcalco</Link>}
+          {abierta('/villahermosa') && <Link to="/villahermosa">Consultoría en Villahermosa</Link>}
           <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">WhatsApp</a>
         </div>
 

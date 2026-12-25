@@ -1,3 +1,5 @@
+import { VISITA_GOOGLE_URL } from './contacto'
+
 // Índice de posts del blog de Cognitia
 // Para agregar un nuevo post:
 // 1. Crea el archivo en src/posts/[slug].jsx
@@ -5,8 +7,39 @@
 // 3. El post aparece automáticamente en /blog
 // `updated` = última vez que cambió el contenido. Alimenta el lastmod del sitemap
 // y el dateModified del schema; si no existe, se usa `date`.
+// `seoTitle` = título para Google cuando el del artículo pasa de 60 caracteres con « | Cognitia».
+// `cierre` = invitación propia al final del artículo; si no trae, sale la general de BlogPost.jsx.
 
 export const posts = [
+  {
+    slug: 'poner-negocio-en-google-maps',
+    title: 'Cómo poner tu negocio en Google Maps desde tu celular',
+    seoTitle: 'Cómo poner tu negocio en Google Maps',
+    excerpt: 'Paso a paso para crear o recuperar tu ficha de Google, verificarla y dejarla completa. Es gratis y se hace desde el celular.',
+    date: '2026-12-24',
+    category: 'Google Maps',
+    readTime: '6 min',
+    author: 'Irving de los Santos',
+    cierre: {
+      rotulo: '¿Prefieres que lo veamos juntos?',
+      titulo: 'Reviso cómo sales en Google, sin costo',
+      texto: 'Buscamos lo que vendes como lo haría un cliente y te digo qué corregir primero. Son 30 minutos: en Comalcalco, la Chontalpa y Villahermosa voy a tu negocio; en el resto de México lo vemos por videollamada.',
+      boton: 'Pedir mi visita gratis',
+      whatsapp: VISITA_GOOGLE_URL,
+      enlace: 'Ver qué incluye',
+      ruta: '/google-maps-y-pagina-web',
+    },
+  },
+  {
+    slug: 'crm-para-whatsapp',
+    title: 'CRM para WhatsApp: cuándo le conviene a tu negocio',
+    seoTitle: 'CRM para WhatsApp: cuándo conviene a tu negocio',
+    excerpt: 'Una prueba con diez conversaciones para saber si ya te hace falta, cuándo basta con una hoja compartida y qué preguntar antes de contratar.',
+    date: '2026-12-24',
+    category: 'WhatsApp',
+    readTime: '5 min',
+    author: 'Irving de los Santos',
+  },
   {
     slug: 'clinica-dental-consultas-whatsapp',
     title: 'Clínicas dentales: dónde se pierden las consultas que llegan por WhatsApp',
@@ -21,7 +54,7 @@ export const posts = [
     title: 'Inmobiliarias de la Riviera Maya: dónde se pierden los prospectos',
     excerpt: 'Quien no recibe respuesta pronto le escribe a la siguiente agencia. Estas son las tres áreas donde más prospectos se pierden y qué puedes ordenar en cada una.',
     date: '2026-06-07',
-    category: 'Real Estate',
+    category: 'Inmobiliarias',
     readTime: '5 min',
     updated: '2026-12-24',
     author: 'Irving de los Santos',
@@ -51,6 +84,9 @@ export const posts = [
 export function getPost(slug) {
   return posts.find(p => p.slug === slug)
 }
+
+/** Título de la pestaña y de los buscadores. Lo usan BlogPost.jsx y el prerender. */
+export const tituloSeo = post => `${post.seoTitle || post.title} | Cognitia`
 
 export function formatDate(dateStr) {
   return new Date(dateStr).toLocaleDateString('es-MX', {

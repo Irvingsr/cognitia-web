@@ -18,6 +18,8 @@ import BlogPost from './pages/BlogPost'
 import Privacidad from './pages/Privacidad'
 import Terminos from './pages/Terminos'
 import Comalcalco from './pages/Comalcalco'
+import Villahermosa from './pages/Villahermosa'
+import GoogleMaps from './pages/GoogleMaps'
 import NotFound from './pages/NotFound'
 
 // El Router NO vive aquí: lo aporta quien monta la app.
@@ -50,6 +52,8 @@ export default function App() {
           <Route path="/privacidad" element={<Privacidad />} />
           <Route path="/terminos" element={<Terminos />} />
           <Route path="/comalcalco" element={<Comalcalco />} />
+          <Route path="/villahermosa" element={<Villahermosa />} />
+          <Route path="/google-maps-y-pagina-web" element={<GoogleMaps />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

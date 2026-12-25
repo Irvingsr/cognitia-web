@@ -52,11 +52,7 @@ function PostCard({ post }) {
       <h2 className="t-h3">{post.title}</h2>
       <p className="t-blog-excerpt">{post.excerpt}</p>
       <div className="t-blog-meta">
-        <span>{post.author}</span>
-        <span>·</span>
-        <span>{formatDate(post.date)}</span>
-        <span>·</span>
-        <span>{post.readTime}</span>
+        {formatDate(post.date)} · {post.readTime}
       </div>
     </Link>
   )

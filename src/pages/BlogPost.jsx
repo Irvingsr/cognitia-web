@@ -1,5 +1,5 @@
 import { useParams, Link, Navigate } from 'react-router-dom'
-import { getPost, formatDate } from '../data/posts'
+import { getPost, formatDate, tituloSeo } from '../data/posts'
 import Seo from '../components/Seo'
 import { WHATSAPP_URL } from '../data/contacto'
 import { SITE_URL, absoluteUrl, DEFAULT_OG_IMAGE } from '../data/seo'
@@ -41,6 +41,17 @@ function getPostContent(slug) {
   ))
 }
 
+/** Invitación al final del artículo. Un post puede traer la suya: `cierre` en posts.js. */
+const CIERRE = {
+  rotulo: '¿Te pasa en tu negocio?',
+  titulo: 'Revisamos un caso en 30 minutos, sin costo',
+  texto: 'Me cuentas algo que pasó hace poco con un cliente y te digo qué arreglaría primero. En Comalcalco, la Chontalpa y Villahermosa voy a tu negocio; en el resto de México lo vemos por videollamada.',
+  boton: 'Escríbeme por WhatsApp',
+  whatsapp: WHATSAPP_URL,
+  enlace: 'Ver la visita gratis',
+  ruta: '/comalcalco',
+}
+
 export default function BlogPost() {
   const { slug } = useParams()
   const post = getPost(slug)
@@ -48,12 +59,13 @@ export default function BlogPost() {
   if (!post) return <Navigate to="/blog" replace />
 
   const PostContent = getPostContent(slug)
+  const cierre = post.cierre || CIERRE
 
   return (
     <>
       {/* Metadata propia del post — si no, heredaría la del Home */}
       <Seo
-        title={`${post.title} | Cognitia`}
+        title={tituloSeo(post)}
         description={post.excerpt}
         type="article"
       />
@@ -62,7 +74,7 @@ export default function BlogPost() {
         dangerouslySetInnerHTML={{ __html: blogPostingSchema(post) }}
       />
 
-      <section className="t-sec t-sec-first" style={{ paddingBottom: 0 }}>
+      <section className="t-sec t-sec-first" style={{ paddingBottom: 32 }}>
         <div className="t-wrap" style={{ maxWidth: 780 }}>
           <p className="t-breadcrumb">
             <Link to="/">Inicio</Link> / <Link to="/blog">Blog</Link> / {post.category}
@@ -74,10 +86,7 @@ export default function BlogPost() {
 
           <div className="t-post-meta">
             <span>{post.author}</span>
-            <span>·</span>
-            <span>{formatDate(post.date)}</span>
-            <span>·</span>
-            <span>{post.readTime} de lectura</span>
+            <span>{formatDate(post.date)} · {post.readTime} de lectura</span>
           </div>
         </div>
       </section>
@@ -89,18 +98,14 @@ export default function BlogPost() {
           </div>
 
           <div className="t-result-panel" style={{ marginTop: 48 }}>
-            <p className="t-eyebrow t-eyebrow-verde">¿Te pasa en tu negocio?</p>
-            <h2 className="t-h3">Revisamos un caso en 30 minutos, sin costo</h2>
-            <p className="t-cardtxt">
-              Me cuentas algo que pasó hace poco con un cliente y te digo qué arreglaría primero.
-              En Comalcalco, la Chontalpa y Villahermosa voy a tu negocio; en el resto de México
-              lo vemos por videollamada.
-            </p>
+            <p className="t-eyebrow t-eyebrow-verde">{cierre.rotulo}</p>
+            <h2 className="t-h3">{cierre.titulo}</h2>
+            <p className="t-cardtxt">{cierre.texto}</p>
             <div className="t-actions" style={{ marginTop: 22 }}>
-              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="t-btn">
-                Escríbeme por WhatsApp
+              <a href={cierre.whatsapp} target="_blank" rel="noreferrer" className="t-btn">
+                {cierre.boton}
               </a>
-              <Link to="/comalcalco" className="t-btn-ghost">Ver la visita gratis</Link>
+              <Link to={cierre.ruta} className="t-btn-ghost">{cierre.enlace}</Link>
             </div>
           </div>
 

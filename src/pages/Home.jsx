@@ -17,8 +17,8 @@ const DESDE_PLAYA = whatsappCon('Hola, Irving. Tengo un negocio en Playa del Car
  * atención, seguimiento y conversión — no los cuatro pasos de la maqueta.
  *
  * El título de la página (seo.js) sigue siendo el de Playa del Carmen porque ahí aparece en
- * los primeros lugares de Google. Quien está en Tabasco pasa a /comalcalco, que es la
- * página hecha para pedir la visita.
+ * los primeros lugares de Google. Quien está en Tabasco pasa a /comalcalco o a /villahermosa,
+ * que son las páginas hechas para pedir la visita.
  */
 
 const SERVICIOS = [
@@ -39,6 +39,12 @@ const SERVICIOS = [
     titulo: 'Capacitación del equipo',
     desc: 'Talleres para que tú y tu equipo aprendan a usar Claude, ChatGPT y Gemini en las tareas concretas de su trabajo, con criterio para saber cuándo conviene usarlas y cuándo no.',
     entrega: 'Equipo usando las herramientas en el día a día',
+  },
+  {
+    problema: '«Buscan en Google lo que vendo y sale otro negocio.»',
+    titulo: 'Google Maps y página web',
+    desc: 'Dejo completa tu ficha de Google, te ayudo a pedir reseñas a tus clientes y, si hace falta, hago una página que los lleve a escribirte por WhatsApp.',
+    entrega: 'Un negocio fácil de encontrar y al que es fácil preguntarle',
   },
 ]
 
@@ -116,13 +122,22 @@ export default function Home() {
             <p className="t-sub">El primer paso no tiene costo. Cambia según la ciudad.</p>
           </div>
 
-          <div className="t-grid3">
+          <div className="t-grid2">
             <Link to="/comalcalco" className="t-quickcard">
               <span className="t-quickrule" />
               <div>
-                <h3 className="t-quicktitle">Comalcalco, la Chontalpa y Villahermosa</h3>
+                <h3 className="t-quicktitle">Comalcalco y la Chontalpa</h3>
                 <p className="t-quicksub">Te visito 30 minutos en tu negocio y te digo qué arreglaría primero.</p>
                 <p className="t-quicklink">Ver la visita gratis →</p>
+              </div>
+            </Link>
+
+            <Link to="/villahermosa" className="t-quickcard">
+              <span className="t-quickrule" />
+              <div>
+                <h3 className="t-quicktitle">Villahermosa</h3>
+                <p className="t-quicksub">También voy, sin costo. Vemos si tu equipo necesita un CRM o basta con ordenarse.</p>
+                <p className="t-quicklink">Ver la visita en Villahermosa →</p>
               </div>
             </Link>
 
@@ -152,14 +167,13 @@ export default function Home() {
         <div className="t-wrap">
           <div className="t-head">
             <p className="t-eyebrow">En qué te acompaño</p>
-            <h2>Tres formas de trabajar, según dónde estés hoy</h2>
+            <h2>Cuatro formas de trabajar, según dónde estés hoy</h2>
             <p className="t-sub">
-              No todos los negocios necesitan lo mismo. Estas son las tres situaciones con las
-              que llega la mayoría.
+              No todos los negocios necesitan lo mismo. Busca la frase que más se parezca a la tuya.
             </p>
           </div>
 
-          <div className="t-grid3">
+          <div className="t-grid2">
             {SERVICIOS.map(sv => (
               <article key={sv.titulo} className="t-card">
                 <p className="t-quote">{sv.problema}</p>
@@ -169,6 +183,12 @@ export default function Home() {
               </article>
             ))}
           </div>
+
+          <p className="t-metodo-pie">
+            Mira qué incluye cada una en <Link to="/servicios" className="t-enlace">servicios</Link>.
+            Si lo que te falta es que te encuentren, ve directo a{' '}
+            <Link to="/google-maps-y-pagina-web" className="t-enlace">Google Maps y página web</Link>.
+          </p>
         </div>
       </section>
 

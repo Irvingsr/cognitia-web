@@ -36,14 +36,20 @@ export const ZONA_VISITA = ['Comalcalco', 'Cárdenas', 'Cunduacán', 'Huimanguil
 export const ZONA_TEXTO = `${ZONA_VISITA.slice(0, -1).join(', ')} y ${ZONA_VISITA.slice(-1)}`
 
 /** Botones que piden la visita: el mensaje ya va escrito y la persona solo llena tres renglones. */
-export const VISITA_URL = whatsappCon(
-  [
-    'Hola, Irving. Quiero mi visita gratis de 30 minutos.',
-    'Mi nombre: ',
-    'Mi negocio y a qué se dedica: ',
-    'Municipio: ',
-  ].join('\n')
-)
+const visita = (tema = '', ultimo = 'Municipio: ') =>
+  whatsappCon(
+    [
+      `Hola, Irving. Quiero mi visita gratis de 30 minutos${tema}.`,
+      'Mi nombre: ',
+      'Mi negocio y a qué se dedica: ',
+      ultimo,
+    ].join('\n')
+  )
+export const VISITA_URL = visita()
+/** Desde /villahermosa: esa página pide dos opciones de día porque el camino es más largo. */
+export const VISITA_VILLAHERMOSA_URL = visita(' en Villahermosa', 'Dos días que me acomodan: ')
+/** Desde /google-maps-y-pagina-web. */
+export const VISITA_GOOGLE_URL = visita(' para revisar cómo sale mi negocio en Google')
 
 /**
  * Datos legales: nombre y domicilio fiscal tal como los trae la Constancia de
