@@ -29,7 +29,8 @@
 }
 .taller *{box-sizing:border-box}
 .taller h1,.taller h2,.taller h3{font-family:'DM Sans',system-ui,sans-serif;color:var(--tinta);margin:0}
-.taller p{margin:0}
+/* sin margen de fábrica, pero con el peso más bajo: el que ponga cada clase (.t-sub, .t-micro…) manda */
+.taller :where(p){margin:0}
 .taller a{color:inherit;text-decoration:none}
 .taller img{display:block;max-width:100%;height:auto}
 .taller a:focus-visible,.taller button:focus-visible{outline:2px solid var(--verde);outline-offset:3px;border-radius:4px}
@@ -69,6 +70,13 @@
 .taller .t-ghost-claro{border-color:rgba(255,255,255,.5);color:#fff}
 .taller .t-ghost-claro:hover{background:rgba(255,255,255,.12)}
 .taller .t-btn[disabled],.taller .t-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+/* los mismos botones cuando son <button>: sin el marco ni el fondo del navegador */
+.taller button.t-btn{border:0}
+.taller button.t-btn-ghost{background-color:transparent}
+.taller .t-btn-texto{
+  background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--verde-osc);
+  text-decoration:underline;text-underline-offset:3px;
+}
 
 /* ---- cabecera ---- */
 .t-nav{
@@ -80,7 +88,8 @@
 .t-nav-in{display:flex;align-items:center;gap:28px;height:74px}
 .t-logo{flex-shrink:0;display:flex;align-items:center}
 .t-links{display:flex;gap:26px;margin-left:auto;align-items:center}
-.t-links a{font-size:15px;font-weight:500;color:var(--tinta-2);transition:color .16s}
+.t-links a{font-size:15px;font-weight:500;color:var(--tinta-2);white-space:nowrap;transition:color .16s}
+.t-links .t-navpanel-item{white-space:normal}
 .t-links a:hover{color:var(--verde-osc)}
 
 /* ---- items de nav con panel al hover (Servicios, Diagnóstico) ---- */
@@ -122,7 +131,9 @@
 /* ---- hero ---- */
 .t-hero{padding:76px 0 84px}
 .t-hero-in{display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:center}
-.t-hero-in.t-hero-solo{grid-template-columns:1fr;max-width:74ch}
+.t-hero-in.t-hero-solo{grid-template-columns:1fr;max-width:74ch;gap:0}
+/* cuando sigue una sección sin línea, el espacio ya lo pone ella: el contenido queda más arriba */
+.t-hero:has(>.t-hero-solo):has(+ .t-sec-first){padding-bottom:0}
 .t-eyebrow{
   font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
   color:var(--verde-osc);margin-bottom:18px;
@@ -134,6 +145,7 @@
 }
 .t-lead{font-size:18px;line-height:1.72;color:var(--tinta-2);max-width:52ch}
 .t-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.t-actions-centro{justify-content:center}
 .t-micro{font-size:14px;color:var(--tinta-2);margin-top:20px;max-width:46ch;line-height:1.6}
 
 .t-hero-fig{margin:0}
@@ -176,7 +188,7 @@
   font-size:15px;font-style:italic;color:var(--tinta-2);line-height:1.6;
   padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--borde);
 }
-.t-card h3,.t-card .t-h3{font-size:19.5px;font-weight:600;line-height:1.3;margin-bottom:12px}
+.t-card h3,.t-card .t-h3,.t-result-panel .t-h3{font-size:19.5px;font-weight:600;line-height:1.3;margin-bottom:12px}
 .t-cardtxt{font-size:15.5px;line-height:1.7;color:var(--tinta-2);flex:1}
 .t-entrega{
   margin-top:22px;padding-top:18px;border-top:1px solid var(--borde);
@@ -196,6 +208,9 @@
   content:'✓';position:absolute;left:0;top:0;color:var(--verde);font-weight:700;
 }
 .t-checklist-x li::before{content:'—';color:var(--tinta-2)}
+.t-numeros{counter-reset:paso}
+.t-numeros li{counter-increment:paso}
+.t-numeros li::before{content:counter(paso) '.';color:var(--verde-osc)}
 
 /* ---- método / bloques con fondo salvia ---- */
 .t-metodo{background:var(--salvia);padding:84px 0;border-top:1px solid var(--salvia-borde)}
@@ -258,14 +273,13 @@
   letter-spacing:-.02em;margin-bottom:8px;
 }
 
-/* ---- acordeón (Manifiesto) ---- */
+/* ---- acordeón (src/components/Acordeon.jsx) ---- */
 .t-accordion{display:flex;flex-direction:column;gap:10px}
 .t-acc-item{background:var(--blanco);border:1px solid var(--borde);border-radius:var(--radio);overflow:hidden}
 .t-acc-head{
   display:flex;align-items:flex-start;justify-content:space-between;gap:16px;
   padding:20px 24px;cursor:pointer;
 }
-.t-acc-head h3,.t-acc-head .t-h3{font-size:16.5px;font-weight:600}
 .t-acc-sub{font-size:12.5px;color:var(--verde-osc);margin-top:4px}
 .t-acc-chevron{
   flex-shrink:0;font-size:22px;line-height:1;color:var(--tinta-2);
@@ -297,13 +311,20 @@ textarea.t-input{resize:vertical}
 }
 .t-quickcard:hover{border-color:var(--verde);transform:translateY(-1px)}
 .t-quickrule{width:3px;align-self:stretch;border-radius:3px;flex-shrink:0;background:var(--verde)}
-.t-quicktitle{font-weight:600;font-size:15px;margin-bottom:4px}
+.t-quicktitle{font-weight:600;font-size:15px;line-height:1.4;margin-bottom:4px}
+.taller h3.t-quicktitle{letter-spacing:0;margin-bottom:4px}
 .t-quicksub{font-size:13px;color:var(--tinta-2);line-height:1.5}
 .t-quicklink{font-size:13px;color:var(--verde-osc);margin-top:6px;font-weight:600}
 .taller a.t-quicklink{display:inline-block;padding:4px 0;margin-top:0}
 .t-infobox{background:var(--salvia);border:1px solid var(--salvia-borde);border-radius:var(--radio);padding:18px 20px}
 .t-infobox p{font-size:13.5px;color:var(--tinta-2);margin-bottom:4px}
 .t-infobox p:first-child{font-weight:600;color:var(--tinta);margin-bottom:8px}
+/* el mensaje que se va a abrir en WhatsApp, a la vista antes de mandarlo */
+.t-infobox .t-mensaje{
+  white-space:pre-line;overflow-wrap:anywhere;color:var(--tinta);
+  background:var(--blanco);border:1px solid var(--salvia-borde);border-radius:9px;
+  padding:14px 16px;margin:12px 0 16px;
+}
 
 .t-thanks{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 0;gap:12px}
 .t-thanks-badge{
@@ -370,18 +391,17 @@ textarea.t-input{resize:vertical}
   border:3px solid #fff;box-shadow:0 1px 4px rgba(37,44,40,.3);cursor:pointer;
 }
 .t-result-panel{background:var(--salvia);border:1px solid var(--salvia-borde);border-radius:var(--radio);padding:28px}
-.t-result-row{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--salvia-borde)}
+.t-result-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid var(--salvia-borde)}
 .t-result-row:last-child{border-bottom:0}
 .t-result-label{font-size:14px;color:var(--tinta-2)}
-.t-result-val{font-size:20px;font-weight:700;color:var(--verde)}
+.t-result-val{font-size:20px;font-weight:700;color:var(--verde);white-space:nowrap}
 .t-result-val-lg{font-size:28px}
 .t-result-highlight{background:var(--verde-osc);color:#fff;border-radius:var(--radio);padding:22px 24px;margin-top:18px}
 .t-result-highlight .t-result-label{color:rgba(255,255,255,.88)}
 .t-result-highlight .t-result-val{color:#fff}
 
-/* ---- scorecard / quiz ---- */
-.t-quiz-progress{height:6px;background:var(--salvia);border-radius:100px;margin-bottom:32px;overflow:hidden}
-.t-quiz-bar{height:100%;background:var(--verde);border-radius:100px;transition:width .25s ease}
+/* ---- evaluación (/scorecard) ---- */
+.t-resultado{display:grid;grid-template-columns:1fr 1.5fr;gap:22px;align-items:start}
 .t-option{
   display:block;width:100%;text-align:left;padding:16px 20px;margin-bottom:10px;
   background:var(--blanco);border:1px solid var(--borde);border-radius:var(--radio);
@@ -410,7 +430,7 @@ textarea.t-input{resize:vertical}
 .taller p:has(>a.t-enlace){text-wrap:pretty}
 
 /* etiqueta dentro del titular: se ve igual que cuando va arriba, suelta */
-.taller h1>.t-eyebrow{display:block;line-height:1.65;text-wrap:wrap;margin:0}
+.taller h1>.t-eyebrow{display:block;line-height:1.65;text-wrap:wrap;margin:0 0 14px}
 
 /* retrato + presentación en el hero */
 .t-persona{display:flex;align-items:center;gap:20px}
@@ -483,7 +503,7 @@ textarea.t-input{resize:vertical}
 }
 
 /* acordeón con botón: se abre también con el teclado */
-.t-acc-item>h3{font-size:16.5px;font-weight:600;line-height:1.35}
+.taller .t-acc-titulo{font-size:16.5px;font-weight:600;line-height:1.35;letter-spacing:1.5px;text-wrap:wrap}
 .taller button.t-acc-head{
   width:100%;background:none;border:0;text-align:left;
   font:inherit;letter-spacing:inherit;color:inherit;
@@ -491,6 +511,17 @@ textarea.t-input{resize:vertical}
 .taller button.t-acc-head:focus-visible{outline-offset:-3px;border-radius:var(--radio)}
 .t-acc-body p + p{margin-top:10px}
 .t-acc-flecha::before{content:'⌄'}
+
+/* ---- aviso para pedir permiso de medir (src/components/Medicion.jsx) ---- */
+.t-aviso{
+  position:fixed;left:20px;bottom:20px;z-index:95;
+  width:min(430px,100% - 88px); /* deja libre la columna del botón de WhatsApp */
+  background:var(--blanco);border:1px solid var(--borde);border-radius:var(--radio);
+  box-shadow:0 20px 48px -20px rgba(37,44,40,.45);padding:18px 20px;
+}
+.t-aviso p{font-size:14.5px;line-height:1.55;color:var(--tinta-2)}
+.t-aviso-botones{display:flex;gap:10px;margin-top:14px}
+.taller .t-aviso .t-btn,.taller .t-aviso .t-btn-ghost{flex:1;padding:12px 14px;font-size:14.5px}
 
 /* ---- responsive ---- */
 @media (max-width:980px){
@@ -509,13 +540,27 @@ textarea.t-input{resize:vertical}
   .t-cacao{right:auto;left:-28px;bottom:-22%;transform:scaleX(-1)}
   .t-tablilla-pie{padding-right:0;padding-left:88px}
 }
-@media (max-width:820px){
+@media (max-width:980px){
+  .t-nav-in{gap:18px}
+  .t-links{gap:16px}
+}
+@media (max-width:900px){
   .t-links,.t-navcta{display:none}
   .t-burger{display:flex}
 }
+@media (max-width:820px){
+  /* en celular y tableta solo queda el botón de WhatsApp */
+  .chat-escritorio{display:none}
+  .t-resultado{grid-template-columns:1fr}
+  .t-aviso{left:12px;bottom:12px;padding:14px 16px}
+  .taller .t-aviso .t-btn,.taller .t-aviso .t-btn-ghost{padding:12px 6px}
+}
 @media (max-width:700px){
   .taller{font-size:16.5px}
-  .t-hero{padding:52px 0 60px}
+  /* el botón principal cabe en la primera pantalla de un celular común (360 × 640 visibles) */
+  .t-hero{padding:36px 0 56px}
+  .taller h1{font-size:clamp(30px,8.6vw,34px);margin-bottom:18px}
+  .t-persona .t-lead{font-size:16.5px;line-height:1.6}
   .t-sec,.t-metodo{padding:60px 0}
   .t-grid2,.t-grid3,.t-grid4,.t-blog-grid{grid-template-columns:1fr}
   .t-form-row2{grid-template-columns:1fr}

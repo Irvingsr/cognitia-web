@@ -1,5 +1,8 @@
 import { Link } from 'react-router-dom'
-import { WHATSAPP_URL } from '../data/contacto'
+import { whatsappCon, CALENDLY_URL, UBICACION } from '../data/contacto'
+
+const POR_WHATSAPP = whatsappCon('Hola, Irving. Vengo de tu sitio y quiero platicar sobre mi negocio.')
+const DESDE_PLAYA = whatsappCon('Hola, Irving. Tengo un negocio en Playa del Carmen y quiero platicar contigo.')
 
 /**
  * Home — dirección visual "Taller".
@@ -12,6 +15,10 @@ import { WHATSAPP_URL } from '../data/contacto'
  * El método IFC se describe según la definición oficial interna
  * (`00_Archivo/02_IFC_Definicion_Oficial.md`): tres áreas de fricción —
  * atención, seguimiento y conversión — no los cuatro pasos de la maqueta.
+ *
+ * El título de la página (seo.js) sigue siendo el de Playa del Carmen porque ahí aparece en
+ * los primeros lugares de Google. Quien está en Tabasco pasa a /comalcalco, que es la
+ * página hecha para pedir la visita.
  */
 
 const SERVICIOS = [
@@ -60,22 +67,24 @@ export default function Home() {
       <section className="t-hero" id="inicio">
         <div className="t-wrap t-hero-in">
           <div className="t-hero-txt">
-            <p className="t-eyebrow">Consultoría en automatización de procesos · Playa del Carmen</p>
-            <h1>Te ayudo a saber qué mejorar antes de invertir en tecnología</h1>
+            {/* La etiqueta va dentro del h1: así el titular lleva el servicio y las ciudades,
+                que es lo que buscan, sin cambiar cómo se ve. */}
+            <h1>
+              <span className="t-eyebrow">Consultoría en automatización de procesos en Tabasco y <span style={{ whiteSpace: 'nowrap' }}>Playa del Carmen</span></span>{' '}
+              Que no se te vaya un cliente por contestar tarde
+            </h1>
             <p className="t-lead">
-              Muchos negocios compran herramientas antes de entender qué los está frenando.
-              Trabajo al revés: primero entendemos cómo opera tu empresa y qué le cuesta
-              tiempo o clientes; después decidimos si hace falta tecnología, y cuál.
+              Reviso contigo cómo llega cada cliente, quién le contesta y dónde se queda
+              esperando. Después decidimos qué arreglar primero y si hace falta tecnología.
             </p>
             <div className="t-actions">
-              <Link to="/contacto" className="t-btn">Cuéntame sobre tu negocio</Link>
-              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="t-btn-ghost">
+              <a href={POR_WHATSAPP} target="_blank" rel="noreferrer" className="t-btn">
                 Escríbeme por WhatsApp
               </a>
+              <Link to="/comalcalco" className="t-btn-ghost">Visita gratis en Tabasco</Link>
             </div>
             <p className="t-micro">
-              Empezamos con una conversación para entender tu caso. Si el diagnóstico no es
-              lo que necesitas, te lo digo.
+              Trabajas directamente conmigo, Irving de los Santos. Si no puedo ayudarte, te lo digo.
             </p>
           </div>
 
@@ -96,6 +105,45 @@ export default function Home() {
             </picture>
             <figcaption>Taller para dueños de negocio · Playa del Carmen</figcaption>
           </figure>
+        </div>
+      </section>
+
+      {/* ---------------- Primer paso según la ciudad ---------------- */}
+      <section className="t-sec t-sec-sm" id="donde">
+        <div className="t-wrap">
+          <div className="t-head">
+            <h2>¿Dónde está tu negocio?</h2>
+            <p className="t-sub">El primer paso no tiene costo. Cambia según la ciudad.</p>
+          </div>
+
+          <div className="t-grid3">
+            <Link to="/comalcalco" className="t-quickcard">
+              <span className="t-quickrule" />
+              <div>
+                <h3 className="t-quicktitle">Comalcalco, la Chontalpa y Villahermosa</h3>
+                <p className="t-quicksub">Te visito 30 minutos en tu negocio y te digo qué arreglaría primero.</p>
+                <p className="t-quicklink">Ver la visita gratis →</p>
+              </div>
+            </Link>
+
+            <a href={DESDE_PLAYA} target="_blank" rel="noreferrer" className="t-quickcard">
+              <span className="t-quickrule" />
+              <div>
+                <h3 className="t-quicktitle">Playa del Carmen</h3>
+                <p className="t-quicksub">Atiendo a distancia y hago visitas en persona con cita previa.</p>
+                <p className="t-quicklink">Escribir por WhatsApp →</p>
+              </div>
+            </a>
+
+            <a href={CALENDLY_URL} target="_blank" rel="noreferrer" className="t-quickcard">
+              <span className="t-quickrule" />
+              <div>
+                <h3 className="t-quicktitle">Otra ciudad de México</h3>
+                <p className="t-quicksub">Hablamos 30 minutos por videollamada. Eliges el horario en la agenda.</p>
+                <p className="t-quicklink">Ver horarios →</p>
+              </div>
+            </a>
+          </div>
         </div>
       </section>
 
@@ -183,10 +231,10 @@ export default function Home() {
                 lo estaban esperando. Ese estándar es el origen del IFC.
               </p>
               <p>
-                Trabajo desde Playa del Carmen, presencial en la Riviera Maya y en remoto para
-                el resto del país.
+                Trabajo desde {UBICACION}. Visito negocios en la Chontalpa y Villahermosa, voy a
+                Playa del Carmen con cita previa y atiendo al resto del país por videollamada.
               </p>
-              <Link to="/contacto" className="t-btn">Cuéntame sobre tu negocio</Link>
+              <a href={POR_WHATSAPP} target="_blank" rel="noreferrer" className="t-btn">Escríbeme por WhatsApp</a>
             </div>
 
             <figure className="t-grupo">
@@ -222,10 +270,10 @@ export default function Home() {
             también te lo digo.
           </p>
           <div className="t-actions">
-            <Link to="/contacto" className="t-btn t-btn-claro">Cuéntame sobre tu negocio</Link>
-            <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="t-btn-ghost t-ghost-claro">
+            <a href={POR_WHATSAPP} target="_blank" rel="noreferrer" className="t-btn t-btn-claro">
               Escríbeme por WhatsApp
             </a>
+            <Link to="/contacto" className="t-btn-ghost t-ghost-claro">Prefiero el formulario</Link>
           </div>
         </div>
       </section>

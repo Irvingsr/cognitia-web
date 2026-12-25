@@ -20,7 +20,30 @@ export function whatsappCon(mensaje) {
 }
 
 export const EMAIL = 'irvingsr@cognitiamx.com'
-export const UBICACION = 'Playa del Carmen, Q. Roo'
+
+/** Agenda para la llamada de 30 minutos. */
+export const CALENDLY_URL = 'https://calendly.com/irvingsr-cognitiamx/llamada-de-consultoria-cognitia-30-min'
+
+/** Ciudad base. Debe coincidir con la ficha de Google y con el schema de index.html. */
+export const UBICACION = 'Comalcalco, Tabasco'
+
+/**
+ * Dónde se ofrece la visita gratis de 30 minutos. Es la misma zona de servicio que la
+ * ficha de Google, el schema de index.html, el chat (server/chat-instrucciones.js) y el
+ * asistente de WhatsApp: si cambia una, cambian todas.
+ */
+export const ZONA_VISITA = ['Comalcalco', 'Cárdenas', 'Cunduacán', 'Huimanguillo', 'Paraíso', 'Villahermosa']
+export const ZONA_TEXTO = `${ZONA_VISITA.slice(0, -1).join(', ')} y ${ZONA_VISITA.slice(-1)}`
+
+/** Botones que piden la visita: el mensaje ya va escrito y la persona solo llena tres renglones. */
+export const VISITA_URL = whatsappCon(
+  [
+    'Hola, Irving. Quiero mi visita gratis de 30 minutos.',
+    'Mi nombre: ',
+    'Mi negocio y a qué se dedica: ',
+    'Municipio: ',
+  ].join('\n')
+)
 
 /**
  * Datos legales: nombre y domicilio fiscal tal como los trae la Constancia de

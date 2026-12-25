@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
-import { whatsappCon } from '../data/contacto'
+import { whatsappCon, VISITA_URL } from '../data/contacto'
 
 /**
  * Botón flotante de WhatsApp con mensaje según el contexto.
@@ -16,18 +16,21 @@ import { whatsappCon } from '../data/contacto'
 /** Mensaje por ruta. La clave es el inicio de la ruta. */
 const POR_RUTA = [
   ['/diagnostico', 'Hola Irving, estaba viendo el Diagnóstico Estratégico y quiero saber cómo funciona para mi negocio.'],
-  ['/scorecard',   'Hola Irving, hice la evaluación de procesos en tu sitio y me gustaría platicar los resultados.'],
+  ['/scorecard',   'Hola Irving, estaba haciendo la evaluación de tu sitio y tengo una duda sobre mi negocio.'],
   ['/servicios',   'Hola Irving, vi tus servicios y quiero saber cuál le queda mejor a mi negocio.'],
   ['/calculadora', 'Hola Irving, usé la calculadora de tu sitio y quiero entender qué se puede automatizar en mi caso.'],
   ['/contacto',    'Hola Irving, quiero platicar sobre mi negocio y ver si puedes ayudarme.'],
   ['/manifiesto',  'Hola Irving, leí cómo trabajas y me gustaría platicar sobre mi negocio.'],
   ['/blog',        'Hola Irving, estaba leyendo un artículo de tu blog y me surgió una duda sobre mi negocio.'],
-  ['/comalcalco',  'Hola, Irving. Vi la página de Cognitia para Comalcalco y me interesa la consultoría presencial para mi negocio.'],
 ]
+
+/** Páginas donde el botón pide la visita gratis, con el mismo mensaje que su botón principal. */
+const CON_VISITA = ['/comalcalco']
 
 /** Mensaje por sección dentro del inicio. */
 const POR_SECCION = {
   inicio:    'Hola Irving, vengo de tu sitio y quiero platicar sobre mi negocio.',
+  donde:     'Hola Irving, vengo de tu sitio y quiero saber cuál es el primer paso en mi ciudad.',
   servicios: 'Hola Irving, estaba viendo en qué acompañas y quiero saber cuál aplica a mi caso.',
   metodo:    'Hola Irving, leí sobre el Índice de Fricción Cognitiva y quiero saber cómo se aplicaría a mi negocio.',
   conmigo:   'Hola Irving, quiero platicar directamente contigo sobre mi negocio.',
@@ -70,13 +73,13 @@ export default function WhatsAppFlotante() {
   // Al cambiar de ruta, volvemos al mensaje de entrada del inicio.
   useEffect(() => { setSeccion('inicio') }, [pathname])
 
-  const mensaje = esInicio
-    ? (POR_SECCION[seccion] || GENERICO)
-    : mensajeDeRuta(pathname)
+  const href =
+    CON_VISITA.includes(pathname) ? VISITA_URL
+    : whatsappCon(esInicio ? (POR_SECCION[seccion] || GENERICO) : mensajeDeRuta(pathname))
 
   return (
     <a
-      href={whatsappCon(mensaje)}
+      href={href}
       target="_blank"
       rel="noreferrer"
       className="wa-flotante"
@@ -102,9 +105,10 @@ export default function WhatsAppFlotante() {
           box-shadow:0 8px 24px rgba(37,211,102,.48), 0 2px 6px rgba(0,0,0,.2);
         }
         .wa-flotante:focus-visible{ outline:3px solid #128C7E; outline-offset:3px; }
-        @media (max-width:700px){
-          .wa-flotante{ right:20px; bottom:84px; width:50px; height:50px; }
-          .wa-flotante svg{ width:24px; height:24px; }
+        /* En celular el chat no se muestra: este botón baja a la esquina para no tapar el texto. */
+        @media (max-width:820px){
+          .wa-flotante{ right:16px; bottom:16px; width:52px; height:52px; }
+          .wa-flotante svg{ width:25px; height:25px; }
         }
         @media (prefers-reduced-motion:reduce){
           .wa-flotante{ transition:none; }

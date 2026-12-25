@@ -37,7 +37,7 @@ const NO_ES_PARA = [
 const NO_INCLUYE = [
   { t: 'No es la implementación', d: 'El diagnóstico define qué hacer y en qué orden. Construir lo priorizado es una etapa aparte.' },
   { t: 'No es una auditoría técnica de sistemas', d: 'Analizamos la operación y sus procesos, no una revisión de infraestructura o de código.' },
-  { t: 'No es el Scorecard gratuito', d: 'El Scorecard es una evaluación inicial de dos minutos. El Diagnóstico Estratégico es una intervención con entregable.' },
+  { t: 'No es la evaluación gratuita', d: 'La evaluación es una primera lectura de dos minutos. El Diagnóstico Estratégico es una intervención con entregable.' },
 ]
 
 export default function Diagnostico() {

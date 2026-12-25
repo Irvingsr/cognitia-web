@@ -1,4 +1,5 @@
 import { EMAIL, NOMBRE_LEGAL, DOMICILIO_FISCAL } from '../data/contacto'
+import { GA4_ID, PREGUNTAR } from '../lib/medicion'
 
 // Aviso de Privacidad Integral (Ley Federal de Protección de Datos Personales en
 // Posesión de los Particulares, DOF 20-mar-2025). Si cambia qué datos recoge el sitio
@@ -6,7 +7,7 @@ import { EMAIL, NOMBRE_LEGAL, DOMICILIO_FISCAL } from '../data/contacto'
 // la fecha de ACTUALIZADO. Nombre y domicilio: src/data/contacto.js (datos legales).
 const RESPONSABLE = NOMBRE_LEGAL
 const DOMICILIO = DOMICILIO_FISCAL
-const ACTUALIZADO = '12 de diciembre de 2026'
+const ACTUALIZADO = '24 de diciembre de 2026'
 
 export default function Privacidad() {
   const mail = <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
@@ -41,12 +42,15 @@ export default function Privacidad() {
             <p>Solo pedimos los datos necesarios para atenderte:</p>
             <ul>
               <li>
-                <strong>Formulario de contacto:</strong> nombre, correo electrónico, teléfono
-                (opcional), nombre de tu negocio (opcional) y el mensaje que nos escribes.
+                <strong>Formulario de contacto:</strong> nombre, número de WhatsApp, correo
+                electrónico (opcional), negocio y ciudad (opcional) y el mensaje que nos escribes.
               </li>
               <li>
                 <strong>Asistente de chat del sitio:</strong> nombre, número de WhatsApp,
-                correo electrónico (opcional) y el contenido de la conversación.
+                correo electrónico (opcional) y el contenido de la conversación. Si usas el
+                micrófono, tu navegador convierte tu voz en texto; algunos navegadores lo hacen
+                con un servicio en línea de su fabricante. Nosotros no recibimos el audio, solo
+                el texto que envías.
               </li>
               <li>
                 <strong>WhatsApp, correo o llamada:</strong> los datos que tú decidas
@@ -56,8 +60,8 @@ export default function Privacidad() {
             <p>
               No solicitamos datos personales sensibles (por ejemplo, de salud, creencias o
               datos financieros). Te pedimos no incluirlos en tus mensajes ni en el chat. La
-              evaluación gratuita y la calculadora del sitio funcionan en tu navegador y no
-              envían ni guardan tus respuestas.
+              evaluación gratuita y la calculadora del sitio funcionan en tu navegador: no
+              guardamos tus respuestas. Solo nos llegan si tú decides enviarlas por WhatsApp.
             </p>
 
             <h2>3. Para qué usamos tus datos</h2>
@@ -94,9 +98,20 @@ export default function Privacidad() {
                 para generar sus respuestas y un resumen para nuestro seguimiento.
               </li>
               <li><strong>Calendly:</strong> agenda de llamadas, si decides reservar una.</li>
+              {GA4_ID && (
+                <li>
+                  <strong>Google Analytics:</strong> estadísticas de uso del sitio, solo si
+                  aceptas (ver la sección 7).
+                </li>
+              )}
               <li>
                 <strong>WhatsApp (Meta) y nuestro proveedor de correo electrónico:</strong>{' '}
                 para comunicarnos contigo.
+              </li>
+              <li>
+                <strong>Vocero y OpenRouter:</strong> si nos escribes por WhatsApp, al inicio te
+                contesta un asistente automático. Vocero guarda la conversación y OpenRouter la
+                procesa para redactar las respuestas y pasar a texto las notas de voz.
               </li>
             </ul>
             <p>
@@ -132,11 +147,35 @@ export default function Privacidad() {
               solicitud o continuar el servicio.
             </p>
 
-            <h2>7. Cookies y tecnologías de rastreo</h2>
-            <p>
-              Este sitio no utiliza cookies de publicidad ni herramientas de analítica que te
-              identifiquen. Si en el futuro lo hacemos, lo informaremos aquí.
-            </p>
+            <h2 id="cookies" style={{ scrollMarginTop: 100 }}>7. Cookies y tecnologías de rastreo</h2>
+            {GA4_ID ? (
+              <>
+                <p>
+                  Este sitio no utiliza cookies de publicidad. Usa Google Analytics para saber
+                  qué páginas se visitan y qué botones se usan, y <strong>solo si lo
+                  aceptas</strong> en el aviso que aparece al entrar. Si no lo aceptas, no se
+                  carga.
+                </p>
+                <p>
+                  Si lo aceptas, Google guarda en tu navegador cookies propias de este sitio
+                  (su nombre empieza con _ga) y recibe datos como la página visitada, el tipo de
+                  dispositivo y tu ubicación aproximada. No le enviamos tu nombre, tu teléfono,
+                  tu correo ni lo que escribes en el sitio.
+                </p>
+                <p>
+                  Puedes cambiar tu decisión cuando quieras:{' '}
+                  <button type="button" className="t-btn-texto" onClick={() => window.dispatchEvent(new Event(PREGUNTAR))}>
+                    volver a elegir
+                  </button>
+                  . Si la retiras, dejamos de medir y borramos esas cookies.
+                </p>
+              </>
+            ) : (
+              <p>
+                Este sitio no utiliza cookies de publicidad ni herramientas de analítica que te
+                identifiquen. Si en el futuro lo hacemos, lo informaremos aquí.
+              </p>
+            )}
 
             <h2>8. Cambios a este aviso</h2>
             <p>

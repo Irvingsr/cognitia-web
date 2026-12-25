@@ -18,7 +18,7 @@ export default function TallerFoot() {
           <Link to="/manifiesto">Manifiesto</Link>
           <Link to="/diagnostico">Diagnóstico Estratégico</Link>
           <Link to="/scorecard">Evaluación gratuita</Link>
-          <Link to="/calculadora">Calculadora ROI</Link>
+          <Link to="/calculadora">Calculadora de tareas</Link>
           <Link to="/blog">Blog</Link>
           <Link to="/contacto">Contacto</Link>
         </div>
@@ -29,7 +29,7 @@ export default function TallerFoot() {
           <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
           <span>{UBICACION}</span>
           {/* Página de zona: se enlaza desde todo el sitio en cuanto deja de estar en prueba. */}
-          {!seo['/comalcalco'].noindex && <Link to="/comalcalco">Comalcalco, Tabasco</Link>}
+          {!seo['/comalcalco'].noindex && <Link to="/comalcalco">Consultoría en Comalcalco</Link>}
           <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">WhatsApp</a>
         </div>
 

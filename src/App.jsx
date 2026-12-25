@@ -3,6 +3,8 @@ import TallerNav from './components/TallerNav'
 import TallerFoot from './components/TallerFoot'
 import ChatWidget from './components/ChatWidget'
 import WhatsAppFlotante from './components/WhatsAppFlotante'
+import AlNavegar from './components/AlNavegar'
+import Medicion from './components/Medicion'
 import Seo from './components/Seo'
 import Home from './pages/Home'
 import Servicios from './pages/Servicios'
@@ -29,6 +31,7 @@ export default function App() {
   return (
     <div className="taller">
       <Seo />
+      <AlNavegar />
       {/* Primer Tab de la página: lleva al contenido sin recorrer el menú. Es un <a> normal
           (no <Link>): el navegador mueve el foco a <main>, que por eso lleva tabIndex -1. */}
       <a className="t-salto" href="#contenido">Saltar al contenido</a>
@@ -53,6 +56,8 @@ export default function App() {
       <TallerFoot />
       <ChatWidget />
       <WhatsAppFlotante />
+      {/* Va al final: cuando mide la visita, la página ya puso su título (ver Seo y BlogPost). */}
+      <Medicion />
     </div>
   )
 }

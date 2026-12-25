@@ -1,3 +1,11 @@
+import { mismoSitio } from '../server/comun.js'
+import { INSTRUCCIONES } from '../server/chat-instrucciones.js'
+
+// El modelo, el largo de la respuesta y las instrucciones se deciden aquí. Lo que mande el
+// navegador, aparte de la conversación, se ignora.
+const MODELO = 'claude-haiku-4-5'
+const MAX_TOKENS = 400
+
 // Rate limiting en memoria (se resetea por cada instancia serverless)
 const rateMap = new Map()
 const RATE_LIMIT = 10      // máx requests
@@ -23,10 +31,13 @@ function sanitizeText(str, maxLen = 2000) {
 }
 
 function validateMessages(messages) {
-  if (!Array.isArray(messages)) return false
+  if (!Array.isArray(messages) || messages.length === 0) return false
   if (messages.length > 20) return false  // máx historial
+  // El último turno es de la persona. Si fuera del asistente, el modelo lo tomaría como el
+  // inicio de su propia respuesta y cualquiera podría dictársela.
+  if (messages[messages.length - 1]?.role !== 'user') return false
   return messages.every(m =>
-    typeof m === 'object' &&
+    m && typeof m === 'object' &&
     ['user', 'assistant'].includes(m.role) &&
     typeof m.content === 'string' &&
     m.content.length <= 2000
@@ -42,6 +53,10 @@ export default async function handler(req, res) {
   // Headers de seguridad
   res.setHeader('X-Content-Type-Options', 'nosniff')
   res.setHeader('X-Frame-Options', 'DENY')
+
+  if (!mismoSitio(req)) {
+    return res.status(403).json({ error: 'Origen no permitido' })
+  }
 
   // Rate limiting por IP
   const ip = req.headers['x-forwarded-for']?.split(',')[0]?.trim() || req.socket?.remoteAddress || 'unknown'
@@ -60,16 +75,7 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Content-Type inválido' })
   }
 
-  const { model, max_tokens, system, messages } = req.body || {}
-
-  // Validar modelo (solo permitir modelos Anthropic autorizados)
-  const ALLOWED_MODELS = ['claude-haiku-4-5', 'claude-sonnet-4-6']
-  if (!ALLOWED_MODELS.includes(model)) {
-    return res.status(400).json({ error: 'Modelo no permitido' })
-  }
-
-  // Limitar max_tokens
-  const safeTokens = Math.min(Number(max_tokens) || 300, 500)
+  const { messages } = req.body || {}
 
   // Validar y sanitizar mensajes
   if (!validateMessages(messages)) {
@@ -81,11 +87,6 @@ export default async function handler(req, res) {
     content: sanitizeText(m.content),
   }))
 
-  // Sanitizar system prompt (solo usamos el nuestro, ignoramos el del cliente si es muy largo)
-  const systemPrompt = typeof system === 'string' && system.length < 12000
-    ? sanitizeText(system, 12000)
-    : 'Eres el asistente de COGNITIA. Responde en español.'
-
   try {
     const response = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
@@ -95,9 +96,9 @@ export default async function handler(req, res) {
         'anthropic-version': '2023-06-01',
       },
       body: JSON.stringify({
-        model,
-        max_tokens: safeTokens,
-        system: systemPrompt,
+        model: MODELO,
+        max_tokens: MAX_TOKENS,
+        system: INSTRUCCIONES,
         messages: cleanMessages,
       }),
     })
@@ -110,7 +111,9 @@ export default async function handler(req, res) {
       return res.status(status).json({ error: 'Error al procesar tu mensaje' })
     }
 
-    return res.status(200).json(data)
+    // Solo sale el texto, en la misma forma que ya lee el chat
+    const texto = data.content?.find(b => b.type === 'text')?.text || ''
+    return res.status(200).json({ content: [{ type: 'text', text: texto }] })
   } catch {
     return res.status(502).json({ error: 'Error de conexión. Intenta de nuevo.' })
   }

@@ -9,7 +9,7 @@ export const SITE_URL = 'https://www.cognitiamx.com'
 export const SITE_NAME = 'Cognitia'
 // La marca ?v= obliga a WhatsApp, Facebook y LinkedIn a pedir la imagen otra vez (la guardan por
 // dirección). Al cambiar public/og-image.jpg, subir el número aquí y en index.html.
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.jpg?v=2`
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.jpg?v=3`
 
 /** Construye una URL absoluta y canónica a partir de una ruta. */
 export function absoluteUrl(path = '/') {
@@ -21,7 +21,7 @@ export const seo = {
   '/': {
     title: 'Consultoría en automatización en Playa del Carmen | Cognitia',
     description:
-      'Que ningún cliente se te pierda por responder tarde o por olvidar un seguimiento. Diagnóstico y automatización de procesos para negocios en Playa del Carmen.',
+      'Que ningún cliente se te vaya por contestar tarde o por olvidar un seguimiento. Consultoría en automatización para negocios en Playa del Carmen y Tabasco.',
   },
   '/diagnostico': {
     title: 'Diagnóstico de procesos para tu negocio | Cognitia',
@@ -31,7 +31,7 @@ export const seo = {
   '/scorecard': {
     title: 'Evaluación gratuita de tus procesos | Cognitia',
     description:
-      'Responde unas preguntas y descubre en qué punto está tu negocio. Es una evaluación inicial: no sustituye al Diagnóstico Estratégico Cognitia.',
+      'Marca lo que pasa en tu negocio y mira por dónde empezar, en dos minutos. Es una evaluación inicial: no sustituye al Diagnóstico Estratégico.',
   },
   '/servicios': {
     title: 'Automatización de procesos y seguimiento comercial | Cognitia',
@@ -41,12 +41,12 @@ export const seo = {
   '/contacto': {
     title: 'Contacta a Cognitia | Consultoría en automatización de procesos',
     description:
-      'Cuéntanos qué quieres mejorar en tu negocio. Respondemos por WhatsApp o correo y te decimos si podemos ayudarte.',
+      'Cuéntame qué se te está atorando en tu negocio. Escríbeme por WhatsApp, pide una visita gratis en Tabasco o agenda una llamada de 30 minutos.',
   },
   '/calculadora': {
-    title: 'Calculadora ROI de automatización | Cognitia',
+    title: 'Calculadora de tareas repetitivas para tu negocio | Cognitia',
     description:
-      'Estima de forma orientativa cuánto tiempo y cuántas oportunidades podrías estar perdiendo hoy. Punto de partida, no diagnóstico.',
+      'Calcula cuánto tiempo y dinero se van en tareas repetitivas con los números de tu negocio. Es un punto de partida, no un diagnóstico.',
   },
   '/blog': {
     title: 'Blog de automatización de procesos para negocios | Cognitia',
@@ -76,10 +76,10 @@ export const seo = {
   '/comalcalco': {
     title: 'Consultoría de negocios en Comalcalco, Tabasco | Cognitia',
     description:
-      'Consultoría de negocios en Comalcalco, Tabasco. Te visito para revisar con tu equipo qué clientes siguen esperando respuesta. Primera conversación gratis.',
-    image: `${SITE_URL}/og-comalcalco.jpg`,
+      'Consultoría de negocios en Comalcalco, Tabasco. Te visito 30 minutos en tu negocio, gratis, y te digo qué arreglar primero para no perder clientes.',
+    image: `${SITE_URL}/og-comalcalco.jpg?v=2`,
     imageAlt: 'Cognitia: consultoría de negocios en Comalcalco, Tabasco',
-    updated: '2026-12-20',
+    updated: '2026-12-24',
   },
 }
 
