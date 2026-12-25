@@ -72,7 +72,7 @@ const VISITA = [
 const DESPUES = [
   {
     titulo: 'Mandas el mensaje',
-    desc: 'Ya va escrito. Solo agregas tu nombre, tu negocio y tu municipio.',
+    desc: 'Ya va escrito. Solo agregas tu nombre, tu negocio, tu municipio y el día que te acomoda.',
   },
   {
     titulo: 'Confirmo el día',

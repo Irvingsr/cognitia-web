@@ -35,8 +35,12 @@ export const UBICACION = 'Comalcalco, Tabasco'
 export const ZONA_VISITA = ['Comalcalco', 'Cárdenas', 'Cunduacán', 'Huimanguillo', 'Paraíso', 'Villahermosa']
 export const ZONA_TEXTO = `${ZONA_VISITA.slice(0, -1).join(', ')} y ${ZONA_VISITA.slice(-1)}`
 
-/** Botones que piden la visita: el mensaje ya va escrito y la persona solo llena tres renglones. */
-const visita = (tema = '', ultimo = 'Municipio: ') =>
+/**
+ * Botones que piden la visita: el mensaje ya va escrito y la persona solo llena tres renglones.
+ * El día va incluido a propósito: con él, el asistente de WhatsApp le avisa a Irving en cuanto
+ * llega el mensaje (7 de 7 ensayos, 24 y 25-dic-2026); sin él casi siempre lo pregunta antes (6 de 8).
+ */
+const visita = (tema = '', ultimo = 'Mi municipio y el día que me acomoda: ') =>
   whatsappCon(
     [
       `Hola, Irving. Quiero mi visita gratis de 30 minutos${tema}.`,
