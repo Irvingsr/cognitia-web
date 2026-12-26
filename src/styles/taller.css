@@ -431,6 +431,8 @@ textarea.t-input{resize:vertical}
 
 /* ---- página de zona (Comalcalco): presentación, tablilla de pendientes y dibujo ---- */
 .t-ancla{scroll-margin-top:44px}
+/* una tarjeta no trae margen propio arriba: baja lo que mide la cabecera fija (74px) y un respiro */
+.t-ancla-tarjeta{scroll-margin-top:98px}
 /* al regresar con el teclado, la cabecera fija no tapa lo que tiene el foco */
 .taller main :is(a,button,input,select,textarea),.t-foot a{scroll-margin-top:90px}
 
@@ -639,7 +641,7 @@ textarea.t-input{resize:vertical}
   .t-actions{flex-direction:column;align-items:stretch}
   .t-actions .t-btn,.t-actions .t-btn-ghost{width:100%}
   /* un botón de texto largo ya no ensancha la página en pantallas angostas: baja a dos renglones */
-  .taller .t-btn,.taller .t-btn-ghost{white-space:normal;text-align:center;line-height:1.25}
+  .taller .t-btn,.taller .t-btn-ghost{white-space:normal;text-align:center;line-height:1.25;text-wrap:balance}
   .t-pregunta{font-size:18px;padding:20px 22px}
   .t-cta{padding:60px 0}
   .t-persona{gap:14px}

@@ -60,11 +60,11 @@ export default function TallerNav() {
                 <span className="t-navpanel-t">Consultoría y diagnóstico</span>
                 <span className="t-navpanel-d">Identifico qué frena tus resultados y te entrego un plan priorizado.</span>
               </Link>
-              <Link to="/contacto" className="t-navpanel-item">
+              <Link to="/servicios#implementacion" className="t-navpanel-item">
                 <span className="t-navpanel-t">Implementación y automatización</span>
                 <span className="t-navpanel-d">Construyo solo lo que te hace falta y lo dejo funcionando en tu negocio.</span>
               </Link>
-              <Link to="/contacto" className="t-navpanel-item">
+              <Link to="/servicios#capacitacion" className="t-navpanel-item">
                 <span className="t-navpanel-t">Capacitación del equipo</span>
                 <span className="t-navpanel-d">Talleres para usar Claude, ChatGPT y Gemini con criterio, no por moda.</span>
               </Link>
@@ -93,7 +93,7 @@ export default function TallerNav() {
 
           <div className="t-navitem">
             <Link to="/comalcalco" className="t-navlabel">
-              Visitas en Tabasco <span className="t-navchev" aria-hidden="true" />
+              Visitas gratis <span className="t-navchev" aria-hidden="true" />
             </Link>
             <div className="t-navpanel">
               <Link to="/comalcalco" className="t-navpanel-item">

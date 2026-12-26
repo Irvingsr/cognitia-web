@@ -3,7 +3,7 @@ import Comparar, { Datos } from '../components/Comparar'
 import PedirVisita from '../components/PedirVisita'
 import Preguntas from '../components/Preguntas'
 import Presentacion from '../components/Presentacion'
-import { whatsappCon, VISITA_GOOGLE_URL, ZONA_TEXTO, ZONA_VISITA } from '../data/contacto'
+import { whatsappCon, LLAMADA_URL, VISITA_GOOGLE_URL, ZONA_TEXTO, ZONA_VISITA } from '../data/contacto'
 import { schemaPagina } from '../lib/schemaPagina'
 
 /**
@@ -227,6 +227,11 @@ const PREGUNTAS = [
     a: ['Te contesta primero el asistente automático de Cognitia y pregunta lo que falte. El día y la hora los confirmo yo, en el mismo chat.'],
   },
   {
+    q: '¿Y si mi negocio está en otro municipio?',
+    a: [`La visita gratis es en ${ZONA_TEXTO}. En el resto de México lo vemos por videollamada, también sin costo.`],
+    mas: { antes: 'Puedes ', texto: 'pedir tu videollamada por WhatsApp', to: LLAMADA_URL, despues: '.' },
+  },
+  {
     q: '¿Qué necesitas de mí?',
     a: ['Tu horario, tu teléfono, lo que vendes y fotos reales. Si no tienes fotos, en la visita te digo cuáles tomar con tu celular.'],
   },
@@ -269,7 +274,10 @@ export default function GoogleMaps() {
               <PedirVisita url={VISITA_GOOGLE_URL} />
               <a href="#por-tu-cuenta" className="t-btn-ghost">Prefiero hacerlo yo</a>
             </div>
-            <p className="t-micro">En {ZONA_TEXTO}.</p>
+            <p className="t-micro">
+              Voy a {ZONA_TEXTO}. Si estás en otro lugar,{' '}
+              <a href={LLAMADA_URL} target="_blank" rel="noreferrer" className="t-enlace">lo vemos por videollamada</a>.
+            </p>
           </div>
 
           <Comparar titulo="Así te ve un cliente" versiones={VERSIONES} />

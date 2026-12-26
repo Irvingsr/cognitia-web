@@ -1,4 +1,4 @@
-import { VISITA_GOOGLE_URL, VISITA_URL, whatsappCon } from './contacto'
+import { LLAMADA_URL, VISITA_CRM_URL, VISITA_GOOGLE_URL, whatsappCon } from './contacto'
 
 // Índice de posts del blog de Cognitia
 // Para agregar un nuevo post:
@@ -9,6 +9,7 @@ import { VISITA_GOOGLE_URL, VISITA_URL, whatsappCon } from './contacto'
 // y el dateModified del schema; si no existe, se usa `date`.
 // `seoTitle` = título para Google cuando el del artículo pasa de 60 caracteres con « | Cognitia».
 // `cierre` = invitación propia al final del artículo; si no trae, sale la general de BlogPost.jsx.
+// `cierre.videollamada` = enlace para quien lee desde otra ciudad. Va cuando el botón pide la visita.
 
 export const posts = [
   {
@@ -26,6 +27,7 @@ export const posts = [
       texto: 'Vemos juntos tu ficha y lo que sale cuando alguien busca lo que vendes. Son 30 minutos: en Comalcalco, la Chontalpa y Villahermosa voy a tu negocio; en el resto de México lo vemos por videollamada.',
       boton: 'Pedir mi visita gratis',
       whatsapp: VISITA_GOOGLE_URL,
+      videollamada: LLAMADA_URL,
       enlace: 'Ver qué incluye',
       ruta: '/google-maps-y-pagina-web',
     },
@@ -44,7 +46,8 @@ export const posts = [
       titulo: 'Vemos si te hace falta un CRM, sin costo',
       texto: 'Revisamos el caso de un cliente al que atendieron por lo menos dos personas de tu equipo. Son 30 minutos: en Villahermosa, Comalcalco y la Chontalpa voy a tu negocio; en el resto de México lo vemos por videollamada.',
       boton: 'Pedir mi visita gratis',
-      whatsapp: VISITA_URL,
+      whatsapp: VISITA_CRM_URL,
+      videollamada: LLAMADA_URL,
       enlace: 'Ver la visita en Villahermosa',
       ruta: '/villahermosa',
     },

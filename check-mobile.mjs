@@ -2,7 +2,7 @@ import { chromium } from 'playwright';
 import path from 'path';
 import fs from 'fs';
 
-const BASE = 'https://cognitia-web-lemon.vercel.app';
+const BASE = 'https://www.cognitiamx.com';
 const OUT  = './mobile-screenshots';
 fs.mkdirSync(OUT, { recursive: true });
 

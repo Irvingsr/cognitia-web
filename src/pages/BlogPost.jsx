@@ -107,6 +107,14 @@ export default function BlogPost() {
               </a>
               <Link to={cierre.ruta} className="t-btn-ghost">{cierre.enlace}</Link>
             </div>
+            {cierre.videollamada && (
+              <p className="t-micro">
+                ¿Tu negocio está en otra ciudad?{' '}
+                <a href={cierre.videollamada} target="_blank" rel="noreferrer" className="t-enlace">
+                  Pide la videollamada por WhatsApp
+                </a>.
+              </p>
+            )}
           </div>
 
           <div style={{ marginTop: 40, paddingTop: 24, borderTop: '1px solid var(--borde)' }}>

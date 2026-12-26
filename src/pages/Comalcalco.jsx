@@ -181,7 +181,7 @@ const SCHEMA = schemaPagina({
     nombre: 'Consultoría de negocios en Comalcalco',
     tipo: 'Revisión del seguimiento a clientes',
     descripcion:
-      'Revisión presencial del seguimiento a clientes para negocios de Comalcalco, Tabasco: qué clientes esperan respuesta, quién atiende cada solicitud y a qué hora debe retomarla. La primera visita dura 30 minutos y no tiene costo.',
+      'Revisión del seguimiento a clientes, en el negocio o por videollamada, para negocios de Comalcalco y la Chontalpa, en Tabasco: qué clientes esperan respuesta, quién atiende cada solicitud y a qué hora debe retomarla. La primera visita dura 30 minutos y no tiene costo.',
     ciudades: ZONA_VISITA,
   },
   preguntas: PREGUNTAS,
@@ -529,7 +529,7 @@ export default function Comalcalco() {
                 src="/comalcalco/irving-de-los-santos-presentacion-1200.webp"
                 srcSet="/comalcalco/irving-de-los-santos-presentacion-750.webp 750w, /comalcalco/irving-de-los-santos-presentacion-1200.webp 1200w"
                 sizes="(max-width: 980px) 100vw, 55vw"
-                alt="Irving de los Santos durante una presentación sobre seguridad de datos."
+                alt="Irving de los Santos frente a una pantalla, con un control de presentación en la mano."
                 width="1200" height="800" loading="lazy" decoding="async"
                 style={{ aspectRatio: '3 / 2' }}
               />

@@ -18,6 +18,7 @@ const SERVICES = [
     ctaLabel: 'Ver el Diagnóstico Estratégico',
   },
   {
+    ancla: 'implementacion',
     label: 'Implementación',
     title: 'Automatización e integración de sistemas',
     desc: 'Construimos lo que haga falta, integrado a tu operación real. Si es algo concreto, como instalar un CRM, lo vemos en la primera visita o llamada y te enviamos el precio por escrito. Si hay que revisar toda la operación, empezamos por el Diagnóstico Estratégico.',
@@ -31,6 +32,7 @@ const SERVICES = [
     ctaLabel: 'Hablar de implementación',
   },
   {
+    ancla: 'capacitacion',
     label: 'Adopción y productividad',
     title: 'Capacitación del equipo',
     desc: 'Aprende a utilizar Claude, ChatGPT y Gemini en tareas reales de tu trabajo, para ganar tiempo y usarlas con criterio — no por moda.',
@@ -83,7 +85,8 @@ export default function Servicios() {
         <div className="t-wrap">
           <div className="t-grid2">
             {SERVICES.map((sv, i) => (
-              <article key={sv.title} className="t-card">
+              // `ancla`: el menú de escritorio lleva directo a esa tarjeta (TallerNav.jsx).
+              <article key={sv.title} id={sv.ancla} className={sv.ancla ? 't-card t-ancla-tarjeta' : 't-card'}>
                 <p className="t-quote">
                   {String(i + 1).padStart(2, '0')} · {sv.label}
                 </p>
