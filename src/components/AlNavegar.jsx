@@ -7,7 +7,7 @@ import { useLocation, useNavigationType } from 'react-router-dom'
  * Con Atrás y Adelante no se toca: el navegador regresa a donde estaba la persona.
  */
 export default function AlNavegar() {
-  const { pathname, hash } = useLocation()
+  const { pathname, hash, key } = useLocation()
   const tipo = useNavigationType()
   const primera = useRef(true)
 
@@ -17,7 +17,8 @@ export default function AlNavegar() {
     const destino = hash && document.getElementById(hash.slice(1))
     if (destino) destino.scrollIntoView({ behavior: 'instant' })
     else window.scrollTo({ top: 0, behavior: 'instant' })
-  }, [pathname, hash, tipo])
+    // `key` cambia en cada clic: así también baja quien repite el mismo enlace del menú.
+  }, [pathname, hash, tipo, key])
 
   return null
 }

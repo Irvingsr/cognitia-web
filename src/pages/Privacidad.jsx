@@ -180,6 +180,12 @@ export default function Privacidad() {
                 identifiquen. Si en el futuro lo hacemos, lo informaremos aquí.
               </p>
             )}
+            {/* Fuente: fonts.google.com/faq, apartado de privacidad (consultado el 25-dic-2026). */}
+            <p>
+              El tipo de letra del sitio se descarga de Google Fonts. Para enviarlo, Google recibe
+              tu dirección IP, qué navegador y sistema usas y desde qué sitio se pide; no guarda
+              cookies para eso.
+            </p>
 
             <h2>8. Cambios a este aviso</h2>
             <p>

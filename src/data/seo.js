@@ -41,7 +41,7 @@ export const seo = {
   '/contacto': {
     title: 'Contacta a Cognitia | Consultoría en automatización de procesos',
     description:
-      'Cuéntame qué se te está atorando en tu negocio. Escríbeme por WhatsApp, pide una visita gratis en Tabasco o una videollamada de 30 minutos.',
+      'Cuéntame qué se atora en tu negocio. Escríbeme por WhatsApp o pide 30 minutos sin costo: visita en la Chontalpa y Villahermosa, o videollamada.',
   },
   '/calculadora': {
     title: 'Calculadora de tareas repetitivas para tu negocio | Cognitia',

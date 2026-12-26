@@ -86,7 +86,7 @@ export default function Home() {
               <a href={POR_WHATSAPP} target="_blank" rel="noreferrer" className="t-btn">
                 Escríbeme por WhatsApp
               </a>
-              <Link to="/comalcalco" className="t-btn-ghost">Visita gratis en Tabasco</Link>
+              <Link to="/comalcalco" className="t-btn-ghost">Visita gratis en la Chontalpa y Villahermosa</Link>
             </div>
             <p className="t-micro">
               Trabajas directamente conmigo, Irving de los Santos. En WhatsApp te contesta primero
@@ -98,15 +98,15 @@ export default function Home() {
             <picture>
               <source
                 type="image/webp"
-                srcSet="/taller-hero-700.webp 700w, /taller-hero-1000.webp 1000w, /taller-hero-1600.webp 1600w"
+                srcSet="/taller-hero-700.webp 700w, /taller-hero-1000.webp 1000w, /taller-hero-1368.webp 1368w"
                 sizes="(max-width: 900px) 100vw, 52vw"
               />
               <img
-                src="/taller-hero-1600.jpg"
-                srcSet="/taller-hero-700.jpg 700w, /taller-hero-1000.jpg 1000w, /taller-hero-1600.jpg 1600w"
+                src="/taller-hero-1368.jpg"
+                srcSet="/taller-hero-700.jpg 700w, /taller-hero-1000.jpg 1000w, /taller-hero-1368.jpg 1368w"
                 sizes="(max-width: 900px) 100vw, 52vw"
-                alt="Irving de los Santos impartiendo un taller sobre herramientas digitales aplicadas a negocios, con un análisis de mercado proyectado en pantalla."
-                width="1600" height="900" loading="eager" decoding="async"
+                alt="Irving de los Santos impartiendo un taller para dueños de negocio."
+                width="1368" height="770" loading="eager" decoding="async"
               />
             </picture>
             <figcaption>Taller para dueños de negocio · Playa del Carmen</figcaption>
@@ -130,7 +130,7 @@ export default function Home() {
               <span className="t-quickrule" />
               <div>
                 <h3 className="t-quicktitle">Comalcalco y la Chontalpa</h3>
-                <p className="t-quicksub">Te visito 30 minutos en tu negocio y te digo qué arreglaría primero.</p>
+                <p className="t-quicksub">Te visito 30 minutos en Comalcalco, Cárdenas, Cunduacán, Huimanguillo o Paraíso, y te digo qué arreglaría primero.</p>
                 <p className="t-quicklink">Ver la visita gratis →</p>
               </div>
             </Link>
@@ -156,7 +156,7 @@ export default function Home() {
             <a href={LLAMADA_URL} target="_blank" rel="noreferrer" className="t-quickcard">
               <span className="t-quickrule" />
               <div>
-                <h3 className="t-quicktitle">Otra ciudad del país</h3>
+                <h3 className="t-quicktitle">Otro municipio o ciudad</h3>
                 <p className="t-quicksub">Hablamos 30 minutos por videollamada, sin costo. El horario lo eliges por WhatsApp.</p>
                 <p className="t-quicklink">Pedir mi videollamada →</p>
               </div>

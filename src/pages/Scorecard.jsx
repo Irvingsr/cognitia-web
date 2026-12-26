@@ -73,7 +73,8 @@ function areaPrincipal(marcados) {
 }
 
 const lectura = n =>
-  n <= 2 ? 'Son pocos puntos y se pueden corregir uno por uno, empezando por el que más se repite.'
+  n === 1 ? 'Es un solo punto. Puedes empezar a corregirlo esta semana.'
+  : n <= 2 ? 'Son pocos puntos y se pueden corregir uno por uno, empezando por el que más se repite.'
   : n <= 5 ? 'Varios pasos dependen de que alguien se acuerde. Conviene ordenarlos antes de comprar un sistema.'
   : 'Casi todo depende de la memoria y del tiempo de unas cuantas personas. Conviene elegir un solo punto para empezar.'
 

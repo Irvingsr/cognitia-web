@@ -33,7 +33,9 @@
 | Build con prerender | `npm run build` → `npx serve dist` |
 
 ### Ramas
-- `main`: producción. Volver atrás: Instant Rollback en Vercel o revertir la fusión.
+- `main`: producción. Volver atrás: revertir la fusión en GitHub (si fueron dos seguidas, las dos, de la
+  última a la primera). Instant Rollback en Vercel solo regresa a la publicación inmediata anterior (plan
+  gratuito) y, hasta que se deshace, Vercel deja de publicar lo que llega a `main`.
 - `sitio/…`: una rama por tarea. Flujo: commit → push (vista previa) → Irving revisa → PR a `main` →
   Irving dice "publícalo" → merge y verificación en vivo.
 - Las ramas anteriores (`diseno/home-taller`, `seo/…`, `brand/…`, `landing/…`) ya están en `main`.
@@ -217,8 +219,9 @@ Colores oficiales del logo: **morado `#7B5CF5`** + **azul `#5B8DEF`**. Fondo mar
   o llamada y se cotizan por escrito. El Diagnóstico Estratégico es para revisar toda la operación y tiene
   costo. Ningún texto debe decir que todo empieza por él.
 - **Zona de atención (24-dic-2026):** visita gratis de 30 minutos en Comalcalco, Cárdenas, Cunduacán,
-  Huimanguillo, Paraíso y Villahermosa; Playa del Carmen, a distancia y con visitas con cita; el resto de
-  México, por videollamada. Giros, con el mismo peso: refaccionarias y distribuidoras, clínicas y
+  Huimanguillo, Paraíso y Villahermosa; Playa del Carmen, primero por videollamada y en persona solo si
+  Irving lo confirma, avisando antes si se cobra; el resto de México, por videollamada. No escribir «visita
+  gratis en Tabasco»: son seis lugares, se dice «la Chontalpa y Villahermosa». Giros, con el mismo peso: refaccionarias y distribuidoras, clínicas y
   consultorios, empresas de servicios. La lista vive en `ZONA_VISITA` (`contacto.js`); si cambia, hay que
   igualar el schema de `index.html`, `server/chat-instrucciones.js`, el asistente de WhatsApp y la ficha de
   Google.

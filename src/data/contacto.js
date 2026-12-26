@@ -25,9 +25,10 @@ export const EMAIL = 'irvingsr@cognitiamx.com'
 export const UBICACION = 'Comalcalco, Tabasco'
 
 /**
- * Dónde se ofrece la visita gratis de 30 minutos. Es la misma zona de servicio que la
- * ficha de Google, el schema de index.html, el chat (server/chat-instrucciones.js) y el
- * asistente de WhatsApp: si cambia una, cambian todas.
+ * Dónde se ofrece la visita gratis de 30 minutos. Son los mismos seis lugares en la ficha de
+ * Google, el chat (server/chat-instrucciones.js), el asistente de WhatsApp y el schema de
+ * index.html, que además lleva Playa del Carmen y México porque ahí se atiende por videollamada.
+ * Si cambia uno, cambian todos.
  */
 export const ZONA_VISITA = ['Comalcalco', 'Cárdenas', 'Cunduacán', 'Huimanguillo', 'Paraíso', 'Villahermosa']
 export const ZONA_TEXTO = `${ZONA_VISITA.slice(0, -1).join(', ')} y ${ZONA_VISITA.slice(-1)}`
@@ -35,10 +36,11 @@ export const ZONA_TEXTO = `${ZONA_VISITA.slice(0, -1).join(', ')} y ${ZONA_VISIT
 /**
  * Botones que piden la visita o la videollamada: el mensaje ya va escrito y la persona solo
  * llena tres renglones. En la visita, el día va incluido a propósito: con él, el asistente de
- * WhatsApp le avisa a Irving en cuanto llega el mensaje (7 de 7 ensayos, 24 y 25-dic-2026); sin
- * él casi siempre lo pregunta antes (6 de 8).
+ * WhatsApp le avisa a Irving en cuanto llega el mensaje (13 de 13 ensayos, 24 y 25-dic-2026); sin
+ * él casi siempre lo pregunta antes (6 de 8). «Uno o dos días» porque a Cárdenas, Huimanguillo y
+ * Villahermosa el camino es más largo y con dos opciones es más fácil coincidir.
  */
-const pedir = (que, ultimo = 'Mi municipio y el día que me acomoda: ') =>
+const pedir = (que, ultimo = 'Mi municipio y uno o dos días que me acomodan: ') =>
   whatsappCon(
     [
       `Hola, Irving. Quiero ${que}.`,
@@ -52,6 +54,8 @@ export const VISITA_URL = pedir('mi visita gratis de 30 minutos')
 export const VISITA_VILLAHERMOSA_URL = pedir('mi visita gratis de 30 minutos en Villahermosa', 'Dos días que me acomodan: ')
 /** Desde /google-maps-y-pagina-web. */
 export const VISITA_GOOGLE_URL = pedir('mi visita gratis de 30 minutos para revisar cómo sale mi negocio en Google')
+/** Desde el artículo del CRM. */
+export const VISITA_CRM_URL = pedir('mi visita gratis de 30 minutos para ver si me hace falta un CRM')
 /**
  * Fuera de la zona de visita: el asistente aparta la videollamada en el mismo WhatsApp. Lleva la
  * ciudad porque de ella depende la hora: Quintana Roo va una hora adelante de Tabasco.
